@@ -1,0 +1,62 @@
+{
+ "lines": [
+  "¿Sabes qué vale más que el mundo entero?",
+  "Uno se pasa los días detrás del mundo.",
+  "El otro, antes del Fajr, reza dos rakas. Dos minutos.",
+  "Día diez. Una casa. Un coche.",
+  "Día treinta. Lo tiene casi todo.",
+  "¿Qué pesa más?",
+  "El Profeta, la paz sea con él, dijo: las dos rakas del Fajr son mejores que el mundo y todo lo que hay en él.",
+  "Dos minutos. Más que el mundo.",
+  "¿Mañana las rezas? Escribe: in sha Allah."
+ ],
+ "starts": [
+  0.3,
+  2.81,
+  5.55,
+  9.49,
+  11.93,
+  14.48,
+  17.42,
+  23.89,
+  26.07
+ ],
+ "ends": [
+  2.31,
+  4.95,
+  8.68,
+  11.24,
+  13.88,
+  15.42,
+  23.19,
+  25.48,
+  28.31
+ ],
+ "duration": 30.31,
+ "sfx": [
+  {
+   "t": 7.55,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 9.89,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 17.020000000000003,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 17.17,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
