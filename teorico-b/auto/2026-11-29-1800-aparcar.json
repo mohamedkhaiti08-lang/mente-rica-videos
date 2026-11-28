@@ -1,0 +1,66 @@
+{
+ "seed": 202611292,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "vado",
+  "r308_parar",
+  "zigzag"
+ ],
+ "intro": "Parar o aparcar. ¿Sabes la diferencia?",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 34.49,
+ "cruces": [
+  {
+   "tipo": "vado",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "VADO: PROHIBIDO APARCAR",
+   "q": "Sitio uno. Sitio perfecto. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Es un vado: no puedes aparcar delante.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.538458333333335,
+   "R": 8.538458333333335,
+   "tr": 8.638458333333334,
+   "E": 11.3795,
+   "L": 9.738458333333334
+  },
+  {
+   "tipo": "r308_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "R-308: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. Ojo, que es trampa. ¿Puedes parar aquí un momento?",
+   "escena": "aparcar",
+   "r": "Sí. Una sola raya: prohibido estacionar, pero parar sí.",
+   "T0": 11.938458333333333,
+   "tq": 12.138458333333332,
+   "C": 15.378583333333333,
+   "R": 18.37858333333333,
+   "tr": 18.478583333333333,
+   "E": 21.9655,
+   "L": 19.57858333333333
+  },
+  {
+   "tipo": "zigzag",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "ZIGZAG AMARILLO: PROHIBIDO ESTACIONAR",
+   "q": "Sitio tres. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. El zigzag amarillo prohíbe estacionar: está reservado.",
+   "T0": 22.0655,
+   "tq": 22.2655,
+   "C": 24.80395833333333,
+   "R": 27.80395833333333,
+   "tr": 27.903958333333332,
+   "E": 31.518416666666667,
+   "L": 29.00395833333333
+  }
+ ]
+}
