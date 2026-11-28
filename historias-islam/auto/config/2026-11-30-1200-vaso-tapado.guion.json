@@ -1,0 +1,68 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán tapa el vaso antes de dormir?",
+  "Cae la noche… y salen las sombras.",
+  "Uno deja el agua destapada.",
+  "El otro la tapa y dice: bismillah.",
+  "Día diez.",
+  "Día treinta. No encuentra la tapa.",
+  "¿Y ahora qué hace?",
+  "Pone un palito encima… y dice: bismillah.",
+  "El Profeta, la paz sea con él, dijo: tapad los recipientes; el shaitán no destapa un recipiente. Y si solo tienes un palito, ponlo y nombra a Allah.",
+  "Un palito. Un nombre.",
+  "¿Lo sabías? Mándaselo a quien deja el vaso destapado."
+ ],
+ "starts": [
+  0.3,
+  3.61,
+  5.89,
+  7.94,
+  10.67,
+  12.0,
+  14.31,
+  16.96,
+  19.77,
+  28.26,
+  29.82
+ ],
+ "ends": [
+  3.31,
+  5.48,
+  7.54,
+  9.88,
+  11.3,
+  13.85,
+  15.46,
+  19.18,
+  27.85,
+  29.42,
+  32.71
+ ],
+ "duration": 34.31,
+ "sfx": [
+  {
+   "t": 9.24,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 11.27,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 18.36,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 18.51,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

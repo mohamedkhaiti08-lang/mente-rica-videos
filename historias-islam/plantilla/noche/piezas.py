@@ -1313,3 +1313,115 @@ SENTADO_MIEDO = dict(head=(-2, -182), neck=(0, -144), hip=(0, -10), le=(22, -112
 SENTADO_MOVIL = dict(SENTADO_MIEDO); SENTADO_MOVIL.update(re=(30, -100), rh=(60, -128))
 SENTADO_CANSADO = dict(head=(26, -160), neck=(20, -124), hip=(0, -10), le=(30, -96), lh=(60, -56), re=(34, -98), rh=(66, -58), lk=(56, -60), lf=(112, -4), rk=(62, -56), rf=(118, -4))  # encorvado
 SENTADO_DUA = dict(head=(0, -184), neck=(0, -146), hip=(0, -10), le=(18, -114), lh=(44, -150), re=(24, -116), rh=(52, -146), lk=(64, -16), lf=(128, -8), rk=(66, -14), rf=(130, -6))     # manos delante (dua)
+
+# ---------------- piezas del 30 nov 2026 (vaso con tapa y palito, el mundo en la balanza: casita, coche, oro, globo,
+#                  dos rak'as de luz; poses BUSCA y AGARRA) ----------------
+AGUA = (110, 170, 205)
+AGUA_MALA = (52, 46, 64)
+MADERA = (214, 178, 122)
+
+def vaso(d, g, x, yb, oscuro=0.0, tapa=1.0, palito=0.0, brillo=0.0, t=0.0, alpha=255, col=CREAM, h=84, w0=46, w1=62):
+    """Vaso de agua de pie en (x, yb) (base). oscuro 0..1 enturbia el agua con humo; tapa 0..1 baja la tapa desde arriba
+    (0 = sin tapa); palito 0..1 deja caer un palito de madera atravesado encima; brillo 0..1 halo turquesa (bendecido)."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    top = yb - h; lvl = yb - h * 0.72
+    agua = tuple(int(lerp(p, q, oscuro)) for p, q in zip(AGUA, AGUA_MALA))
+    # agua (trapecio interior)
+    k = (lvl - top) / h
+    wl = lerp(w1, w0, k) / 2 - 4
+    d.polygon([((x - w0 / 2 + 4) * S, (yb - 4) * S), ((x + w0 / 2 - 4) * S, (yb - 4) * S), ((x + wl) * S, lvl * S), ((x - wl) * S, lvl * S)],
+              fill=agua + (int(a * 0.85),))
+    if oscuro > 0.05:                                  # remolinos de humo dentro del agua
+        for i in range(3):
+            ph = (t * 0.7 + i / 3) % 1
+            cx = x + 10 * math.sin(t * 2 + i * 2); cy = yb - 12 - ph * (yb - lvl - 20)
+            r = 6 + 5 * ph
+            d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], fill=(30, 26, 38, int(a * oscuro * 0.8)))
+    else:
+        d.line([((x - wl + 6) * S, (lvl + 6) * S), ((x - wl + 16) * S, (lvl + 6) * S)], fill=(230, 245, 250, int(a * 0.6)), width=int(3 * S))
+    # cristal
+    d.line([((x - w0 / 2) * S, yb * S), ((x - w1 / 2) * S, top * S)], fill=c, width=int(5 * S))
+    d.line([((x + w0 / 2) * S, yb * S), ((x + w1 / 2) * S, top * S)], fill=c, width=int(5 * S))
+    d.line([((x - w0 / 2) * S, yb * S), ((x + w0 / 2) * S, yb * S)], fill=c, width=int(6 * S))
+    if tapa > 0.01:                                    # tapa que baja y encaja
+        ty = top - 4 - 150 * (1 - tapa)
+        ta = int(a * min(1, tapa * 2))
+        d.rounded_rectangle([(x - w1 / 2 - 8) * S, (ty - 9) * S, (x + w1 / 2 + 8) * S, (ty + 3) * S], radius=4 * S, fill=col + (ta,))
+        d.ellipse([(x - 8) * S, (ty - 20) * S, (x + 8) * S, (ty - 6) * S], fill=col + (ta,))
+    if palito > 0.01:                                  # palito de madera que cae y queda atravesado
+        py = top - 5 - 140 * (1 - palito); ang = 0.9 * (1 - palito) - 0.08
+        L = 58
+        dx, dy = L * math.cos(ang), L * math.sin(ang)
+        d.line([((x - dx) * S, (py - dy) * S), ((x + dx) * S, (py + dy) * S)], fill=MADERA + (int(a * min(1, palito * 2)),), width=int(9 * S))
+        d.line([((x + dx * 0.4) * S, (py + dy * 0.4) * S), ((x + dx * 0.4 + 10) * S, (py + dy * 0.4 - 14) * S)], fill=MADERA + (int(a * min(1, palito * 2)),), width=int(5 * S))
+    if brillo > 0:
+        g.ellipse([x - 70, top - 50, x + 70, yb + 20], fill=(120, 240, 235, int(130 * brillo)))
+
+def mesita(d, cx, half=56, h=112, col=CREAM, alpha=255):
+    """Mesita de noche (tablero + cajón). Devuelve la y del tablero."""
+    c = col + (int(alpha),); y = GY - h
+    d.line([((cx - half) * S, y * S), ((cx + half) * S, y * S)], fill=c, width=int(8 * S))
+    d.rectangle([(cx - half + 10) * S, (y + 8) * S, (cx + half - 10) * S, (y + 50) * S], outline=c, width=int(4 * S))
+    d.ellipse([(cx - 5) * S, (y + 25) * S, (cx + 5) * S, (y + 35) * S], fill=c)
+    for sx in (-1, 1): d.line([((cx + sx * (half - 12)) * S, (y + 50) * S), ((cx + sx * (half - 12)) * S, GY * S)], fill=c, width=int(6 * S))
+    return y
+
+def casita(d, x, yb, k=1.0, alpha=255, col=CREAM, ventana_luz=0.0):
+    """Casita pequeña (algo del mundo) con la base en (x, yb). k escala."""
+    if alpha <= 0 or k <= 0: return
+    c = col + (int(alpha),); w, hw, hr = 34 * k, 40 * k, 26 * k
+    d.rectangle([(x - w) * S, (yb - hw) * S, (x + w) * S, yb * S], fill=(26, 30, 40, int(alpha)), outline=c, width=int(4 * S))
+    d.polygon([((x - w - 8 * k) * S, (yb - hw) * S), ((x + w + 8 * k) * S, (yb - hw) * S), (x * S, (yb - hw - hr) * S)], fill=c)
+    d.rectangle([(x - 8 * k) * S, (yb - 22 * k) * S, (x + 8 * k) * S, yb * S], fill=c)
+    d.rectangle([(x + 14 * k) * S, (yb - 32 * k) * S, (x + 26 * k) * S, (yb - 20 * k) * S], fill=(250, 215, 140, int(alpha * (0.4 + 0.6 * ventana_luz))))
+
+def coche(d, x, yb, k=1.0, alpha=255, col=CREAM):
+    """Coche de líneas con la base de las ruedas en (x, yb)."""
+    if alpha <= 0 or k <= 0: return
+    c = col + (int(alpha),)
+    d.rounded_rectangle([(x - 46 * k) * S, (yb - 30 * k) * S, (x + 46 * k) * S, (yb - 10 * k) * S], radius=int(6 * k * S), fill=c)
+    d.polygon([((x - 26 * k) * S, (yb - 30 * k) * S), ((x - 14 * k) * S, (yb - 48 * k) * S), ((x + 18 * k) * S, (yb - 48 * k) * S), ((x + 30 * k) * S, (yb - 30 * k) * S)], fill=c)
+    d.polygon([((x - 18 * k) * S, (yb - 32 * k) * S), ((x - 10 * k) * S, (yb - 44 * k) * S), ((x + 14 * k) * S, (yb - 44 * k) * S), ((x + 22 * k) * S, (yb - 32 * k) * S)], fill=(60, 90, 110, int(alpha)))
+    for wx in (-26, 26):
+        d.ellipse([(x + wx * k - 11 * k) * S, (yb - 21 * k) * S, (x + wx * k + 11 * k) * S, (yb + 1) * S], fill=(26, 30, 40, int(alpha)), outline=c, width=int(4 * S))
+
+def oro(d, g, x, yb, n, alpha=255, r=20):
+    """Montón de n monedas de oro apiladas con la base en (x, yb)."""
+    if alpha <= 0 or n <= 0: return
+    for i in range(int(n)):
+        N.coin(d, x, yb - 6 - i * 10, alpha=int(alpha), r=r)
+    g.ellipse([x - 40, yb - 20 - n * 10, x + 40, yb + 10], fill=(250, 215, 140, int(70 * alpha / 255)))
+
+def globo(d, g, x, y, r, t, alpha=255, col=CREAM, gris=0.0):
+    """El mundo entero: globo terráqueo de líneas (centro x, y; radio r) que gira despacio."""
+    if alpha <= 0 or r <= 2: return
+    a = int(alpha); c = col + (a,)
+    mar_ = tuple(int(lerp(p, q, gris)) for p, q in zip((32, 72, 96), (60, 60, 68)))
+    tierra = tuple(int(lerp(p, q, gris)) for p, q in zip((120, 190, 150), (100, 100, 106)))
+    d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=mar_ + (a,))
+    rnd = random.Random(5)
+    for i in range(5):                                 # continentes que giran
+        u = ((rnd.random() + t * 0.04) % 1) * 2 - 1
+        vy = rnd.uniform(-0.6, 0.6)
+        if abs(u) > 0.85: continue
+        cx = x + u * r * 0.9; cy = y + vy * r
+        rw = r * 0.28 * math.sqrt(1 - u * u) + 2; rh = r * 0.22
+        d.ellipse([(cx - rw) * S, (cy - rh) * S, (cx + rw) * S, (cy + rh) * S], fill=tierra + (a,))
+    for f in (-0.5, 0, 0.5):                           # paralelos
+        yy = y + f * r; hw = r * math.sqrt(1 - f * f)
+        d.line([((x - hw) * S, yy * S), ((x + hw) * S, yy * S)], fill=col + (int(a * 0.5),), width=int(2 * S))
+    d.ellipse([(x - r * 0.45) * S, (y - r) * S, (x + r * 0.45) * S, (y + r) * S], outline=col + (int(a * 0.5),), width=int(2 * S))
+    d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], outline=c, width=int(5 * S))
+    if gris < 0.5: g.ellipse([x - r * 1.4, y - r * 1.4, x + r * 1.4, y + r * 1.4], fill=(120, 200, 220, int(60 * alpha / 255)))
+
+def rakas_luz(d, g, x, yb, k=1.0, alpha=255, col=(150, 245, 238), brillo=1.0):
+    """Las dos rak'as: dos figuritas de luz en postración, una junto a otra, con la base en (x, yb)."""
+    if alpha <= 0 or k <= 0: return
+    for dx in (-30, 30):
+        mini_figure(d, x + dx * k + 34 * k * 0.35, a_sujud(1.0, izquierda=True), k=0.35 * k, col=col, alpha=alpha, y0=yb)
+    g.ellipse([x - 90 * k, yb - 80 * k, x + 90 * k, yb + 20], fill=(120, 240, 235, int(150 * brillo * alpha / 255)))
+
+# poses del 30 nov: mira a un lado y a otro buscando algo (usar con lerp hacia espejo), alarga los brazos para coger algo arriba
+BUSCA = dict(P["stand"]); BUSCA.update(head=(14, -296), le=(-30, -210), lh=(-48, -160), re=(34, -214), rh=(58, -176))
+AGARRA = dict(P["stand"]); AGARRA.update(head=(8, -302), le=(10, -280), lh=(40, -330), re=(40, -276), rh=(80, -320))
