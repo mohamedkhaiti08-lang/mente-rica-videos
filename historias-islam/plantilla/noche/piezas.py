@@ -1425,3 +1425,110 @@ def rakas_luz(d, g, x, yb, k=1.0, alpha=255, col=(150, 245, 238), brillo=1.0):
 # poses del 30 nov: mira a un lado y a otro buscando algo (usar con lerp hacia espejo), alarga los brazos para coger algo arriba
 BUSCA = dict(P["stand"]); BUSCA.update(head=(14, -296), le=(-30, -210), lh=(-48, -160), re=(34, -214), rh=(58, -176))
 AGARRA = dict(P["stand"]); AGARRA.update(head=(8, -302), le=(10, -280), lh=(40, -330), re=(40, -276), rh=(80, -320))
+
+# ---------------- piezas del 1 dic 2026 (bocado de pan, mano de sombra que sale de la tierra, poses sentado recoger/levantar;
+#                  pájaro, árbol que crece con frutas, estrella de luz que sube, hoyo con semilla, pose plantar) ----------------
+PAN = (222, 184, 124)
+
+def bocado(d, g, x, y, alpha=255, brillo=0.0, sucio=0.0, r=18, col=PAN):
+    """Trozo de pan (bocado) apoyado con la base en (x, y): miga clara y corteza dorada arriba. sucio 0..1 le pone polvo de tierra;
+    brillo 0..1 lo vuelve dorado con halo (baraka)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    c = tuple(int(lerp(p, q, brillo)) for p, q in zip((240, 226, 196), (255, 236, 170)))
+    k = tuple(int(lerp(p, q, brillo)) for p, q in zip((200, 150, 86), (250, 205, 110)))
+    d.rounded_rectangle([(x - r * 1.2) * S, (y - r * 1.25) * S, (x + r * 1.2) * S, y * S], radius=int(r * 0.45 * S), fill=c + (a,))
+    d.arc([(x - r * 1.2) * S, (y - r * 1.25) * S, (x + r * 1.2) * S, (y + r * 0.6) * S], 195, 345, fill=k + (a,), width=int(5 * S))   # corteza
+    d.line([((x + r * 1.15) * S, (y - r * 0.9) * S), ((x + r * 1.15) * S, (y - 2) * S)], fill=k + (a,), width=int(5 * S))
+    if sucio > 0:
+        for dx, dy in ((-0.9, -0.15), (-0.5, -0.4), (-0.1, -0.2), (0.3, -0.5), (0.6, -0.15), (-0.7, -0.7), (0.1, -0.8), (0.8, -0.6)):
+            d.ellipse([(x + dx * r - 2) * S, (y + dy * r - 2) * S, (x + dx * r + 2) * S, (y + dy * r + 2) * S], fill=(96, 84, 74, int(a * sucio)))
+    if brillo > 0:
+        g.ellipse([x - 70 * brillo - 20, y - 70 * brillo - 30, x + 70 * brillo + 20, y + 70 * brillo], fill=(250, 220, 140, int(170 * brillo * alpha / 255)))
+
+def mano_sombra(d, x, k, t, alpha=230, col=(96, 86, 118), agarra=0.0, alto=130):
+    """Brazo de humo que SALE de la tierra en x (k 0..1 = cuánto asoma); agarra 0..1 cierra los dedos. Dibujar en capa new_layer()."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha); top = GY - alto * k
+    sw = 6 * math.sin(t * 4)
+    pts = [(x + sw * u, GY + 20 - (GY + 20 - top) * u) for u in (0, 0.33, 0.66, 1.0)]
+    d.line([(px * S, py * S) for px, py in pts], fill=col + (a,), width=int(30 * S), joint="curve")
+    hx, hy = pts[-1]
+    d.ellipse([(hx - 26) * S, (hy - 22) * S, (hx + 26) * S, (hy + 22) * S], fill=col + (a,))
+    for i, ang in enumerate((-2.5, -1.95, -1.4, -0.85)):                      # dedos de humo (abanico hacia arriba que se cierra)
+        ang2 = lerp(ang, -1.6 + (i - 1.5) * 0.12, agarra); L = 44 * (1 - 0.4 * agarra)
+        d.line([(hx * S, hy * S), ((hx + math.cos(ang2) * L) * S, (hy + math.sin(ang2) * L) * S)], fill=col + (a,), width=int(11 * S))
+    for i in range(4):                                                         # humo que se desprende
+        ph = (t * 0.7 + i / 4) % 1
+        px = hx + 14 * math.sin(t * 2 + i * 2); py = hy - 20 - ph * 60
+        r = 7 + 6 * ph
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=col + (int(a * 0.6 * (1 - ph)),))
+
+def _sent():
+    return dict(head=(12, -206), neck=(4, -168), hip=(-10, -40), le=(22, -110), lh=(50, -56), re=(64, -90), rh=(118, -20),
+                lk=(48, -40), lf=(18, -6), rk=(38, -30), rf=(4, -4))
+RECOGE = _sent(); RECOGE.update(head=(54, -180), neck=(38, -146), re=(122, -72), rh=(206, -14))     # sentado, se inclina a recoger algo del suelo (mano en x+206)
+LEVANTA = _sent(); LEVANTA.update(re=(52, -184), rh=(84, -254), head=(10, -210))                  # sentado, levanta algo en la mano (mano en x+84, GY-254)
+SOPLA = _sent(); SOPLA.update(re=(62, -132), rh=(70, -176))                                       # sentado, sostiene algo delante de la boca (mano en x+70, GY-176)
+
+def pajaro(d, x, y, t, k=1.0, alpha=255, col=CREAM, aleteo=1.0, lado=1):
+    """Pájaro de trazo (cuerpo + alas en V que aletean). lado=1 mira a la derecha."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    w = math.sin(t * 14) * aleteo
+    d.ellipse([(x - 16 * k) * S, (y - 8 * k) * S, (x + 16 * k) * S, (y + 8 * k) * S], fill=c)
+    d.ellipse([(x + lado * 14 * k - 7 * k) * S, (y - 14 * k) * S, (x + lado * 14 * k + 7 * k) * S, (y) * S], fill=c)
+    d.polygon([((x + lado * 20 * k) * S, (y - 9 * k) * S), ((x + lado * 30 * k) * S, (y - 5 * k) * S), ((x + lado * 20 * k) * S, (y - 3 * k) * S)], fill=GOLD + (a,))
+    for sg in (-1, 1):
+        d.line([((x - 2 * k) * S, (y - 3 * k) * S), ((x - 8 * k + sg * 22 * k * 0.3) * S, (y - (6 + 26 * w) * k) * S), ((x - 14 * k + sg * 10 * k) * S, (y - (2 + 30 * w) * k) * S)],
+               fill=c, width=int(5 * k * S), joint="curve")
+    d.line([((x - lado * 14 * k) * S, y * S), ((x - lado * 28 * k) * S, (y + 4 * k) * S)], fill=c, width=int(5 * k * S))
+
+def arbol(d, g, x, h, copa, t, frutas=(), col=CREAM, luz=0.0):
+    """Árbol de trazo: tronco de altura h y copa (0..1) con frutas doradas en posiciones relativas a la copa.
+    Devuelve (cx, cy, r) de la copa. frutas: lista de (dx, dy, alpha)."""
+    if h <= 1: return x, GY, 0
+    d.line([(x * S, GY * S), (x * S, (GY - h) * S)], fill=col + (255,), width=int(lerp(6, 18, min(1, h / 380)) * S))
+    if h < 150 and copa < 0.2:
+        lk = min(1, h / 120)
+        for sgn in (-1, 1):
+            d.ellipse([(x + sgn * 30 * lk - 24 * lk) * S, (GY - h + 4 - 11 * lk) * S, (x + sgn * 30 * lk + 24 * lk) * S, (GY - h + 4 + 11 * lk) * S], fill=col + (255,))
+    cx, cy = x, GY - h - 30
+    if copa > 0:
+        for i, ang in enumerate((-2.4, -0.7)):
+            L = 70 * copa
+            d.line([(x * S, (GY - h * 0.7) * S), ((x + math.cos(ang) * L) * S, (GY - h * 0.7 + math.sin(ang) * L) * S)], fill=col + (255,), width=int(8 * S))
+        canopy(d, cx, cy, copa * 0.78)
+        if luz > 0: g.ellipse([cx - 220, cy - 170, cx + 220, cy + 190], fill=(110, 235, 220, int(90 * luz)))
+    for fx, fy, fa in frutas:
+        if fa > 0: fruta_arbol(d, g, cx + fx, cy + fy, alpha=fa)
+    return cx, cy, 150 * copa * 0.78
+
+def fruta_arbol(d, g, x, y, r=14, alpha=255):
+    d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=GOLD + (int(alpha),), outline=(170, 130, 70, int(alpha)), width=int(2 * S))
+    d.line([(x * S, (y - r) * S), ((x + 3) * S, (y - r - 7) * S)], fill=(150, 120, 70, int(alpha)), width=int(3 * S))
+    g.ellipse([x - 26, y - 26, x + 26, y + 26], fill=(250, 220, 140, int(80 * alpha / 255)))
+
+def estrella_sube(d, g, t, t0, x0, y0, x1, y1, dur=1.6, r=12):
+    """Estrella de luz que nace en (x0, y0), sube con estela y se queda fija en (x1, y1) titilando (una sadaqa que queda para siempre)."""
+    if t < t0: return
+    k = seg(t, t0, t0 + dur)
+    def pos(u): return lerp(x0, x1, u) + 30 * math.sin(u * 5), lerp(y0, y1, u)
+    for j in range(16 if k < 1 else 0):
+        u = max(0.0, k - j * 0.02); px, py = pos(u); rr = 8 * (1 - j / 16) + 1
+        d.ellipse([(px - rr) * S, (py - rr) * S, (px + rr) * S, (py + rr) * S], fill=(200, 255, 248, int(200 * (1 - j / 16))))
+    px, py = pos(k); tw = 1 + 0.25 * math.sin(t * 5 + x1)
+    rr = r * tw
+    d.polygon([(px * S, (py - rr * 1.6) * S), ((px + rr * 0.35) * S, (py - rr * 0.35) * S), ((px + rr * 1.6) * S, py * S), ((px + rr * 0.35) * S, (py + rr * 0.35) * S),
+               (px * S, (py + rr * 1.6) * S), ((px - rr * 0.35) * S, (py + rr * 0.35) * S), ((px - rr * 1.6) * S, py * S), ((px - rr * 0.35) * S, (py - rr * 0.35) * S)],
+              fill=(215, 255, 250, 255))
+    g.ellipse([px - 40, py - 40, px + 40, py + 40], fill=(120, 245, 238, 170))
+
+def hoyo(d, x, k, alpha=255, col=(40, 34, 30)):
+    """Hoyo pequeño en la tierra (para plantar). k 0..1 abierto; 0 = tapado."""
+    if k <= 0: return
+    d.chord([(x - 34) * S, (GY - 4) * S, (x + 34) * S, (GY + 30 * k) * S], 0, 180, fill=col + (int(alpha),))
+    d.ellipse([(x + 30) * S, (GY - 14 * k) * S, (x + 56) * S, (GY + 2) * S], fill=(90, 78, 66, int(alpha)))      # montoncito de tierra
+
+PLANTA = dict(P["stand"]); PLANTA.update(head=(34, -236), neck=(26, -200), hip=(-6, -104), le=(46, -150), lh=(74, -40), re=(56, -146), rh=(86, -36),
+                                         lk=(36, -60), lf=(4, 0), rk=(22, -40), rf=(-30, 0))   # agachado plantando (manos en x+80, GY-38)

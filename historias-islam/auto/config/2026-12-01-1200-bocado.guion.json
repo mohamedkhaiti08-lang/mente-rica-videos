@@ -1,0 +1,68 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán recoge la comida que se le cae?",
+  "A los dos se les cae un trozo de pan.",
+  "Uno lo deja… y alguien lo coge por él.",
+  "El otro lo recoge, lo limpia… y se lo come.",
+  "Día diez.",
+  "Día treinta. Uno ya no come solo.",
+  "¿Qué más da un trozo de pan?",
+  "No sabes en qué bocado está la baraka.",
+  "El Profeta, la paz sea con él, dijo: si se te cae un bocado, quítale lo sucio, cómetelo… y no se lo dejes al shaitán.",
+  "No se lo dejes a él.",
+  "¿Tú lo recoges? Mándaselo a quien siempre lo deja."
+ ],
+ "starts": [
+  0.3,
+  3.7,
+  6.13,
+  8.57,
+  11.59,
+  13.02,
+  15.43,
+  18.56,
+  21.47,
+  28.15,
+  29.88
+ ],
+ "ends": [
+  3.35,
+  5.74,
+  8.17,
+  10.89,
+  12.22,
+  14.93,
+  17.06,
+  20.77,
+  27.75,
+  29.47,
+  32.53
+ ],
+ "duration": 33.93,
+ "sfx": [
+  {
+   "t": 10.97,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 12.79,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 19.06,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 19.209999999999997,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
