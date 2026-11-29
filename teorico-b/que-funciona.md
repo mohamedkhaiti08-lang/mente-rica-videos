@@ -20,7 +20,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 28/11/2026 (22:40, Aprender + programar): 28/11 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 29/11 → 29/11: prioridad 10:00 (peaton NO · ceda_mio NO · ceda_otro SÍ = se repite el trío del vídeo nº 1, 16.099, fuera de la ventana de 7 días, con otra ciudad) + aparcar 18:00 (vado NO · r308_parar SÍ · zigzag NO, trío nuevo). Próxima ejecución: 30/11 mezcla + giro.
 
-## 3D: pistas (28/11/2026) — Metricool, TikTok 14-28/11
+- 29/11/2026 (22:40, Aprender + programar): 29/11 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 30/11 → 30/11: mezcla 10:00 (r303_sentido NO · stop_otro SÍ · amarilla_disc_parar SÍ) + giro 18:00 (r101_der NO · r303_der SÍ · r302_der NO). Próxima ejecución: 1/12 prioridad + aparcar.
+
+## 3D: pistas (29/11/2026) — Metricool, TikTok 15-29/11
+- Nuevos: 28/11 10:00 mezcla (sem_rojo · r302_der · plaza_blanca, 1º NO, día, 34 s) = **812** vistas / 60 likes (7,4 %) / 0 com. / 0 compart. → la mezcla más floja desde el 20/11, aunque repetía 2 situaciones de la mejor mezcla (2.681): repetir situaciones no basta. 28/11 18:00 giro (r303_izq · r101_der · r302_izq, 1º NO, día, 33 s) = **915** / 44 likes (4,8 %) / 0 com. / 1 compart. → el MEJOR giro desde el 18/11 (venía de 718 y 663). Los 2 del 29/11 aún no salen.
+- Actualizados: 18/11 10:00 mezcla 2.681 (nº 1 de la ventana); 24/11 10:00 mezcla 1.443; 18/11 18:00 giro 1.355; 19/11 18:00 aparcar 1.317; 15/11 18:00 prioridad 1.092; **27/11 18:00 aparcar 1.030** (subió de 866: amarilla continua/discontinua + paso de peatones sigue sumando); 27/11 prioridad 668.
+- Los 2 virales (13/11 y 14/11, prioridad) ya quedan FUERA de la ventana de 14 días. Media 3D (24 vídeos, 15-28/11): **1.001**; mediana 907. Por TEMA: **mezcla 1.244** (6), **aparcar 1.023** (5), giro 902 (6), **prioridad 863** (7, ahora el último sin los virales). Ninguno llega al doble → rotación 1:1:1:1.
+- Hora: 10:00 = 1.053 (12) vs 18:00 = 950 (12). La ventaja de las 10:00 se estrecha, pero se mantiene mezcla/prioridad 10:00 y giro/aparcar 18:00.
+- Tendencia: desde el 23/11 todos los 3D entre 663 y 1.443 (media 886). Tasa de likes: mezcla sigue la mejor (7,4 % y 9,0 % las dos últimas).
+- Experimento pendiente: 29/11 10:00 prioridad = trío exacto del vídeo nº 1 (peaton · ceda_mio · ceda_otro). Se mirará en la próxima ejecución (si < 1.000, la clave no es el trío).
+- Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (28/11/2026) — Metricool, TikTok 14-28/11
 - Nuevos: 27/11 10:00 prioridad (stop_mio · ceda_otro · izq_sin, 1º NO, día, 32 s) = **663** vistas / 18 likes (2,7 %) / 1 com. / 2 compart. → el PEOR prioridad. 27/11 18:00 aparcar (amarilla_cont · amarilla_disc_parar · paso_cebra, 1º NO, día, 33 s) = **866** / 27 likes (3,1 %) / 1 com. / 1 compart. Los 2 del 28/11 aún no salen.
 - Actualizados: 14/11 10:00 prioridad 9.477 (nº 1 dentro de los 14 días; el 13/11 18:00, 16.099, ya queda fuera de la ventana); 18/11 10:00 mezcla 2.670; 24/11 10:00 mezcla 1.430; 18/11 18:00 giro 1.344; 19/11 18:00 aparcar 1.312; 26/11 mezcla 891; 26/11 giro 659.
 - Media 3D (26 vídeos): 1.963; mediana 914. Por TEMA: **mezcla 1.323** (5), prioridad 1.049 sin los 2 virales (11; 3.183 con ellos), aparcar 987 (5), **giro 895** (5). Ninguno llega al doble → rotación 1:1:1:1.

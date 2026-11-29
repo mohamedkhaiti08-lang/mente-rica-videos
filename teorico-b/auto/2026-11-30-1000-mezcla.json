@@ -1,0 +1,66 @@
+{
+ "seed": 202611301,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "r303_sentido",
+  "stop_otro",
+  "amarilla_disc_parar"
+ ],
+ "intro": "Cruce, giro y aparcar. ¿Aciertas las tres?",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 35.0,
+ "cruces": [
+  {
+   "tipo": "r303_sentido",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes cambiar de sentido?",
+   "rotulo": "TAMBIÉN PROHÍBE CAMBIAR DE SENTIDO",
+   "q": "Prueba uno. Quieres dar la vuelta. ¿Puedes cambiar de sentido aquí?",
+   "escena": "giro",
+   "r": "No. Prohibido girar a la izquierda incluye el cambio de sentido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.2582916666666675,
+   "R": 9.258291666666668,
+   "tr": 9.358291666666668,
+   "E": 13.046958333333334,
+   "L": 10.458291666666668
+  },
+  {
+   "tipo": "stop_otro",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE STOP: TE CEDE EL PASO",
+   "q": "Prueba dos. Fíjate bien. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. El stop es suyo: te tiene que ceder el paso.",
+   "T0": 13.146958333333334,
+   "tq": 13.346958333333333,
+   "C": 15.714791666666667,
+   "R": 18.714791666666667,
+   "tr": 18.814791666666668,
+   "E": 21.811375,
+   "L": 19.614791666666665
+  },
+  {
+   "tipo": "amarilla_disc_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA DISCONTINUA: PARAR SÍ, APARCAR NO",
+   "q": "Prueba tres. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "Sí. Con amarilla discontinua puedes parar, pero no aparcar.",
+   "T0": 21.911375000000003,
+   "tq": 22.111375000000002,
+   "C": 24.925416666666667,
+   "R": 27.925416666666667,
+   "tr": 28.02541666666667,
+   "E": 31.489,
+   "L": 29.125416666666666
+  }
+ ]
+}
