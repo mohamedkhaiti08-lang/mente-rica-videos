@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán planta un árbol… aunque no vaya a comer de él?",
+  "Uno dice: ¿para qué? Nunca lo veré crecer.",
+  "El otro planta una semilla.",
+  "Un año.",
+  "Veinte años. Un pájaro come de su árbol.",
+  "Un niño coge una fruta.",
+  "Y alguien se la roba.",
+  "¿Eso también cuenta?",
+  "También.",
+  "El Profeta, la paz sea con él, dijo: lo que se coma de lo que planta un musulmán es una caridad para él… y lo que le roben, también.",
+  "Planta hoy. Cuenta para siempre.",
+  "¿Qué vas a plantar tú? Escríbelo abajo."
+ ],
+ "starts": [
+  0.3,
+  4.34,
+  6.96,
+  9.42,
+  10.66,
+  13.44,
+  15.37,
+  17.1,
+  19.95,
+  21.45,
+  28.66,
+  30.72
+ ],
+ "ends": [
+  3.94,
+  6.55,
+  8.63,
+  10.05,
+  12.95,
+  14.87,
+  16.59,
+  18.36,
+  20.54,
+  28.26,
+  30.32,
+  32.85
+ ],
+ "duration": 34.35,
+ "sfx": [
+  {
+   "t": 12.66,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 14.44,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 20.05,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 20.2,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
