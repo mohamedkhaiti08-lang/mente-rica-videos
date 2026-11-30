@@ -1532,3 +1532,86 @@ def hoyo(d, x, k, alpha=255, col=(40, 34, 30)):
 
 PLANTA = dict(P["stand"]); PLANTA.update(head=(34, -236), neck=(26, -200), hip=(-6, -104), le=(46, -150), lh=(74, -40), re=(56, -146), rh=(86, -36),
                                          lk=(36, -60), lf=(4, 0), rk=(22, -40), rf=(-30, 0))   # agachado plantando (manos en x+80, GY-38)
+
+# ---------------- piezas del 30 nov 2026 (sacudir la cama; dua por el amigo: alas de luz del ángel, burbuja del amigo) ----------------
+SACUDE = dict(P["stand"]); SACUDE.update(head=(10, -298), le=(20, -214), lh=(70, -200), re=(36, -212), rh=(86, -196))   # sujeta la sábana con las dos manos hacia la derecha (manos en x+80, GY-198)
+
+def sabana(d, x0, y0, x1, y1, k, t, alpha=255, col=(70, 84, 98), borde=CREAM):
+    """Sábana que se sacude: tira de tela desde las manos (x0, y0) hasta (x1, y1) con ondas que viajan (k 0..1 = fuerza)."""
+    if alpha <= 0: return
+    n = 26; top, bot = [], []
+    for i in range(n + 1):
+        u = i / n
+        amp = 46 * k * math.sin(math.pi * u) * (0.6 + 0.4 * u)
+        yy = lerp(y0, y1, u) + amp * math.sin(u * 7 - t * 16)
+        xx = lerp(x0, x1, u)
+        top.append((xx * S, (yy - 9) * S)); bot.append((xx * S, (yy + 9) * S))
+    d.polygon(top + bot[::-1], fill=col + (int(alpha),))
+    d.line(top, fill=borde + (int(alpha * 0.85),), width=int(3 * S), joint="curve")
+
+def polvo_sube(d, x0, x1, y, t, t0, dur=1.6, n=18, col=(170, 160, 185), seed=3):
+    """Motas de polvo/humo que saltan de una tela sacudida (entre x0 y x1)."""
+    if not (t0 <= t < t0 + dur): return
+    rnd = random.Random(seed); u = (t - t0) / dur
+    for i in range(n):
+        px = rnd.uniform(x0, x1) + rnd.uniform(-30, 30) * u; py = y - rnd.uniform(40, 200) * u
+        r = rnd.uniform(3, 7) * (1 - 0.6 * u)
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=col + (int(220 * (1 - u)),))
+
+def sombra_trepa(d, x0, x1, y1, u, rise, alpha, t, k=0.34, seed=0, col=(96, 86, 118)):
+    """Sombra pequeña que sale de la tierra en x0 y se sube a una cama/mueble (x1, y1). rise 0..1 sale; u 0..1 trepa."""
+    if rise <= 0 or alpha <= 0: return
+    if u <= 0: sombra_sale(d, x0, k, rise, alpha, t, seed=seed, col=col); return
+    x = lerp(x0, x1, u); y = lerp(GY, y1, u) - 60 * math.sin(math.pi * u)
+    sombra(d, x, k, alpha, t + seed, y0=y, col=col)
+
+def alas_luz(d, g, x, y, k, t, alpha=255, col=(150, 245, 238), tam=1.0):
+    """Presencia del ángel SIN cuerpo ni rostro: dos alas de luz abiertas a la altura de los hombros (x, y). k 0..1 se abren."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha); L = 230 * tam * (0.35 + 0.65 * k); bat = 0.06 * math.sin(t * 2.2)
+    for lado in (-1, 1):
+        def P_(u, v):   # u a lo largo del ala (0 hombro → 1 punta), v hacia abajo (0 borde superior)
+            ang = math.radians(28 * (0.4 + 0.6 * k)) + bat
+            bx = 20 + L * u; by = -L * 0.55 * math.sin(math.pi * 0.5 * u) * math.cos(ang) * 1.0 - L * 0.25 * u * math.sin(ang)
+            return (x + lado * bx, y + by + v)
+        # plumas largas (de la punta hacia dentro): gotas alargadas que cuelgan del borde superior
+        for f in range(8):
+            u = 1 - f / 9
+            hx, hy = P_(u, 0)
+            fl = (40 + 120 * u ** 0.8) * (0.4 + 0.6 * k)
+            sway = 6 * math.sin(t * 2 + f)
+            tipx, tipy = hx + lado * (12 + 26 * u) + sway, hy + fl
+            w = 16 + 6 * u
+            pts = [(hx - lado * w * 0.2, hy), (hx + lado * w, hy + fl * 0.3), (tipx, tipy), (hx - lado * w * 0.6, hy + fl * 0.5)]
+            d.polygon([(p * S, q * S) for p, q in pts], fill=col + (int(a * (0.30 + 0.25 * u)),), outline=(225, 255, 250, int(a * 0.8)))
+        # borde superior del ala (arco) y cobertoras
+        top = [P_(i / 20, 0) for i in range(21)]
+        low = [P_(i / 20, 34 + 10 * math.sin(i * 1.6)) for i in range(21)][::-1]
+        d.polygon([(p * S, q * S) for p, q in top + low], fill=col + (int(a * 0.55),))
+        d.line([(p * S, q * S) for p, q in top], fill=(230, 255, 252, a), width=int(5 * S), joint="curve")
+    r = 12 * (0.5 + 0.5 * k)
+    d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(230, 255, 252, a))
+    g.ellipse([x - 260 * k * tam, y - 200 * k * tam, x + 260 * k * tam, y + 160 * k * tam], fill=(90, 235, 228, int(110 * k * alpha / 255)))
+
+def burbuja_amigo(d, g, x, y, r, t, pena=1.0, alpha=255, hacia=None, col=CREAM, fondo=(18, 22, 30)):
+    """Burbuja de pensamiento redonda con el amigo que lo está pasando mal dentro (pena 1 = nube y lluvia; 0 = alegre con luz)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=fondo + (a,), outline=col + (a,), width=int(3 * S))
+    if hacia:
+        hx, hy = hacia
+        for i, rr in enumerate((11, 8, 5)):
+            u = 0.3 + 0.22 * i; px, py = lerp(x, hx, u), lerp(y + r, hy, u)
+            d.ellipse([(px - rr) * S, (py - rr) * S, (px + rr) * S, (py + rr) * S], fill=fondo + (a,), outline=col + (a,), width=int(2 * S))
+    gris = tuple(int(lerp(c1, c2, pena * 0.5)) for c1, c2 in zip(col, (120, 118, 128)))
+    pose = lerp_pose(P["joy"], P["sad"], pena)
+    mini_figure(d, x - 4, pose, k=0.36 * r / 100, col=gris, alpha=a, y0=y + 0.62 * r)
+    if pena > 0.05:
+        cx, cy = x, y - 0.48 * r
+        for bx, by, br in ((-26, 4, 20), (0, -6, 26), (26, 4, 20)):
+            d.ellipse([(cx + bx - br) * S, (cy + by - br) * S, (cx + bx + br) * S, (cy + by + br) * S], fill=(78, 82, 98, int(a * pena)))
+        for i in range(5):
+            ph = (t * 1.3 + i * 0.21) % 1; lx = cx - 30 + i * 15; ly = cy + 20 + ph * 0.5 * r
+            d.line([(lx * S, ly * S), ((lx - 2) * S, (ly + 12) * S)], fill=(150, 170, 190, int(a * pena * (1 - ph))), width=int(2 * S))
+    if pena < 0.95:
+        g.ellipse([x - r, y - r, x + r, y + r], fill=(90, 235, 228, int(90 * (1 - pena) * alpha / 255)))

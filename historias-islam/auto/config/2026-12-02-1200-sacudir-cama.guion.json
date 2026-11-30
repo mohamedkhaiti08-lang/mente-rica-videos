@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán sacude la cama antes de acostarse?",
+  "Mientras no estás… algo se sube a ella.",
+  "Uno se tira encima, sin mirar.",
+  "El otro la sacude… y dice: en Tu nombre, mi Señor, me acuesto.",
+  "Día diez.",
+  "¿Quién de los dos duerme solo?",
+  "Día treinta.",
+  "El Profeta, la paz sea con él, dijo: que sacuda su cama, porque no sabe qué ha venido a ella después de él.",
+  "Sacúdela. Y nombra a Allah.",
+  "¿Tú la sacudes? Escribe: desde hoy."
+ ],
+ "starts": [
+  0.3,
+  4.04,
+  6.68,
+  8.85,
+  12.99,
+  15.28,
+  18.57,
+  20.99,
+  27.13,
+  29.1
+ ],
+ "ends": [
+  3.69,
+  6.18,
+  8.35,
+  12.19,
+  13.68,
+  16.87,
+  19.39,
+  26.63,
+  28.6,
+  30.98
+ ],
+ "duration": 32.58,
+ "sfx": [
+  {
+   "t": 10.35,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 14.09,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 18.67,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 18.82,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

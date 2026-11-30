@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "¿Sabes qué pasa cuando pides por alguien… sin que lo sepa?",
+  "Los dos levantan las manos, de noche.",
+  "Uno pide solo para él.",
+  "El otro pide por su amigo, que lo está pasando mal.",
+  "Día diez.",
+  "Día treinta.",
+  "¿Quién ha recibido más?",
+  "Mira detrás de él.",
+  "El Profeta, la paz sea con él, dijo: quien pide por su hermano en su ausencia, el ángel dice: amín, y para ti lo mismo.",
+  "Pide por él. El ángel dice amín.",
+  "¿Por quién vas a pedir esta noche? Escribe su inicial."
+ ],
+ "starts": [
+  0.3,
+  3.39,
+  5.88,
+  7.58,
+  10.94,
+  12.64,
+  14.36,
+  17.29,
+  20.19,
+  26.92,
+  29.22
+ ],
+ "ends": [
+  3.09,
+  5.53,
+  7.18,
+  10.34,
+  11.63,
+  13.46,
+  15.68,
+  18.49,
+  26.53,
+  28.81,
+  32.16
+ ],
+ "duration": 33.55,
+ "sfx": [
+  {
+   "t": 9.18,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 11.94,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 17.49,
+   "f": 660,
+   "dur": 2.2,
+   "v": 0.08
+  },
+  {
+   "t": 17.64,
+   "f": 990,
+   "dur": 2.2,
+   "v": 0.06
+  },
+  {
+   "t": 18.689999999999998,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.04
+  }
+ ]
+}
