@@ -1,0 +1,66 @@
+{
+ "seed": 202612012,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "amarilla_cont",
+  "r308",
+  "plaza_blanca"
+ ],
+ "intro": "Tres sitios libres. ¿En cuáles puedes aparcar?",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 34.35,
+ "cruces": [
+  {
+   "tipo": "amarilla_cont",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Sitio uno. Hay un hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Línea amarilla continua: prohibido parar y estacionar.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.414125,
+   "R": 8.414125,
+   "tr": 8.514125,
+   "E": 12.127333333333333,
+   "L": 9.614125
+  },
+  {
+   "tipo": "r308",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "R-308: ESTACIONAMIENTO PROHIBIDO",
+   "q": "Sitio dos. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Señal de estacionamiento prohibido.",
+   "T0": 12.227333333333332,
+   "tq": 12.427333333333332,
+   "C": 14.816166666666666,
+   "R": 17.816166666666668,
+   "tr": 17.91616666666667,
+   "E": 20.3895,
+   "L": 19.016166666666667
+  },
+  {
+   "tipo": "plaza_blanca",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "PLAZA EN BLANCO: SÍ PUEDES APARCAR",
+   "q": "Sitio tres. Por fin, un hueco. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "Sí. Plaza marcada en blanco y sin prohibiciones: puedes aparcar.",
+   "T0": 21.21616666666667,
+   "tq": 21.41616666666667,
+   "C": 24.204666666666668,
+   "R": 27.204666666666668,
+   "tr": 27.30466666666667,
+   "E": 31.139958333333336,
+   "L": 28.404666666666667
+  }
+ ]
+}
