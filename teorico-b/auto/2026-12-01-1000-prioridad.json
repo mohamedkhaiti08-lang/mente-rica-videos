@@ -1,0 +1,66 @@
+{
+ "seed": 202612011,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "ambulancia",
+  "der_sin",
+  "izq_sin"
+ ],
+ "intro": "Tres cruces. Tres segundos para cada uno. ¿Los aciertas?",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 33.88,
+ "cruces": [
+  {
+   "tipo": "ambulancia",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "AMBULANCIA DE URGENCIA: PASA ELLA",
+   "q": "Cruce uno. ¿Y ahora qué?",
+   "escena": "cruce",
+   "r": "No. Una ambulancia en servicio de urgencia siempre tiene prioridad.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.293666666666667,
+   "R": 7.293666666666667,
+   "tr": 7.393666666666666,
+   "E": 11.451958333333334,
+   "L": 9.893666666666666
+  },
+  {
+   "tipo": "der_sin",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "SIN SEÑALES: PASA EL DE LA DERECHA",
+   "q": "Cruce dos. ¿Quién pasa primero?",
+   "escena": "cruce",
+   "r": "No. No hay señales, y viene por tu derecha: pasa él.",
+   "T0": 12.093666666666666,
+   "tq": 12.293666666666665,
+   "C": 14.1665,
+   "R": 17.1665,
+   "tr": 17.2665,
+   "E": 20.355458333333335,
+   "L": 19.7665
+  },
+  {
+   "tipo": "izq_sin",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "VIENE POR TU IZQUIERDA: PASAS TÚ",
+   "q": "Cruce tres. ¿Y aquí, quién pasa?",
+   "escena": "cruce",
+   "r": "Sí. No hay señales, y viene por tu izquierda: pasas tú.",
+   "T0": 21.966500000000003,
+   "tq": 22.166500000000003,
+   "C": 24.091291666666667,
+   "R": 27.091291666666667,
+   "tr": 27.191291666666668,
+   "E": 30.367708333333336,
+   "L": 27.991291666666665
+  }
+ ]
+}
