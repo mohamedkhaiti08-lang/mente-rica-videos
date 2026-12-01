@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes de qué casa huye el shaitán?",
+  "Cae la noche.",
+  "En una casa, solo suena la tele.",
+  "En la otra, alguien recita la sura Al Bácara.",
+  "Día diez.",
+  "Día treinta. Una casa llena de sombras.",
+  "¿Y por qué en la otra no entra ninguna?",
+  "El Profeta, la paz sea con él, dijo: no hagáis de vuestras casas tumbas. El shaitán huye de la casa donde se recita la sura Al Bácara.",
+  "Tu casa no es una tumba.",
+  "¿En tu casa se oye el Corán? Dime: sí, o desde hoy."
+ ],
+ "starts": [
+  0.3,
+  2.42,
+  3.87,
+  6.16,
+  9.65,
+  11.38,
+  14.16,
+  18.02,
+  25.7,
+  27.73
+ ],
+ "ends": [
+  2.07,
+  3.37,
+  5.67,
+  8.55,
+  10.28,
+  13.55,
+  16.13,
+  25.1,
+  27.22,
+  30.29
+ ],
+ "duration": 31.99,
+ "sfx": [
+  {
+   "t": 7.36,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 10.15,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 17.669999999999998,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 17.82,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

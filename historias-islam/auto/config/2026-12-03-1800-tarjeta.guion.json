@@ -1,0 +1,56 @@
+{
+ "lines": [
+  "Noventa y nueve rollos de errores… contra una tarjeta. ¿Qué pesa más?",
+  "El Día del Juicio, le despliegan sus errores… hasta donde alcanza la vista.",
+  "¿Tienes alguna excusa? No, Señor.",
+  "Entonces sacan una tarjeta pequeña.",
+  "¿Qué es esta tarjeta… frente a todo esto?",
+  "Los rollos salen volando. Y la tarjeta pesa más.",
+  "En ella ponía: no hay más dios que Allah, y Muhammad es Su siervo y mensajero. Nada pesa más que el nombre de Allah.",
+  "Una frase. Más que todo.",
+  "¿La dices con el corazón? Escribe: la ilaja ila Allah."
+ ],
+ "starts": [
+  0.3,
+  4.49,
+  9.0,
+  11.43,
+  14.27,
+  18.29,
+  21.63,
+  28.04,
+  29.91
+ ],
+ "ends": [
+  3.99,
+  8.5,
+  10.92,
+  13.67,
+  16.5,
+  21.03,
+  27.54,
+  29.51,
+  32.65
+ ],
+ "duration": 34.25,
+ "sfx": [
+  {
+   "t": 12.43,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 17.99,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 18.14,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

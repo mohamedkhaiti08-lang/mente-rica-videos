@@ -1615,3 +1615,103 @@ def burbuja_amigo(d, g, x, y, r, t, pena=1.0, alpha=255, hacia=None, col=CREAM, 
             d.line([(lx * S, ly * S), ((lx - 2) * S, (ly + 12) * S)], fill=(150, 170, 190, int(a * pena * (1 - ph))), width=int(2 * S))
     if pena < 0.95:
         g.ellipse([x - r, y - r, x + r, y + r], fill=(90, 235, 228, int(90 * (1 - pena) * alpha / 255)))
+
+# ---------------- piezas del 3 dic 2026 (tele que parpadea, atril con el Corán abierto, ondas de recitación,
+#                  sombra que huye, rollos que se despliegan, tarjeta de luz; poses LEE, VE_TELE, CABIZBAJO) ----------------
+def tele(d, g, x, yb, t, on=1.0, alpha=255, col=CREAM, w=118, h=80):
+    """Tele encendida sobre un mueble bajo (x centro, yb = suelo). La pantalla parpadea en gris azulado frío."""
+    a = int(alpha); c = col + (a,)
+    d.rectangle([(x - w / 2 - 6) * S, (yb - 56) * S, (x + w / 2 + 6) * S, yb * S], outline=c, width=int(4 * S))
+    y1 = yb - 62; y0 = y1 - h
+    fl = 0.55 + 0.25 * math.sin(t * 17) * math.sin(t * 5.3) + 0.2 * math.sin(t * 31)
+    scr = (int(90 + 50 * fl), int(110 + 50 * fl), int(150 + 50 * fl))
+    d.rectangle([(x - w / 2) * S, y0 * S, (x + w / 2) * S, y1 * S], fill=scr + (int(a * (0.25 + 0.6 * on)),), outline=c, width=int(5 * S))
+    for i in range(5):                                   # rayas de "ruido"
+        yy = y0 + 10 + ((t * 70 + i * 17) % (h - 20))
+        d.line([((x - w / 2 + 8) * S, yy * S), ((x + w / 2 - 8) * S, yy * S)], fill=(200, 210, 230, int(a * 0.35 * on)), width=int(2 * S))
+    d.line([(x * S, y1 * S), (x * S, (yb - 56) * S)], fill=c, width=int(4 * S))
+    if on > 0: g.ellipse([x - 150, y0 - 90, x + 150, y1 + 80], fill=(120, 140, 200, int(70 * on * (0.7 + 0.3 * fl))))
+
+def atril(d, g, x, yb, t, luz=1.0, alpha=255, col=CREAM):
+    """Atril de madera en X (rahl) con el Corán abierto encima; luz 0..1 lo hace brillar (se está recitando)."""
+    a = int(alpha); c = col + (a,)
+    d.line([((x - 46) * S, yb * S), ((x + 30) * S, (yb - 74) * S)], fill=c, width=int(6 * S))
+    d.line([((x + 46) * S, yb * S), ((x - 30) * S, (yb - 74) * S)], fill=c, width=int(6 * S))
+    cy = yb - 82
+    for sg in (-1, 1):                                   # dos páginas abiertas
+        pts = [(x, cy + 6), (x + sg * 64, cy - 8), (x + sg * 62, cy - 40), (x, cy - 26)]
+        d.polygon([(p * S, q * S) for p, q in pts], fill=(250, 240, 215, int(a * (0.55 + 0.45 * luz))), outline=c)
+        for k in range(3):
+            yy = cy - 20 + 8 * k
+            d.line([((x + sg * 12) * S, (yy - 2) * S), ((x + sg * 52) * S, (yy - 9) * S)], fill=(120, 110, 90, int(a * 0.8)), width=int(2 * S))
+    if luz > 0: g.ellipse([x - 120, cy - 120, x + 120, cy + 70], fill=(120, 240, 235, int(130 * luz)))
+
+def ondas(d, g, x, y, t, k, rmax=330, n=3, periodo=2.4, col=(130, 240, 232), alpha=255, arco=(200, 340)):
+    """Ondas de luz (la recitación) que salen de (x, y) y se expanden; k 0..1 intensidad. Con estrellitas de 8 puntas en el borde."""
+    if k <= 0: return
+    for i in range(n):
+        ph = ((t / periodo) + i / n) % 1
+        r = 40 + ph * rmax; a = int(alpha * k * (1 - ph) * 0.9)
+        if a <= 2: continue
+        d.arc([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], arco[0], arco[1], fill=col + (a,), width=int(4 * S))
+        for j in range(3):
+            ang = math.radians(lerp(arco[0] + 15, arco[1] - 15, (j + 0.5) / 3) + 10 * i)
+            star8(d, x + r * math.cos(ang), y + r * math.sin(ang), 7, t + j, alpha=a)
+    g.ellipse([x - rmax * 0.6, y - rmax * 0.6, x + rmax * 0.6, y + rmax * 0.4], fill=(90, 235, 228, int(60 * k)))
+
+def sombra_huye(d, x0, x1, u, alpha, t, k=0.5, seed=0, hunde=0.0, col=(96, 86, 118)):
+    """Sombra que HUYE de x0 a x1 (u 0..1, rápido) inclinada y con estela; hunde 0..1 la mete en la tierra."""
+    if alpha <= 0: return
+    x = lerp(x0, x1, u)
+    for j in range(4):                                   # estela
+        xe = x + (x0 - x1) * 0.06 * (j + 1) * min(1, u * 4) * (1 - u)
+        sombra(d, xe, k * (1 - 0.12 * j), alpha * 0.22 * (1 - u), t + seed + j, col=col, y0=GY + 280 * k * hunde)
+    sombra(d, x, k, alpha, t + seed, col=col, y0=GY + 280 * k * hunde)
+
+LEE = dict(head=(26, -200), neck=(14, -164), hip=(-10, -40), le=(46, -118), lh=(92, -112), re=(54, -112), rh=(100, -106),
+           lk=(48, -40), lf=(18, -6), rk=(38, -30), rf=(4, -4))            # sentado, lee/recita ante el atril (manos en x+96, GY-110)
+VE_TELE = dict(head=(4, -206), neck=(0, -168), hip=(-10, -40), le=(26, -110), lh=(54, -58), re=(30, -108), rh=(60, -60),
+               lk=(48, -40), lf=(18, -6), rk=(38, -30), rf=(4, -4))        # sentado mirando la tele
+CABIZBAJO = dict(VE_TELE); CABIZBAJO.update(head=(30, -168), neck=(20, -136), le=(34, -92), lh=(60, -50), re=(38, -94), rh=(66, -52))
+
+PAPEL = (226, 214, 190)
+def rollo(d, x, y, largo, t, alpha=255, col=PAPEL, lineas=(96, 84, 92), alto=34, dir_=-1, ondula=1.0, seed=0):
+    """Rollo de escritura que se DESPLIEGA desde (x, y) hacia dir_ (−1 izquierda) una longitud 'largo'; con líneas de texto."""
+    if alpha <= 0: return
+    a = int(alpha); rnd = random.Random(seed)
+    if largo > 4:
+        n = max(2, int(largo / 22))
+        top = [(x + dir_ * largo * i / n, y - alto / 2 + 6 * ondula * math.sin(i * 0.7 + t * 1.5 + seed)) for i in range(n + 1)]
+        bot = [(px, py + alto) for px, py in top][::-1]
+        d.polygon([(p * S, q * S) for p, q in top + bot], fill=col + (int(a * 0.92),))
+        for i in range(n):
+            px, py = top[i]
+            for k in range(2):
+                ln = rnd.uniform(8, 16)
+                d.line([((px + dir_ * 3) * S, (py + 10 + 12 * k) * S), ((px + dir_ * (3 + ln)) * S, (py + 10 + 12 * k) * S)], fill=lineas + (int(a * 0.85),), width=int(2 * S))
+        ex, ey = top[-1]
+        d.ellipse([(ex - 9) * S, (ey - 2) * S, (ex + 9) * S, (ey + alto + 2) * S], fill=col + (a,), outline=lineas + (a,), width=int(2 * S))
+    d.ellipse([(x - 13) * S, (y - alto / 2 - 4) * S, (x + 13) * S, (y + alto / 2 + 4) * S], fill=col + (a,), outline=lineas + (a,), width=int(3 * S))
+
+def rollo_cerrado(d, x, y, alpha=255, rot=0.0, col=PAPEL, l=58, r=12, lineas=(96, 84, 92)):
+    """Rollo enrollado (cilindro tumbado) en (x, y), girado rot rad; para apilar en un plato o hacerlos volar."""
+    if alpha <= 0: return
+    a = int(alpha); cr, sr = math.cos(rot), math.sin(rot)
+    def q(u, v): return ((x + u * cr - v * sr) * S, (y + u * sr + v * cr) * S)
+    d.polygon([q(-l / 2, -r), q(l / 2, -r), q(l / 2, r), q(-l / 2, r)], fill=col + (a,), outline=lineas + (a,))
+    d.line([q(-l / 2 + 6, 0), q(l / 2 - 6, 0)], fill=lineas + (int(a * 0.6),), width=int(2 * S))
+    for u in (-l / 2, l / 2):
+        cx_, cy_ = q(u, 0)
+        d.ellipse([cx_ - r * S * 0.55, cy_ - r * S, cx_ + r * S * 0.55, cy_ + r * S], fill=col + (a,), outline=lineas + (a,), width=int(2 * S))
+
+def tarjeta(d, g, x, y, k, t, brillo=0.0, alpha=255, w=96, h=60, col=(250, 242, 220), txt=True):
+    """Tarjeta pequeña (la shahada) centrada en (x, y); k escala; brillo 0..1 la enciende en turquesa-dorado."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); w2, h2 = w * k / 2, h * k / 2
+    d.rounded_rectangle([(x - w2) * S, (y - h2) * S, (x + w2) * S, (y + h2) * S], radius=int(6 * k * S), fill=col + (a,), outline=(255, 230, 160, a), width=int(3 * S))
+    if txt:
+        for i, ln in enumerate((0.62, 0.86, 0.48)):
+            yy = y - h2 + h * k * (0.3 + 0.2 * i)
+            d.line([((x - w2 * ln) * S, yy * S), ((x + w2 * ln) * S, yy * S)], fill=(40, 120, 120, a), width=int(max(2, 3 * k) * S))
+    star8(d, x, y - h2 - 12 * k, 8 * k, t * 0.6, alpha=int(a * (0.4 + 0.6 * brillo)))
+    g.ellipse([x - 90 * k, y - 80 * k, x + 90 * k, y + 80 * k], fill=(120, 240, 230, int((50 + 170 * brillo) * alpha / 255)))
