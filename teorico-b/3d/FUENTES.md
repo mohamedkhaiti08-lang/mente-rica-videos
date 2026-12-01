@@ -20,7 +20,7 @@ Ojo: el Reglamento General de Circulación se modificó en junio de 2025 (BOE 17
 | r302_der / r302_izq | NO / SÍ | R-302: giro a la derecha prohibido (no dice nada de la izquierda) | autofacil.es "Significado señales de prohibición"; diariomotor.com (DGT) |
 | r303_izq / r303_der | NO / SÍ | R-303: giro a la izquierda prohibido (no prohíbe la derecha) | ídem |
 | r303_sentido | NO | La R-303 incluye también la prohibición del cambio de sentido de la marcha | autofacil.es; diariomotor.com ("La DGT nos examina": la R-303 prohíbe girar a la izquierda y cambiar de sentido) |
-| r101_der | NO | R-101 Entrada prohibida: prohíbe entrar en esa calle | catálogo de señales (RD 465/2025); ver nota del 03/11 en publicados.md |
+| r101_der / r101_izq | NO / NO | R-101 Entrada prohibida: prohíbe entrar en esa calle, sea a la derecha o a la izquierda (r101_izq añadida el 01/12/2026: misma señal y misma norma, calle a la izquierda) | catálogo de señales (RD 465/2025); ver nota del 03/11 en publicados.md |
 | amarilla_cont / _parar | NO / NO | Línea amarilla continua en el bordillo: prohibida la parada y el estacionamiento (art. 171.b RGC) | race.es "Marcas viales"; practicatest.com |
 | amarilla_disc / _parar | NO / SÍ | Línea amarilla discontinua en el bordillo: prohibido estacionar (o restricción temporal); parar sí | practicatest.com; tuteorica.com tema 7 marcas viales |
 | zigzag | NO | Zigzag amarillo: prohibido estacionar, lugar reservado a otro uso | practicatest.com (marca amarilla en zigzag) |

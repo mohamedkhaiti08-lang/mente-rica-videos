@@ -24,7 +24,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 30/11/2026 (22:45, Aprender + programar): 30/11 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 1/12 → 1/12: prioridad 10:00 (ambulancia NO · der_sin NO · izq_sin SÍ) + aparcar 18:00 (amarilla_cont NO · r308 NO · plaza_blanca SÍ). Próxima ejecución: 2/12 mezcla + giro (en giro, probar r303_izq de 1ª situación: estaba en el giro de 3.748).
 
-## 3D: pistas (30/11/2026) — Metricool, TikTok 16-29/11
+- 01/12/2026 (22:45, Aprender + programar): 1/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 2/12 → 2/12: mezcla 10:00 (peaton NO · r101_der NO · amarilla_disc_parar SÍ) + giro 18:00 (r303_izq NO · r101_izq NO · r302_izq SÍ; r101_izq = situación NUEVA, entrada prohibida a la izquierda). Próxima ejecución: 3/12 prioridad + aparcar.
+
+## 3D: pistas (01/12/2026) — Metricool, TikTok 17/11-30/11
+- **28/11 18:00 giro (r303_izq NO · r101_der NO · r302_izq SÍ) sigue subiendo: 4.021 vistas** / 123 likes / 2 com. / 4 compart. = 3,5 veces la media → nº 1 de la ventana. Ningún otro giro pasa de 1.381.
+- Nuevos: 30/11 10:00 mezcla (r303_sentido · stop_otro · amarilla_disc_parar, 35 s) = **862** / 45 likes (5,2 %) / 1 com.; 30/11 18:00 giro (r101_der · r303_der · r302_der, las 3 «¿a la derecha?», 33 s) = **707** / 26 likes / 1 com. → abrir con r101_der y no con r303_izq no funcionó. Los 2 del 1/12 aún no salen.
+- Actualizados: 29/11 aparcar 1.135; 27/11 aparcar 1.129; 18/11 mezcla 2.696; 24/11 mezcla 1.483; 18/11 giro 1.381; 19/11 aparcar 1.344.
+- Media 3D (24 vídeos, 17-30/11): **1.133**; mediana 914. Por TEMA: **giro 1.381** de media pero mediana 750 (lo sube un solo vídeo; los otros 5 entre 675 y 1.381), **mezcla 1.266** (mediana 919), **aparcar 1.073** (mediana 1.065, el más regular: 891-1.344, y los 3 últimos > 1.000), **prioridad 810** (mediana 768, el más flojo: 687-1.019). El giro de 4.021 es una situación/vídeo, no un tema: ningún TEMA llega al doble de la media → rotación 1:1:1:1.
+- Hora: 10:00 = 1.051 (12) vs 18:00 = 1.214 (12); en mediana 902 vs 1.010 → la tarde gana por 2ª vez seguida (también sin el viral: 18:00 sin él = 959). Pista débil; se mantienen 10:00 y 18:00 (giro y aparcar a las 18:00).
+- Pista de giro: los giros que abren con r303_izq (prohibido girar a la izquierda) = 995 y 4.021; los que no = 1.381, 766, 734, 675, 707. Como el único trío posible con r303_izq ya salió el 28/11, se añade la situación NUEVA **r101_izq** (entrada prohibida en la calle de la izquierda; misma norma R-101, FUENTES.md) para poder repetir el patrón del viral (r303_izq NO · entrada prohibida NO · r302_izq SÍ trampa, las 3 «¿a la izquierda?») sin repetir trío.
+- Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (30/11/2026) — Metricool, TikTok 16-29/11
 - **SORPRESA: 28/11 18:00 giro (r303_izq NO · r101_der NO · r302_izq SÍ trampa, día, 33 s) = 3.748 vistas** / 116 likes (3,1 %) / 2 com. / 3 compart. (el día anterior iba por 915) → nº 1 de la ventana, 3,3 veces la media. Es el primer giro que abre con r303_izq (prohibido girar a la izquierda); los otros giros con r101_der + r302_izq (24/11 730, 26/11 673) se quedaron abajo → la pista es **r303_izq** (o el patrón NO · NO · SÍ trampa), no el tema en sí. Próximo giro: forzar r303_izq con otras dos situaciones.
 - **Experimento 29/11 10:00 prioridad (trío exacto del viral nº 1: peaton · ceda_mio · ceda_otro) = 726** / 12 likes / 1 com. → CONFIRMADO: el viral no era el trío. Repetir tríos no sirve. 29/11 18:00 aparcar (vado · r308_parar · zigzag) = 923 / 25 likes.
 - Actualizados: 27/11 aparcar 1.120 (sigue subiendo); 24/11 mezcla 1.478; 18/11 mezcla 2.690; 28/11 mezcla 909; 25/11 aparcar 989.

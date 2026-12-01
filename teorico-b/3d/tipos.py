@@ -69,6 +69,10 @@ TIPOS = {
      voz_q=["Quieres entrar en esa calle de la derecha. ¿Puedes?", "Mira bien esa calle. ¿Puedes girar a la derecha?"],
      voz_r=["No. Esa calle tiene entrada prohibida.", "No. Señal de entrada prohibida: no puedes entrar."],
      rotulo="ENTRADA PROHIBIDA: NO PUEDES ENTRAR", norma="Señal R-101"),
+ "r101_izq": dict(tema="giro", escena="giro", grupo="r101", resp="NO", senal="r101", giro="izq", pregunta="¿Puedes girar a la izquierda?",
+     voz_q=["Quieres entrar en esa calle de la izquierda. ¿Puedes?", "Mira bien la calle de la izquierda. ¿Puedes girar?"],
+     voz_r=["No. Esa calle tiene entrada prohibida.", "No. Entrada prohibida: por ahí no se entra."],
+     rotulo="ENTRADA PROHIBIDA: NO PUEDES ENTRAR", norma="Señal R-101"),
  # ---------- tema APARCAR (marcas en el bordillo, vado, paso de peatones, R-308) ----------
  "amarilla_cont": dict(tema="aparcar", escena="aparcar", grupo="amarilla_cont", resp="NO", marca="amarilla_cont", pregunta="¿Puedes aparcar aquí?",
      voz_q=["Hay un hueco libre. ¿Puedes aparcar aquí?", "Mira el bordillo. ¿Aparcas aquí?"],

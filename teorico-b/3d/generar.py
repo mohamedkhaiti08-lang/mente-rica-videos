@@ -74,10 +74,11 @@ for i, c in enumerate(cr):
         c["lado"] = T["giro"]
         sig = T["senal"]
         if sig in ("r302", "r303"): senales.append(dict(tipo=sig, x=4.6, y=Y - 8.2, rz=-8))
-        if sig == "r101":                                          # calle de la derecha: entrada prohibida
-            senales += [dict(tipo="r101", x=5.3, y=Y - 6.4, rz=-30)]
+        if sig == "r101":                                          # calle de la derecha (o izquierda): entrada prohibida
+            sx = 1 if T["giro"] == "der" else -1
+            senales += [dict(tipo="r101", x=5.3, y=Y - 6.4, rz=-30) if sx > 0 else dict(tipo="r101", x=-4.7, y=Y - 5.0, rz=25)]   # a la izquierda, más cerca de la calzada para que no se corte en el encuadre
             for k in range(3):                                     # coches aparcados mirando hacia nosotros (sentido único hacia aquí)
-                aparcados.append(dict(x=14 + k * 6.5, y=Y + 2.9, rz=90))
+                aparcados.append(dict(x=sx * (14 + k * 6.5), y=Y + 2.9, rz=sx * 90))
         intermit.append(dict(t0=c["T0"], t1=L + 2.5, lado="izq" if t == "r303_sentido" else T["giro"]))
         continue
     if c["escena"] == "aparcar":
