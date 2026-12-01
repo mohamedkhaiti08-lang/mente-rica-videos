@@ -1,0 +1,66 @@
+{
+ "seed": 202612021,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "peaton",
+  "r101_der",
+  "amarilla_disc_parar"
+ ],
+ "intro": "Examen relámpago: un cruce, un giro y un sitio para aparcar.",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 34.07,
+ "cruces": [
+  {
+   "tipo": "peaton",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes pasar?",
+   "rotulo": "PASO DE PEATONES: PASA EL PEATÓN",
+   "q": "Prueba uno. ¿Puedes pasar?",
+   "escena": "cruce",
+   "r": "No. En el paso de peatones, el peatón tiene prioridad.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.3170833333333345,
+   "R": 7.3170833333333345,
+   "tr": 7.417083333333334,
+   "E": 10.723083333333335,
+   "L": 9.917083333333334
+  },
+  {
+   "tipo": "r101_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Prueba dos. Mira bien esa calle. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "No. Esa calle tiene entrada prohibida.",
+   "T0": 12.117083333333333,
+   "tq": 12.317083333333333,
+   "C": 15.532041666666666,
+   "R": 18.532041666666665,
+   "tr": 18.632041666666666,
+   "E": 21.166166666666665,
+   "L": 19.732041666666664
+  },
+  {
+   "tipo": "amarilla_disc_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA DISCONTINUA: PARAR SÍ, APARCAR NO",
+   "q": "Prueba tres. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "Sí. La discontinua solo prohíbe estacionar.",
+   "T0": 21.932041666666667,
+   "tq": 22.132041666666666,
+   "C": 24.94608333333333,
+   "R": 27.94608333333333,
+   "tr": 28.046083333333332,
+   "E": 30.859291666666664,
+   "L": 29.14608333333333
+  }
+ ]
+}
