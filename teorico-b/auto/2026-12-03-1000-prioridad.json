@@ -1,0 +1,66 @@
+{
+ "seed": 202612031,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "sem_rojo",
+  "stop_mio",
+  "stop_otro"
+ ],
+ "intro": "¿Circularías bien? Tres cruces, tres segundos.",
+ "final": "¿Cuántas has acertado? Pon tu número abajo.",
+ "dur": 34.15,
+ "cruces": [
+  {
+   "tipo": "sem_rojo",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes pasar?",
+   "rotulo": "SEMÁFORO EN ROJO: ESPERA",
+   "q": "Cruce uno. ¿Puedes pasar?",
+   "escena": "cruce",
+   "r": "No. Rojo es rojo: te quedas parado.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.355708333333334,
+   "R": 7.355708333333334,
+   "tr": 7.455708333333334,
+   "E": 9.831125,
+   "L": 9.955708333333334
+  },
+  {
+   "tipo": "stop_mio",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "TIENES STOP: CEDE EL PASO",
+   "q": "Cruce dos. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "No. El stop es tuyo: te paras y pasa él.",
+   "T0": 12.155708333333333,
+   "tq": 12.355708333333332,
+   "C": 14.152375,
+   "R": 17.152375,
+   "tr": 17.252375,
+   "E": 19.823666666666668,
+   "L": 19.752375
+  },
+  {
+   "tipo": "stop_otro",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE STOP: TE CEDE EL PASO",
+   "q": "Cruce tres. Mira las señales. ¿Pasas tú?",
+   "escena": "cruce",
+   "r": "Sí. Él tiene un stop: debe parar y dejarte pasar.",
+   "T0": 21.952375000000004,
+   "tq": 22.152375000000003,
+   "C": 24.51379166666667,
+   "R": 27.51379166666667,
+   "tr": 27.61379166666667,
+   "E": 30.752875000000003,
+   "L": 28.41379166666667
+  }
+ ]
+}
