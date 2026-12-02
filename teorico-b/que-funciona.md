@@ -26,7 +26,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 01/12/2026 (22:45, Aprender + programar): 1/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 2/12 → 2/12: mezcla 10:00 (peaton NO · r101_der NO · amarilla_disc_parar SÍ) + giro 18:00 (r303_izq NO · r101_izq NO · r302_izq SÍ; r101_izq = situación NUEVA, entrada prohibida a la izquierda). Próxima ejecución: 3/12 prioridad + aparcar.
 
-## 3D: pistas (01/12/2026) — Metricool, TikTok 17/11-30/11
+- 02/12/2026 (22:40, Aprender + programar): 2/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 3/12 → 3/12: prioridad 10:00 (sem_rojo NO · stop_mio NO · stop_otro SÍ trampa) + aparcar 18:00 (zigzag NO · amarilla_cont_parar NO · r308_parar SÍ trampa). Próxima ejecución: 4/12 mezcla + giro.
+
+## 3D: pistas (02/12/2026) — Metricool, TikTok 18/11-01/12
+- Nuevos: 1/12 10:00 prioridad (ambulancia NO · der_sin NO · izq_sin SÍ trampa, 33 s) = **732** vistas / 57 likes (7,8 %, la mejor tasa de un prioridad) / 0 com. → abrir con la ambulancia NO sacó a prioridad de su techo (~700-900). 1/12 18:00 aparcar (amarilla_cont NO · r308 NO · plaza_blanca SÍ, 34 s) = **789** / 27 likes / 1 com. (1 día; los aparcar suelen subir hasta ~1.000-1.350 en 2-3 días).
+- Actualizados: 28/11 giro **4.175** (nº 1, 3,7 veces la media); 18/11 mezcla 2.698; 24/11 mezcla 1.486; 18/11 giro 1.383; 19/11 aparcar 1.352; 29/11 aparcar 1.210.
+- Media 3D (24 vídeos, 18/11-1/12): **1.131**; mediana 911. Por TEMA: giro 1.412 (mediana 753: un solo viral), mezcla 1.276 (mediana 922), **aparcar 1.074 (mediana 1.073, el más regular)**, **prioridad 764 (mediana 735, el peor: 688-913, 6 de 6 por debajo de la media)**. Ningún tema al doble → rotación 1:1:1:1.
+- Hora: 10:00 = 1.043 (mediana 911) vs 18:00 = 1.219 (mediana 899) → empate en mediana; se mantienen 10:00 y 18:00.
+- Situaciones en los vídeos > 1.300: r302_izq (2), r303_izq/r303_sentido, r308_parar, zigzag, amarilla_cont, sem_rojo, r302_der, amarilla_disc_parar. Patrón: preguntas con señal o marca muy visible y trampa (SÍ) al final.
+- Prueba de hoy en prioridad: trío solo de SEÑALES (semáforo rojo, STOP propio, STOP del otro) con trampa final STOP-del-otro = SÍ, imitando el patrón del giro viral (dos prohibiciones y una señal parecida que sí permite). Aparcar: dos de las situaciones de los 2 mejores aparcar (zigzag, r308_parar) + amarilla_cont_parar, las tres sobre señal/marca y patrón NO · NO · SÍ.
+- Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (01/12/2026) — Metricool, TikTok 17/11-30/11
 - **28/11 18:00 giro (r303_izq NO · r101_der NO · r302_izq SÍ) sigue subiendo: 4.021 vistas** / 123 likes / 2 com. / 4 compart. = 3,5 veces la media → nº 1 de la ventana. Ningún otro giro pasa de 1.381.
 - Nuevos: 30/11 10:00 mezcla (r303_sentido · stop_otro · amarilla_disc_parar, 35 s) = **862** / 45 likes (5,2 %) / 1 com.; 30/11 18:00 giro (r101_der · r303_der · r302_der, las 3 «¿a la derecha?», 33 s) = **707** / 26 likes / 1 com. → abrir con r101_der y no con r303_izq no funcionó. Los 2 del 1/12 aún no salen.
 - Actualizados: 29/11 aparcar 1.135; 27/11 aparcar 1.129; 18/11 mezcla 2.696; 24/11 mezcla 1.483; 18/11 giro 1.381; 19/11 aparcar 1.344.
