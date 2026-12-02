@@ -1,0 +1,68 @@
+{
+ "lines": [
+  "Allah te lo da todo… y un pobre te pide un poco. ¿Qué haces?",
+  "El Profeta, la paz sea con él, contó: un leproso, un calvo y un ciego.",
+  "Un ángel los curó, y les dio una camella, una vaca y una oveja.",
+  "Años después, tenían valles enteros.",
+  "Entonces llegó un pobre: dame uno, por Allah, que te curó.",
+  "Dos dijeron: esto lo heredé.",
+  "El ciego dijo: coge lo que quieras.",
+  "¿Quién era ese pobre?",
+  "Era el ángel, probándolos. Allah se enfadó con los dos… y se complació con el ciego.",
+  "Lo que tienes, te lo dieron.",
+  "¿Tú qué habrías dicho? Dímelo abajo."
+ ],
+ "starts": [
+  0.3,
+  3.52,
+  7.68,
+  11.19,
+  13.74,
+  16.95,
+  18.79,
+  21.2,
+  24.18,
+  29.09,
+  31.02
+ ],
+ "ends": [
+  3.17,
+  7.33,
+  10.84,
+  13.28,
+  16.6,
+  18.49,
+  20.71,
+  22.48,
+  28.59,
+  30.57,
+  32.91
+ ],
+ "duration": 34.51,
+ "sfx": [
+  {
+   "t": 8.08,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 11.49,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 23.83,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 23.98,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

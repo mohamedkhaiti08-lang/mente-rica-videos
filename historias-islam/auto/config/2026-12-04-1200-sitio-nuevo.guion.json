@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes qué dice un musulmán al llegar a un sitio nuevo?",
+  "Los dos llegan de noche a un sitio que no conocen.",
+  "Uno entra sin decir nada.",
+  "El otro dice: me refugio en las palabras perfectas de Allah, del mal de lo que ha creado.",
+  "Día tres.",
+  "Día siete. Uno ya no duerme tranquilo.",
+  "¿Y el otro? ¿Hasta cuándo le dura?",
+  "El Profeta, la paz sea con él, dijo: quien lo diga al llegar a un sitio, nada le hará daño hasta que se vaya de allí.",
+  "Antes de entrar, dilo.",
+  "¿Te la sabías? Mándasela a quien se va de viaje."
+ ],
+ "starts": [
+  0.3,
+  3.51,
+  6.69,
+  8.74,
+  14.24,
+  15.89,
+  18.55,
+  22.04,
+  28.34,
+  30.12
+ ],
+ "ends": [
+  3.16,
+  6.24,
+  8.24,
+  13.34,
+  14.89,
+  17.95,
+  20.15,
+  27.73,
+  29.62,
+  32.59
+ ],
+ "duration": 34.28,
+ "sfx": [
+  {
+   "t": 10.74,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 14.84,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 21.689999999999998,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 21.84,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

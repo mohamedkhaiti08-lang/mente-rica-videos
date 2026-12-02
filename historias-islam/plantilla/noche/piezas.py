@@ -1715,3 +1715,119 @@ def tarjeta(d, g, x, y, k, t, brillo=0.0, alpha=255, w=96, h=60, col=(250, 242, 
             d.line([((x - w2 * ln) * S, yy * S), ((x + w2 * ln) * S, yy * S)], fill=(40, 120, 120, a), width=int(max(2, 3 * k) * S))
     star8(d, x, y - h2 - 12 * k, 8 * k, t * 0.6, alpha=int(a * (0.4 + 0.6 * brillo)))
     g.ellipse([x - 90 * k, y - 80 * k, x + 90 * k, y + 80 * k], fill=(120, 240, 230, int((50 + 170 * brillo) * alpha / 255)))
+
+# ---------------- piezas del 4 dic 2026 (tienda de campaña, maleta, cerco de luz, animales de rebaño) ----------------
+LONA = (24, 30, 38)
+def tienda(d, g, x, w=260, h=200, luz=0.0, hundida=0.0, alpha=255, col=CREAM, fondo=LONA):
+    """Tienda de campaña triangular con la puerta abierta (luz 0..1 enciende el interior; hundida 0..1 la deja caída)."""
+    a = int(alpha); c = col + (a,)
+    ax, ay = x + 18 * hundida, GY - h * (1 - 0.22 * hundida)
+    pts = [(x - w / 2, GY), (ax, ay), (x + w / 2, GY)]
+    d.polygon([(p * S, q * S) for p, q in pts], fill=fondo + (a,), outline=c, width=int(4 * S))
+    dw = w * 0.2; dh = h * 0.62
+    door = [(x - dw, GY), (lerp(x, ax, 0.6), GY - dh * (1 - 0.15 * hundida)), (x + dw, GY)]
+    ic = tuple(int(lerp(8, v, luz)) for v in (250, 215, 140))
+    d.polygon([(p * S, q * S) for p, q in door], fill=ic + (a,), outline=c, width=int(3 * S))
+    d.line([(ax * S, ay * S), (ax * S, (ay - 22) * S)], fill=c, width=int(5 * S))
+    for sx in (-1, 1):                                   # vientos y piquetas
+        px = x + sx * (w / 2 + 46)
+        d.line([(lerp(ax, x + sx * w / 2, 0.25) * S, lerp(ay, GY, 0.25) * S), (px * S, GY * S)], fill=col + (int(a * 0.55),), width=int(2 * S))
+        d.line([(px * S, (GY - 10) * S), (px * S, (GY + 6) * S)], fill=c, width=int(4 * S))
+    if luz > 0: g.polygon([(p, q) for p, q in door], fill=(250, 215, 140, int(110 * luz)))
+
+def maleta(d, x, yb, alpha=255, col=CREAM, w=74, h=56, fondo=(40, 48, 60)):
+    """Maleta con asa: x centro, yb base (si se lleva en la mano, asa en (x, yb - h - 16))."""
+    a = int(alpha); c = col + (a,)
+    d.rounded_rectangle([(x - w / 2) * S, (yb - h) * S, (x + w / 2) * S, yb * S], radius=8 * S, fill=fondo + (a,), outline=c, width=int(4 * S))
+    d.rounded_rectangle([(x - 14) * S, (yb - h - 16) * S, (x + 14) * S, (yb - h + 2) * S], radius=6 * S, outline=c, width=int(4 * S))
+    for xx in (x - w / 4, x + w / 4): d.line([(xx * S, (yb - h + 6) * S), (xx * S, (yb - 6) * S)], fill=col + (int(a * 0.6),), width=int(3 * S))
+
+CON_MALETA = dict(P["stand"]); CON_MALETA.update(re=(30, -206), rh=(44, -146))      # de pie, la mano derecha baja agarra el asa (maleta en x+44, base GY-74)
+
+def cerco_luz(d, g, cx, rx, k, t, pulso=0.0, ry=46, n=16, alto=170, col=(130, 240, 232)):
+    """Cerco de luz en el suelo: anillo elíptico + columnas de luz alrededor (k 0..1 se levanta; pulso 0..1 destello)."""
+    if k <= 0: return
+    a = int(210 * k * (0.85 + 0.15 * math.sin(t * 3)) + 45 * pulso)
+    rr = rx * (0.5 + 0.5 * k)
+    d.ellipse([(cx - rr) * S, (GY - ry) * S, (cx + rr) * S, (GY + ry) * S], outline=col + (min(255, a),), width=int(4 * S))
+    for i in range(n):
+        ang = 2 * math.pi * i / n + t * 0.25
+        px, py = cx + rr * math.cos(ang), GY + ry * math.sin(ang)
+        hh = alto * k * (0.75 + 0.25 * math.sin(t * 2.4 + i)) * (1 + 0.4 * pulso)
+        for j in range(6):
+            y0, y1 = py - hh * j / 6, py - hh * (j + 1) / 6
+            d.line([(px * S, y0 * S), (px * S, y1 * S)], fill=col + (int(min(255, a) * (1 - j / 6) * 0.9),), width=int(4 * S))
+        d.ellipse([(px - 4) * S, (py - 4) * S, (px + 4) * S, (py + 4) * S], fill=(225, 255, 250, min(255, a)))
+    g.ellipse([cx - rr, GY - alto * k * 1.1, cx + rr, GY + ry], fill=col + (int((40 + 60 * pulso) * k),))
+
+def animal(d, kind, x, k=1.0, t=0.0, alpha=255, lado=1, gris=0.0, col=CREAM, fondo=LONA, andar=0.0, seed=0):
+    """Animal de trazo con los pies en el suelo: kind 'camello', 'vaca' u 'oveja'. lado=1 mira a la derecha. gris 0..1 lo apaga."""
+    if alpha <= 0 or k <= 0: return
+    c0 = tuple(int(lerp(a, b, gris)) for a, b in zip(col, (110, 108, 118)))
+    a = int(alpha); c = c0 + (a,); w = max(3, 9 * k) * S
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (GY + py * k) * S
+    sw = math.sin(t * 6 + seed) * andar
+    if kind == "oveja":
+        legs, by = (-22, -8, 10, 24), -54
+        for i, lx in enumerate(legs): d.line([(X(lx), Y(by + 10)), (X(lx + (6 if i % 2 else -6) * sw), Y(0))], fill=c, width=int(w))
+        for bx, byy, r in ((-24, -6, 24), (0, -16, 28), (24, -6, 24), (-10, 10, 22), (14, 10, 22), (0, 0, 26)):
+            d.ellipse([X(bx) - r * k * S, Y(by + byy) - r * k * S, X(bx) + r * k * S, Y(by + byy) + r * k * S], fill=c)
+        hx, hy = 46, by - 16
+        d.ellipse([X(hx) - 15 * k * S, Y(hy) - 12 * k * S, X(hx) + 15 * k * S, Y(hy) + 12 * k * S], fill=(46, 50, 60, a), outline=c, width=int(3 * k * S))
+        return
+    if kind == "vaca":
+        y0, y1, bx0, bx1 = -118, -66, -62, 52
+        legs = (-52, -36, 32, 46)
+    else:  # camello
+        y0, y1, bx0, bx1 = -150, -104, -58, 50
+        legs = (-48, -34, 30, 44)
+    for i, lx in enumerate(legs):
+        d.line([(X(lx), Y(y1 - 4)), (X(lx + (8 if i % 2 else -8) * sw), Y(0))], fill=c, width=int(w))
+    box = sorted([X(bx0), X(bx1)])
+    d.rounded_rectangle([box[0], Y(y0), box[1], Y(y1)], radius=int(20 * k * S), fill=fondo + (a,), outline=c, width=int(w * 0.6))
+    if kind == "camello":
+        d.chord([X(-40) if lado > 0 else X(30), Y(y0 - 52), X(30) if lado > 0 else X(-40), Y(y0 + 40)], 180, 360, fill=fondo + (a,), outline=c, width=int(w * 0.6))
+        pts = [(46, -140), (80, -150), (96, -196), (112, -214)]
+        d.line([(X(px), Y(py)) for px, py in pts], fill=c, width=int(w * 1.2), joint="curve")
+        hx0, hx1 = sorted([X(104), X(146)])
+        d.ellipse([hx0, Y(-228), hx1, Y(-204)], fill=c)
+        d.line([(X(-58), Y(-138)), (X(-70), Y(-104))], fill=c, width=int(w * 0.5))
+    else:
+        d.line([(X(50), Y(-108)), (X(70), Y(-128))], fill=c, width=int(w))
+        d.rounded_rectangle(sorted([X(62), X(96)]) and [min(X(62), X(96)), Y(-146), max(X(62), X(96)), Y(-118)], radius=int(10 * k * S), fill=c)
+        for hx in (64, 82): d.line([(X(hx), Y(-144)), (X(hx - 6), Y(-162))], fill=c, width=int(w * 0.5))
+        d.line([(X(-62), Y(-112)), (X(-74), Y(-76))], fill=c, width=int(w * 0.5))
+        for sx, sy in ((-30, -100), (10, -92)): d.ellipse([X(sx) - 9 * k * S, Y(sy) - 7 * k * S, X(sx) + 9 * k * S, Y(sy) + 7 * k * S], fill=c)
+
+def rebano(d, kind, x0, x1, n, k, t, alpha=255, gris=0.0, seed=1, lado=None):
+    """Rebaño de n animales repartidos entre x0 y x1 (los primeros aparecen antes: usa n fraccionario para hacerlo crecer)."""
+    rnd = random.Random(seed)
+    pos = [(rnd.uniform(x0, x1), rnd.uniform(0.82, 1.08), rnd.choice((-1, 1)) if lado is None else lado, rnd.random() * 6) for _ in range(int(math.ceil(n)) + 1)]
+    for i in range(int(math.ceil(n))):
+        px, kk, ld, ph = pos[i]
+        aa = alpha * min(1, n - i) if n - i < 1 else alpha
+        animal(d, kind, px + 6 * math.sin(t * 0.6 + ph), k * kk * (0.6 + 0.4 * min(1, (n - i))), t, aa, ld, gris, seed=i)
+
+def manchas(d, x, p, k=1.0, alpha=255, col=(120, 84, 96), seed=2):
+    """Manchas oscuras sobre la figura (enfermedad de la piel). alpha 0 = curado."""
+    if alpha <= 0: return
+    rnd = random.Random(seed)
+    for j in ("neck", "le", "re", "hip", "lk", "rk", "lh", "rh"):
+        for _ in range(1):
+            px, py = p[j][0] * k + rnd.uniform(-12, 12), p[j][1] * k + rnd.uniform(-12, 12)
+            r = rnd.uniform(6, 10) * k
+            d.ellipse([(x + px - r) * S, (GY + py - r) * S, (x + px + r) * S, (GY + py + r) * S], fill=col + (int(alpha),))
+
+def pelo(d, x, p, k=1.0, alpha=255, col=CREAM):
+    """Mechones de pelo sobre la cabeza (el calvo curado)."""
+    if alpha <= 0: return
+    hx, hy = x + p["head"][0] * k, GY + p["head"][1] * k
+    for i in range(7):
+        ang = math.pi + 0.35 + i * (math.pi - 0.7) / 6
+        bx, by = hx + 30 * k * math.cos(ang), hy + 30 * k * math.sin(ang)
+        d.line([(bx * S, by * S), ((bx + 16 * k * math.cos(ang)) * S, (by + 16 * k * math.sin(ang) - 6 * k) * S)], fill=col + (int(alpha),), width=int(6 * k * S))
+
+CIEGO = dict(P["stand"]); CIEGO.update(head=(16, -290), re=(30, -206), rh=(56, -168))           # tantea con el bastón (mano en x+56, GY-168)
+NIEGA = dict(P["stand"]); NIEGA.update(head=(-16, -296), le=(-30, -208), lh=(24, -196), re=(30, -208), rh=(-24, -192))   # brazos cruzados y gira la cara (se niega)
+POBRE = dict(P["stand"]); POBRE.update(head=(14, -280), neck=(10, -244), le=(-14, -196), lh=(-20, -150), re=(40, -206), rh=(78, -200))  # encorvado, tiende la mano
