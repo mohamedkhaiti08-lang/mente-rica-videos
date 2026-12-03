@@ -28,7 +28,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 02/12/2026 (22:40, Aprender + programar): 2/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 3/12 → 3/12: prioridad 10:00 (sem_rojo NO · stop_mio NO · stop_otro SÍ trampa) + aparcar 18:00 (zigzag NO · amarilla_cont_parar NO · r308_parar SÍ trampa). Próxima ejecución: 4/12 mezcla + giro.
 
-## 3D: pistas (02/12/2026) — Metricool, TikTok 18/11-01/12
+- 03/12/2026 (Aprender + programar): 3/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 4/12 → 4/12: mezcla 10:00 (ambulancia NO · vado NO · r302_izq SÍ trampa) + giro 18:00 (r303_izq NO · r302_der NO · r303_der SÍ trampa). Próxima ejecución: 5/12 prioridad + aparcar.
+
+## 3D: pistas (03/12/2026) — Metricool, TikTok 19/11-02/12
+- **2/12 18:00 giro (r303_izq NO · r101_izq NO · r302_izq SÍ trampa, 33 s) = 1.833 vistas en ~1 día** / 95 likes / 1 com. / 9 compartidos (récord de compartidos) → 2º mejor de la ventana. **Pista CONFIRMADA: los 2 giros que abren con r303_izq (prohibido girar a la izquierda) = 4.289 y 1.833; los otros 4 giros = 679-767.** Siguiente giro: abrir otra vez con r303_izq.
+- 2/12 10:00 mezcla (peaton NO · r101_der NO · amarilla_disc_parar SÍ) = **960** / 62 likes / 2 com. (en la línea de las mezclas, ~930).
+- Actualizados: 28/11 giro **4.289** (nº 1); 24/11 mezcla 1.493; 19/11 aparcar 1.354; 29/11 aparcar 1.258; 27/11 aparcar 1.143; 1/12 aparcar 850; 1/12 prioridad 770.
+- Media 3D (24 vídeos, 19/11-2/12): **1.094**; mediana 922. Por TEMA: giro 1.511 (mediana 761: 2 virales con r303_izq, 4 flojos), aparcar 1.097 (mediana 1.081, el más regular: 850-1.354), mezcla 992 (mediana 929), prioridad 774 (mediana 758, 692-918, el peor). Ningún TEMA al doble de la media → rotación 1:1:1:1.
+- Hora: 10:00 = 908 (mediana 922) vs 18:00 = 1.280 (mediana 935) → la tarde gana en media por los giros; en mediana empate. Se mantienen 10:00 y 18:00 (giro y aparcar a las 18:00).
+- Prueba de hoy: giro con el patrón del viral (abre con r303_izq, NO · NO · SÍ trampa) pero la trampa es la MISMA señal R-303 vista desde el otro giro (r303_der: «solo prohíbe la izquierda») y r302_der en medio (confusión R-302/R-303). Mezcla: abre con la ambulancia (la mejor tasa de likes de prioridad, 7,8 %; ojo: la mezcla del 20/11 que abría con ambulancia hizo 719), vado y trampa final r302_izq.
+- Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (02/12/2026) — Metricool, TikTok 18/11-01/12
 - Nuevos: 1/12 10:00 prioridad (ambulancia NO · der_sin NO · izq_sin SÍ trampa, 33 s) = **732** vistas / 57 likes (7,8 %, la mejor tasa de un prioridad) / 0 com. → abrir con la ambulancia NO sacó a prioridad de su techo (~700-900). 1/12 18:00 aparcar (amarilla_cont NO · r308 NO · plaza_blanca SÍ, 34 s) = **789** / 27 likes / 1 com. (1 día; los aparcar suelen subir hasta ~1.000-1.350 en 2-3 días).
 - Actualizados: 28/11 giro **4.175** (nº 1, 3,7 veces la media); 18/11 mezcla 2.698; 24/11 mezcla 1.486; 18/11 giro 1.383; 19/11 aparcar 1.352; 29/11 aparcar 1.210.
 - Media 3D (24 vídeos, 18/11-1/12): **1.131**; mediana 911. Por TEMA: giro 1.412 (mediana 753: un solo viral), mezcla 1.276 (mediana 922), **aparcar 1.074 (mediana 1.073, el más regular)**, **prioridad 764 (mediana 735, el peor: 688-913, 6 de 6 por debajo de la media)**. Ningún tema al doble → rotación 1:1:1:1.
