@@ -1,0 +1,59 @@
+{
+ "lines": [
+  "Dos frases que no pesan nada en la boca… y pesan muchísimo en la balanza. ¿Las sabes?",
+  "Uno se pasa el rato hablando de todo.",
+  "El otro dice en voz baja: subjanal-láhi wa bijamdihi. Subjanal-láhil adím.",
+  "¿Qué pesa más? ¿Todo eso… o dos plumas?",
+  "Las plumas… se vuelven montañas.",
+  "El Profeta, la paz sea con él, dijo: dos frases ligeras en la lengua, pesadas en la balanza y amadas por el Misericordioso.",
+  "Dos frases. Una montaña.",
+  "¿Las vas a decir hoy? Escríbelas abajo."
+ ],
+ "starts": [
+  0.3,
+  5.25,
+  7.77,
+  14.6,
+  18.42,
+  20.83,
+  28.0,
+  29.87
+ ],
+ "ends": [
+  4.8,
+  7.36,
+  12.0,
+  16.71,
+  20.23,
+  27.5,
+  29.42,
+  32.06
+ ],
+ "duration": 33.66,
+ "sfx": [
+  {
+   "t": 9.969999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 12.37,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 18.12,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 18.270000000000003,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

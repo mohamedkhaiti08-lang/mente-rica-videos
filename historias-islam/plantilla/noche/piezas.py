@@ -1831,3 +1831,161 @@ def pelo(d, x, p, k=1.0, alpha=255, col=CREAM):
 CIEGO = dict(P["stand"]); CIEGO.update(head=(16, -290), re=(30, -206), rh=(56, -168))           # tantea con el bastón (mano en x+56, GY-168)
 NIEGA = dict(P["stand"]); NIEGA.update(head=(-16, -296), le=(-30, -208), lh=(24, -196), re=(30, -208), rh=(-24, -192))   # brazos cruzados y gira la cara (se niega)
 POBRE = dict(P["stand"]); POBRE.update(head=(14, -280), neck=(10, -244), le=(-14, -196), lh=(-20, -150), re=(40, -206), rh=(78, -200))  # encorvado, tiende la mano
+
+# ---------------- 5 dic 2026: burro y gallo (Bujari 3303) · plumas y montañas de luz (Bujari 6406) ----------------
+def burro(d, x, k=1.0, t=0.0, alpha=255, lado=1, rebuzna=0.0, col=CREAM, fondo=LONA, gris=0.0):
+    """Burro de trazo con los pies en el suelo. lado=1 mira a la derecha. rebuzna 0..1 levanta la cabeza y abre la boca.
+    Devuelve (bx, by): punto de la boca (para colgar el bocadillo «¡IIH-AAA!»)."""
+    if alpha <= 0 or k <= 0: return (x, GY)
+    c0 = tuple(int(lerp(a_, b_, gris)) for a_, b_ in zip(col, (110, 108, 118)))
+    a = int(alpha); c = c0 + (a,); w = max(3, 11 * k) * S
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (GY + py * k) * S
+    def ell(px, py, rx, ry, fill):
+        x0, x1 = sorted([X(px - rx), X(px + rx)]); d.ellipse([x0, Y(py - ry), x1, Y(py + ry)], fill=fill)
+    for i, lx in enumerate((-58, -40, 34, 52)):
+        d.line([(X(lx), Y(-86)), (X(lx), Y(-4))], fill=c, width=int(w))
+        ell(lx + 3, -6, 10, 7, c)                                     # pezuña
+    box = sorted([X(-74), X(66)])
+    d.rounded_rectangle([box[0], Y(-156), box[1], Y(-80)], radius=int(34 * k * S), fill=fondo + (a,), outline=c, width=int(w * 0.55))
+    # cola con borla
+    d.line([(X(-72), Y(-140)), (X(-88), Y(-110)), (X(-88), Y(-84))], fill=c, width=int(w * 0.45), joint="curve")
+    ell(-88, -80, 8, 12, c)
+    r = rebuzna
+    hx, hy = 104 + 4 * r, -214 - 30 * r                             # nuca (base de las orejas)
+    # crin
+    for j in range(5):
+        u = j / 4; px, py = lerp(54, hx - 6, u), lerp(-150, hy + 4, u)
+        d.line([(X(px), Y(py)), (X(px - 10), Y(py - 14))], fill=c, width=int(6 * k * S))
+    d.line([(X(56), Y(-132)), (X(hx), Y(hy + 18))], fill=c, width=int(34 * k * S))   # cuello
+    ang = 0.55 - 1.05 * r                                           # hocico: hacia abajo-delante en reposo, hacia arriba al rebuznar
+    L = 70
+    mx, my = hx + L * math.cos(ang), hy + L * math.sin(ang)
+    d.line([(X(hx), Y(hy)), (X(mx), Y(my))], fill=c, width=int(38 * k * S))
+    ell(hx, hy, 22, 22, c); ell(mx, my, 22, 20, c)
+    # orejas largas (hojas) hacia arriba y atrás
+    for j, ea in enumerate((-1.75, -2.05)):
+        ea += -0.15 * r + 0.06 * math.sin(t * 2 + j)
+        bx, by = hx - 6 - 6 * j, hy - 10
+        L2 = 74
+        tx, ty = bx + L2 * math.cos(ea), by + L2 * math.sin(ea)
+        nx_, ny_ = -math.sin(ea), math.cos(ea)
+        pts = [(bx + 9 * nx_, by + 9 * ny_), ((bx + tx) / 2 + 13 * nx_, (by + ty) / 2 + 13 * ny_), (tx, ty),
+               ((bx + tx) / 2 - 13 * nx_, (by + ty) / 2 - 13 * ny_), (bx - 9 * nx_, by - 9 * ny_)]
+        d.polygon([(X(px), Y(py)) for px, py in pts], fill=c)
+        d.line([(X(lerp(bx, tx, 0.2)), Y(lerp(by, ty, 0.2))), (X(lerp(bx, tx, 0.8)), Y(lerp(by, ty, 0.8)))], fill=fondo + (a,), width=int(4 * k * S))
+    # ojo y ollar
+    ell(hx + 10 * math.cos(ang) - 6 * math.sin(ang), hy + 10 * math.sin(ang) - 8, 5, 5, fondo + (a,))
+    ell(mx + 10 * math.cos(ang), my + 10 * math.sin(ang) - 4, 4, 3, fondo + (a,))
+    # boca abierta
+    if r > 0.05:
+        op = 0.55 * r
+        q0 = (mx + 18 * math.cos(ang), my + 18 * math.sin(ang))
+        q1 = (mx - 30 * math.cos(ang - op) + 18 * math.sin(ang), my - 30 * math.sin(ang - op) + 18 * math.cos(ang) * 0.9)
+        q2 = (mx - 22 * math.cos(ang), my - 22 * math.sin(ang) + 10)
+        d.polygon([(X(px), Y(py)) for px, py in (q0, (q0[0] + 6 * math.sin(ang), q0[1] + 14 * r), q1, q2)], fill=(16, 18, 26, a))
+    return (x + lado * (mx + 20) * k, GY + (my - 20) * k)
+
+CRESTA = (232, 128, 112)
+def gallo(d, g, x, yb, k=1.0, t=0.0, alpha=255, lado=1, canta=0.0, col=CREAM):
+    """Gallo de trazo de pie en yb (p. ej. encima de una valla). canta 0..1 estira el cuello y abre el pico.
+    Devuelve (px, py): punta del pico."""
+    if alpha <= 0 or k <= 0: return (x, yb)
+    a = int(alpha); c = col + (a,)
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (yb + py * k) * S
+    # patas
+    for lx in (-8, 10):
+        d.line([(X(lx), Y(-36)), (X(lx), Y(0))], fill=GOLD + (a,), width=int(5 * k * S))
+        d.line([(X(lx - 10), Y(0)), (X(lx + 12), Y(0))], fill=GOLD + (a,), width=int(4 * k * S))
+    # cola (plumas en arco)
+    for i in range(5):
+        ang = math.radians(200 + 22 * i) + 0.06 * math.sin(t * 2 + i)
+        L = 70 - 6 * abs(i - 2)
+        x0, y0 = -26, -62
+        x1, y1 = x0 + L * math.cos(ang), y0 + L * math.sin(ang) - 20
+        d.line([(X(x0), Y(y0)), (X((x0 + x1) / 2 - 6), Y((y0 + y1) / 2 - 18)), (X(x1), Y(y1))], fill=c, width=int(8 * k * S), joint="curve")
+    # cuerpo
+    bx0, bx1 = sorted([X(-36), X(30)])
+    d.ellipse([bx0, Y(-80), bx1, Y(-30)], fill=c)
+    # cuello y cabeza
+    r = canta
+    hx, hy = 30 + 6 * r, -100 - 26 * r
+    d.line([(X(18), Y(-66)), (X(hx), Y(hy))], fill=c, width=int(18 * k * S))
+    d.ellipse([X(hx) - 14 * k * S, Y(hy) - 14 * k * S, X(hx) + 14 * k * S, Y(hy) + 14 * k * S], fill=c)
+    # cresta y barbilla
+    for j in range(3):
+        cx_, cy_ = hx - 8 + 8 * j, hy - 16 - 3 * (j == 1)
+        d.ellipse([X(cx_) - 6 * k * S, Y(cy_) - 7 * k * S, X(cx_) + 6 * k * S, Y(cy_) + 7 * k * S], fill=CRESTA + (a,))
+    d.ellipse([X(hx + 6) - 5 * k * S, Y(hy + 12) - 7 * k * S, X(hx + 6) + 5 * k * S, Y(hy + 12) + 7 * k * S], fill=CRESTA + (a,))
+    # pico (se abre al cantar)
+    ang = -0.5 * r; op = 0.45 * r
+    p0 = (hx + 12, hy - 2)
+    for s_ in (-1, 1):
+        aa = ang + s_ * op * 0.5
+        d.polygon([(X(p0[0]), Y(p0[1] - 5)), (X(p0[0]), Y(p0[1] + 5)), (X(p0[0] + 20 * math.cos(aa)), Y(p0[1] + 20 * math.sin(aa)))], fill=GOLD + (a,))
+    d.ellipse([X(hx + 2) - 3 * k * S, Y(hy - 3) - 3 * k * S, X(hx + 2) + 3 * k * S, Y(hy - 3) + 3 * k * S], fill=(16, 18, 26, a))
+    return (x + lado * (p0[0] + 22) * k, yb + (p0[1] + 22 * math.sin(ang)) * k)
+
+def valla(d, x0, x1, h=110, alpha=255, col=CREAM):
+    """Valla de madera de trazo sobre el suelo, de x0 a x1. Devuelve la y del travesaño superior."""
+    a = int(alpha); c = col + (a,)
+    n = max(2, int((x1 - x0) / 70) + 1)
+    for i in range(n):
+        px = lerp(x0, x1, i / (n - 1))
+        d.line([(px * S, GY * S), (px * S, (GY - h - 12) * S)], fill=c, width=int(9 * S))
+    for yy in (GY - h, GY - h * 0.5):
+        d.line([((x0 - 10) * S, yy * S), ((x1 + 10) * S, yy * S)], fill=col + (int(a * 0.85),), width=int(7 * S))
+    return GY - h
+
+def ondas_sonido(d, x, y, t, k, lado=1, n=3, col=CREAM, alpha=200, rmax=90):
+    """Arcos de sonido que salen de (x, y) hacia un lado (lado=1 derecha). k 0..1 intensidad."""
+    if k <= 0: return
+    for i in range(n):
+        ph = (t * 1.6 + i / n) % 1
+        r = 20 + rmax * ph
+        a0, a1 = (-45, 45) if lado > 0 else (135, 225)
+        d.arc([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], a0, a1, fill=col + (int(alpha * k * (1 - ph)),), width=int(5 * S))
+
+def pluma(d, g, x, y, k=1.0, rot=0.0, alpha=255, col=(160, 245, 238), brillo=1.0):
+    """Pluma de luz (ligera). rot en rad. Centro en (x, y), largo ~110*k."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); L = 110 * k; cr, sr = math.cos(rot), math.sin(rot)
+    def q(u, v):  # u a lo largo (-0.5..0.5), v ancho
+        px, py = v, -u * L
+        return ((x + px * cr - py * sr) * S, (y + px * sr + py * cr) * S)
+    left = [q(u / 10 - 0.4, -18 * k * math.sin(math.pi * (u / 10)) ** 0.8) for u in range(11)]
+    right = [q(u / 10 - 0.4, 18 * k * math.sin(math.pi * (u / 10)) ** 0.8) for u in range(11)][::-1]
+    d.polygon(left + right, fill=col + (int(a * 0.55),), outline=(230, 255, 252, a))
+    for u in range(2, 9):
+        uu = u / 10 - 0.4
+        for s_ in (-1, 1):
+            d.line([q(uu, 0), q(uu + 0.06, s_ * 14 * k * math.sin(math.pi * u / 10))], fill=(230, 255, 252, int(a * 0.6)), width=int(2 * S))
+    d.line([q(-0.5, 0), q(0.6, 0)], fill=(240, 255, 252, a), width=int(3 * k * S))
+    if brillo > 0: g.ellipse([x - 60 * k, y - 60 * k, x + 60 * k, y + 60 * k], fill=(90, 235, 228, int(90 * brillo * alpha / 255)))
+
+def montana_luz(d, g, x, yb, k, t, alpha=255, col=(150, 245, 238), w=150, h=170):
+    """Montaña de luz (pesada) con base en yb. k 0..1 la hace crecer."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); ww, hh = w * k, h * k
+    pts = [(x - ww / 2, yb), (x - ww * 0.18, yb - hh * 0.72), (x - ww * 0.05, yb - hh * 0.62), (x + ww * 0.08, yb - hh),
+           (x + ww * 0.28, yb - hh * 0.55), (x + ww / 2, yb)]
+    d.polygon([(px * S, py * S) for px, py in pts], fill=(40, 120, 128, a), outline=col + (a,))
+    d.line([(px * S, py * S) for px, py in pts], fill=col + (a,), width=int(5 * S), joint="curve")
+    nieve = [(x - ww * 0.12, yb - hh * 0.8), (x + ww * 0.08, yb - hh), (x + ww * 0.2, yb - hh * 0.72), (x + ww * 0.08, yb - hh * 0.78), (x - 0.02 * ww, yb - hh * 0.7)]
+    d.polygon([(px * S, py * S) for px, py in nieve], fill=(225, 255, 250, a))
+    g.ellipse([x - ww, yb - hh * 1.3, x + ww, yb + 30], fill=col + (int(90 * k * alpha / 255),))
+
+BURBUJA_GRIS = (120, 116, 128)
+def charla(d, x, y, txt, alpha=255, size=24, pop=0.0):
+    """Bocadillo gris de charla (palabras que no pesan). pop 0..1 lo revienta (se encoge y desaparece)."""
+    if alpha <= 0 or pop >= 1: return
+    bocadillo(d, x, y, txt, alpha=alpha * (1 - pop), size=max(8, int(size * (1 - 0.6 * pop))), col=BURBUJA_GRIS, cola=-1)
+
+PARADA = (190, 200, 205)
+def parada(d, x, alpha=255, col=CREAM):
+    """Poste de parada de autobús con señal redonda «BUS»."""
+    a = int(alpha); c = col + (a,)
+    d.line([(x * S, GY * S), (x * S, (GY - 330) * S)], fill=c, width=int(8 * S))
+    d.ellipse([(x - 46) * S, (GY - 420) * S, (x + 46) * S, (GY - 328) * S], fill=(24, 30, 38, a), outline=c, width=int(5 * S))
+    spaced(d, "BUS", x + 2, GY - 374, 26, alpha, track=0.1)

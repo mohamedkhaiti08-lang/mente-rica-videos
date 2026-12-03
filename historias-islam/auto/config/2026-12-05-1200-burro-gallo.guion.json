@@ -1,0 +1,62 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán pide refugio cuando rebuzna un burro?",
+  "Uno sigue a lo suyo.",
+  "El otro dice: me refugio en Allah del shaitán.",
+  "Día diez. Uno, cada vez más cansado.",
+  "Pero… ¿qué ha visto el burro?",
+  "Día treinta. Al amanecer, canta el gallo. ¿Y él qué ha visto?",
+  "El Profeta, la paz sea con él, dijo: si oís al gallo, pedid a Allah de Su favor: ha visto un ángel. Si oís al burro, refugiaos en Allah: ha visto un shaitán.",
+  "Ellos lo ven. Tú, pide.",
+  "¿Lo sabías? Dime sí o no, y mándaselo."
+ ],
+ "starts": [
+  0.3,
+  4.01,
+  5.52,
+  8.45,
+  10.98,
+  15.24,
+  19.65,
+  28.29,
+  30.04
+ ],
+ "ends": [
+  3.61,
+  5.17,
+  7.9,
+  10.53,
+  12.34,
+  18.35,
+  27.78,
+  29.64,
+  32.18
+ ],
+ "duration": 33.68,
+ "sfx": [
+  {
+   "t": 7.119999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 12.98,
+   "f": 880,
+   "dur": 1.2,
+   "v": 0.06
+  },
+  {
+   "t": 17.94,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 18.09,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
