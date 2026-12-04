@@ -1,0 +1,66 @@
+{
+ "seed": 202612051,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "ceda_mio",
+  "der_sin",
+  "sem_verde"
+ ],
+ "intro": "¿Circularías bien? Tres cruces, tres segundos.",
+ "final": "¿Cuántas has acertado? Pon tu número abajo.",
+ "dur": 33.6,
+ "cruces": [
+  {
+   "tipo": "ceda_mio",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "TIENES CEDA EL PASO: ESPERA",
+   "q": "Cruce uno. ¿Pasas tú?",
+   "escena": "cruce",
+   "r": "No. El ceda el paso es tuyo: espera.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.191625,
+   "R": 7.191625,
+   "tr": 7.291625,
+   "E": 9.671083333333334,
+   "L": 9.791625
+  },
+  {
+   "tipo": "der_sin",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "SIN SEÑALES: PASA EL DE LA DERECHA",
+   "q": "Cruce dos. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "No. No hay señales, y viene por tu derecha: pasa él.",
+   "T0": 11.991624999999999,
+   "tq": 12.191624999999998,
+   "C": 13.988291666666665,
+   "R": 16.988291666666665,
+   "tr": 17.088291666666667,
+   "E": 20.17725,
+   "L": 19.588291666666667
+  },
+  {
+   "tipo": "sem_verde",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "EL SEMÁFORO MANDA: PASAS TÚ",
+   "q": "Cruce tres. ¿Quién pasa aquí?",
+   "escena": "cruce",
+   "r": "Sí. Tienes verde: pasas tú, aunque venga por la derecha.",
+   "T0": 21.78829166666667,
+   "tq": 21.98829166666667,
+   "C": 23.740750000000002,
+   "R": 26.740750000000002,
+   "tr": 26.840750000000003,
+   "E": 30.20504166666667,
+   "L": 27.64075
+  }
+ ]
+}
