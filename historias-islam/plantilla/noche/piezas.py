@@ -1989,3 +1989,65 @@ def parada(d, x, alpha=255, col=CREAM):
     d.line([(x * S, GY * S), (x * S, (GY - 330) * S)], fill=c, width=int(8 * S))
     d.ellipse([(x - 46) * S, (GY - 420) * S, (x + 46) * S, (GY - 328) * S], fill=(24, 30, 38, a), outline=c, width=int(5 * S))
     spaced(d, "BUS", x + 2, GY - 374, 26, alpha, track=0.1)
+
+# ---------------- 6 dic 2026: reloj de luna, batería del móvil, esterilla, dos estrellas con haz (Bujari 5009) ----------------
+def reloj_luna(d, g, p, alpha=255, cx=540, rx=430, ry=380, base=GY - 180, horas=(22, 30)):
+    """Luna que cruza el cielo en arco durante la noche (p 0 → 1) con la hora al lado (22:00 → 06:00) y marcas del arco."""
+    if alpha <= 0: return
+    a = int(alpha)
+    for i in range(9):   # marcas del arco (cada hora)
+        u = i / 8; ang = math.pi * (1 - u)
+        mx, my = cx + rx * math.cos(ang), base - ry * math.sin(ang)
+        r = 3 if i % 2 else 4
+        d.ellipse([(mx - r) * S, (my - r) * S, (mx + r) * S, (my + r) * S], fill=(200, 225, 222, int(a * (0.5 if u > p else 0.18))))
+    ang = math.pi * (1 - p); x, y = cx + rx * math.cos(ang), base - ry * math.sin(ang)
+    luna(d, g, x, y, r=30, alpha=a)
+    h = int(horas[0] + (horas[1] - horas[0]) * p) % 24
+    spaced(d, f"{h:02d}:00", min(max(x, 150), 880), y + 62, 26, a * 0.85, bold=False, track=0.2, col=(200, 225, 222))
+
+def bateria(d, g, x, y, nivel, t, alpha=255, w=74, h=34, col=CREAM):
+    """Icono de batería que se va vaciando (nivel 1 → 0). Turquesa → ámbar → rojo, y parpadea cuando está casi vacía."""
+    if alpha <= 0: return
+    a = int(alpha)
+    if nivel < 0.15: a = int(a * (0.55 + 0.45 * abs(math.sin(t * 6))))
+    d.rounded_rectangle([(x - w / 2) * S, (y - h / 2) * S, (x + w / 2) * S, (y + h / 2) * S], radius=6 * S, outline=col + (a,), width=int(4 * S))
+    d.rectangle([(x + w / 2 + 2) * S, (y - 8) * S, (x + w / 2 + 8) * S, (y + 8) * S], fill=col + (a,))
+    fc = (130, 240, 232) if nivel > 0.5 else ((240, 200, 120) if nivel > 0.2 else (235, 110, 100))
+    if nivel > 0.01:
+        d.rectangle([(x - w / 2 + 7) * S, (y - h / 2 + 7) * S, (x - w / 2 + 7 + (w - 14) * nivel) * S, (y + h / 2 - 7) * S], fill=fc + (a,))
+
+def esterilla(d, x0, x1, y, alpha=255, col=(70, 84, 98)):
+    """Esterilla / colchoneta en el suelo (de x0 a x1, cara superior en y)."""
+    c = CREAM + (int(alpha),)
+    d.rounded_rectangle([x0 * S, y * S, x1 * S, (GY - 1) * S], radius=6 * S, fill=col + (int(alpha),), outline=c, width=int(3 * S))
+
+def estrella_luz(d, g, x, y, t, k=1.0, alpha=255, col=(150, 245, 238)):
+    """Pequeña estrella de 8 puntas de luz con halo (p. ej. una aleya que sube y se queda encendida)."""
+    if alpha <= 0 or k <= 0: return
+    star8(d, x, y, 24 * k, t * 0.6, alpha=int(alpha))
+    g.ellipse([x - 70 * k, y - 70 * k, x + 70 * k, y + 70 * k], fill=(90, 235, 228, int(130 * alpha / 255)))
+
+def haz_estrella(g, x, y, x0, x1, t, alpha=255, yb=GY, col=(90, 235, 228)):
+    """Haz de luz suave que cae de una estrella (x, y) al suelo entre x0 y x1 (solo en la capa de brillo)."""
+    pul = 0.85 + 0.15 * math.sin(t * 2.4)
+    g.polygon([(x - 8, y + 20), (x + 8, y + 20), (x1, yb), (x0, yb)], fill=col + (int(55 * pul * alpha / 255),))
+
+# ---------------- 6 dic 2026: camino de piedras entre casitas, hilo gris que se deshilacha (Muslim 2567) ----------------
+def camino_piedras(d, x0, x1, alpha=255, n=9, col=CREAM, y=GY):
+    """Camino de losas planas sobre el suelo entre x0 y x1 (el camino a otro pueblo)."""
+    a = int(alpha)
+    for i in range(n):
+        cx = lerp(x0, x1, (i + 0.5) / n); w = (x1 - x0) / n * 0.34
+        d.ellipse([(cx - w) * S, (y - 7) * S, (cx + w) * S, (y + 5) * S], fill=(40, 46, 56, a), outline=col + (int(a * 0.7),), width=int(2 * S))
+
+def hilo_gris(d, x0, y0, x1, y1, k, t, col=(120, 116, 126), seed=3):
+    """Hilo fino y gris entre dos personas; k 1 = entero, al bajar se rompe en tramos y se apaga (relación por interés)."""
+    if k <= 0: return
+    rnd = random.Random(seed); n = 24
+    for i in range(n):
+        if rnd.random() > 0.35 + 0.65 * k: continue
+        u0, u1 = i / n, (i + 0.8) / n
+        sag = 30 * (1 - k)
+        p0 = (lerp(x0, x1, u0), lerp(y0, y1, u0) + sag * math.sin(math.pi * u0) + 2 * math.sin(t * 2 + i))
+        p1 = (lerp(x0, x1, u1), lerp(y0, y1, u1) + sag * math.sin(math.pi * u1) + 2 * math.sin(t * 2 + i + 1))
+        d.line([(p0[0] * S, p0[1] * S), (p1[0] * S, p1[1] * S)], fill=col + (int(200 * k + 40),), width=int(3 * S))

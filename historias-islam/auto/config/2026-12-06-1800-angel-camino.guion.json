@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "¿Sabes por qué un ángel esperó a un hombre en el camino?",
+  "Uno solo visita a su amigo cuando necesita algo.",
+  "El otro va sin motivo. Solo a verle.",
+  "Día diez.",
+  "Día treinta. En el camino, alguien le espera.",
+  "¿Qué le va a preguntar?",
+  "Y le pregunta: ¿buscas algo de él?",
+  "No. Solo le quiero por Allah.",
+  "El Profeta, la paz sea con él, contó lo que le dijo el ángel: Allah te ama, como tú le amas a él.",
+  "Visítale. Solo por Allah.",
+  "¿A quién quieres tú por Allah? Mándaselo."
+ ],
+ "starts": [
+  0.3,
+  3.46,
+  6.73,
+  9.5,
+  11.49,
+  14.43,
+  17.68,
+  20.09,
+  22.19,
+  27.74,
+  29.51
+ ],
+ "ends": [
+  3.06,
+  6.22,
+  8.7,
+  10.19,
+  13.83,
+  15.68,
+  19.59,
+  21.59,
+  27.24,
+  29.11,
+  31.57
+ ],
+ "duration": 32.98,
+ "sfx": [
+  {
+   "t": 8.33,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 12.89,
+   "f": 990,
+   "dur": 1.6,
+   "v": 0.06
+  },
+  {
+   "t": 21.89,
+   "f": 660,
+   "dur": 2.2,
+   "v": 0.08
+  },
+  {
+   "t": 22.040000000000003,
+   "f": 990,
+   "dur": 2.2,
+   "v": 0.06
+  },
+  {
+   "t": 26.19,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.04
+  }
+ ]
+}
