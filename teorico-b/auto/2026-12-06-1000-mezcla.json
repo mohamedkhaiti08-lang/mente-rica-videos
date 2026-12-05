@@ -1,0 +1,66 @@
+{
+ "seed": 202612061,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "r303_sentido",
+  "amarilla_cont_parar",
+  "stop_otro"
+ ],
+ "intro": "Tres pruebas distintas. ¿Las pasas todas?",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 34.79,
+ "cruces": [
+  {
+   "tipo": "r303_sentido",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes cambiar de sentido?",
+   "rotulo": "TAMBIÉN PROHÍBE CAMBIAR DE SENTIDO",
+   "q": "Prueba uno. La señal no dice nada de dar la vuelta. ¿Puedes?",
+   "escena": "giro",
+   "r": "No. Esta señal también prohíbe cambiar de sentido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.084791666666668,
+   "R": 9.084791666666668,
+   "tr": 9.184791666666667,
+   "E": 12.323583333333334,
+   "L": 10.284791666666667
+  },
+  {
+   "tipo": "amarilla_cont_parar",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Prueba dos. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "No. La amarilla continua prohíbe parar y estacionar.",
+   "T0": 12.484791666666666,
+   "tq": 12.684791666666666,
+   "C": 15.449,
+   "R": 18.448999999999998,
+   "tr": 18.549,
+   "E": 21.78725,
+   "L": 19.648999999999997
+  },
+  {
+   "tipo": "stop_otro",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE STOP: TE CEDE EL PASO",
+   "q": "Prueba tres. Fíjate bien. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. El stop es suyo: te tiene que ceder el paso.",
+   "T0": 22.848999999999997,
+   "tq": 23.048999999999996,
+   "C": 25.489999999999995,
+   "R": 28.489999999999995,
+   "tr": 28.589999999999996,
+   "E": 31.58658333333333,
+   "L": 29.389999999999993
+  }
+ ]
+}
