@@ -32,7 +32,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 04/12/2026 (22:40, Aprender + programar): 4/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 5/12 → 5/12: prioridad 10:00 (ceda_mio NO · der_sin NO · sem_verde SÍ trampa) + aparcar 18:00 (paso_cebra NO · amarilla_disc NO · plaza_blanca SÍ trampa). Próxima ejecución: 6/12 mezcla + giro.
 
-## 3D: pistas (04/12/2026) — Metricool, TikTok 20/11-03/12
+- 05/12/2026 (22:40, Aprender + programar): 5/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía desde el 6/12 → 6/12: mezcla 10:00 (r303_sentido NO · amarilla_cont_parar NO · stop_otro SÍ trampa) + giro 18:00 (r303_izq NO · r101_der NO · r302_izq SÍ trampa = trío del viral del 28/11, 4.477, fuera de la ventana de 7 días, con otra ciudad). Próxima ejecución: 7/12 prioridad + aparcar.
+
+## 3D: pistas (05/12/2026) — Metricool, TikTok 21/11-04/12
+- **4/12 18:00 giro (r303_izq NO · r302_der NO · r303_der SÍ trampa) = 1.063** / 41 likes / 1 com. → abrir con r303_izq NO basta: los 2 virales (28/11 = **4.477**, 2/12 = **3.677**) tenían las 3 preguntas «¿Puedes girar a la IZQUIERDA?»; este mezclaba izquierda y derecha y se quedó en 1.063 (aun así el 3º mejor giro). **Pista: giro con r303_izq de apertura + «¿a la izquierda?» ×3 + NO·NO·SÍ trampa.** Con 7 situaciones de giro, solo hay 2 tríos «todo izquierda» con r303_izq (con r101_der o r101_izq en medio) → se alternan cada >7 días.
+- 4/12 10:00 mezcla (ambulancia · vado · r302_izq trampa) = **864** / 58 likes (6,7 %) → la mezcla más floja de la ventana; NO·NO·SÍ no ayuda a la mezcla (1.044 y 864). La mejor mezcla sigue siendo la del 24/11 (r303_sentido · ceda_otro · amarilla_cont_parar) = **1.503**.
+- Media 3D (24 vídeos, 21/11-4/12): **1.193**; mediana 937. Por TEMA: **giro 1.905** (mediana 918), aparcar 1.053 (mediana 1.009), mezcla 1.038 (mediana 941), **prioridad 776** (mediana 759; 6 de 6 entre 700 y 927). Ningún tema llega al doble de la media → rotación 1:1:1:1.
+- Hora: 10:00 = 928 (12) vs 18:00 = 1.458 (12); sin los 2 giros virales, 18:00 ≈ 900. Se mantienen 10:00 y 18:00 con giro a las 18:00.
+- Duración: 32-35 s, sin diferencia.
+- Prueba de hoy (6/12): mezcla que abre con r303_sentido + amarilla_cont_parar (2 de las 3 situaciones de la mejor mezcla, 1.503) y stop_otro de trampa; giro = repetición del trío viral del 28/11 (¿el patrón «todo izquierda» aguanta repetido?).
+- Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (04/12/2026) — Metricool, TikTok 20/11-03/12
 - **2/12 18:00 giro (r303_izq NO · r101_izq NO · r302_izq SÍ trampa) = 3.597 vistas** / 141 likes / 2 com. / 10 compartidos (era 1.833 hace un día) → 2º viral de giro con r303_izq de apertura. 28/11 giro (mismo patrón) = **4.397**, nº 1 de la ventana. **Pista FUERTE: giro que abre con r303_izq + «¿a la izquierda?» ×3 + NO·NO·SÍ trampa = 4.397 y 3.597; los otros 4 giros = 683-768.**
 - Nuevos: 3/12 10:00 prioridad solo de señales (sem_rojo · stop_mio · stop_otro trampa) = **747** / 54 likes (7,2 %) / 1 com. / 4 compart. → el patrón del viral NO sacó a prioridad de su techo (7 de 7 entre 698 y 925). 3/12 18:00 aparcar (zigzag · amarilla_cont_parar · r308_parar trampa) = **803** / 18 likes (2,2 %) → el aparcar más flojo.
 - Media 3D (24 vídeos, 20/11-3/12): **1.155**; mediana 930. Por TEMA: **giro 1.827** (mediana 768: 2 virales + 4 flojos), aparcar 1.016 (mediana 993), mezcla 1.007 (mediana 937), **prioridad 771** (mediana 768, el peor). Giro no llega al doble de la media (2.310) como tema → rotación 1:1:1:1; lo que destaca es la situación r303_izq de apertura (media 3.997 = 3,5× la media) → en cada giro, abrir con r303_izq.
