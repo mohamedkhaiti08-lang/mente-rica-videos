@@ -2051,3 +2051,75 @@ def hilo_gris(d, x0, y0, x1, y1, k, t, col=(120, 116, 126), seed=3):
         p0 = (lerp(x0, x1, u0), lerp(y0, y1, u0) + sag * math.sin(math.pi * u0) + 2 * math.sin(t * 2 + i))
         p1 = (lerp(x0, x1, u1), lerp(y0, y1, u1) + sag * math.sin(math.pi * u1) + 2 * math.sin(t * 2 + i + 1))
         d.line([(p0[0] * S, p0[1] * S), (p1[0] * S, p1[1] * S)], fill=col + (int(200 * k + 40),), width=int(3 * S))
+
+# ---------------- 7 dic 2026: maraña de hilo e interrogantes (susurros, Bujari 3276) · sol del Juicio, calor, dosel de sombra y likes (Bujari 1423) ----------------
+HILO_GRIS = (150, 144, 168)
+def marana(d, x, y, k, t, alpha=255, seed=3, col=HILO_GRIS, suelta=0.0):
+    """Maraña de hilo gris enredada alrededor de la cabeza (x, y): los susurros que uno sigue. k 0..1 cuántas vueltas; suelta 0..1 se suelta y cae."""
+    if k <= 0 or alpha <= 0 or suelta >= 1: return
+    rnd = random.Random(seed); n = int(1 + 11 * k)
+    for i in range(n):
+        rx = rnd.uniform(46, 60 + 46 * k); ry = rnd.uniform(26, 36 + 34 * k)
+        ang = rnd.uniform(0, math.pi); cx = x + rnd.uniform(-12, 12); cy = y + rnd.uniform(-10, 10)
+        fall = suelta * (80 + 260 * rnd.random()); sp = 0.5 + 0.4 * rnd.random()
+        pts = []
+        for j in range(29):
+            a = 2 * math.pi * j / 28 + t * sp * (1 if i % 2 else -1)
+            wob = 1 + 0.14 * math.sin(a * 3 + i + t * 2)
+            px, py = rx * wob * math.cos(a), ry * wob * math.sin(a)
+            qx, qy = px * math.cos(ang) - py * math.sin(ang), px * math.sin(ang) + py * math.cos(ang)
+            pts.append(((cx + qx * (1 + 0.6 * suelta)) * S, (cy + qy + fall) * S))
+        al = int(alpha * (0.5 + 0.5 * (i + 1) / n) * (1 - suelta))
+        if al > 0: d.line(pts, fill=col + (al,), width=int(4 * S), joint="curve")
+
+def interrogantes(d, x, y, t, k, seed=2, col=HILO_GRIS, n=5, r=110):
+    """Signos «?» que flotan alrededor de (x, y) (dudas, susurros). k 0..1 intensidad."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        ph = (rnd.random() + t * rnd.uniform(0.18, 0.3)) % 1
+        px = x + rnd.uniform(-r, r) + 8 * math.sin(t * 2 + i); py = y + rnd.uniform(-r * 0.4, r * 0.3) - 90 * ph
+        spaced(d, "?", px, py, int(rnd.uniform(28, 44)), 230 * k * math.sin(math.pi * ph), col=col)
+
+SOL_J = (250, 170, 90)
+def sol_juicio(d, g, x, y, r, k, t, col=SOL_J):
+    """Sol del Día del Juicio, muy cerca: disco ardiente con rayos que palpitan. k 0..1 aparece."""
+    if k <= 0: return
+    a = int(255 * k); rr = r * (0.6 + 0.4 * k)
+    for i in range(16):
+        ang = 2 * math.pi * i / 16 + t * 0.15; L = rr * (1.35 + 0.18 * math.sin(t * 3 + i * 1.3))
+        d.line([((x + math.cos(ang) * rr * 1.1) * S, (y + math.sin(ang) * rr * 1.1) * S), ((x + math.cos(ang) * L) * S, (y + math.sin(ang) * L) * S)],
+               fill=(255, 200, 120, int(a * 0.8)), width=int(6 * S))
+    d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=col + (a,), outline=(255, 225, 170, a), width=int(4 * S))
+    g.ellipse([x - rr * 3.2, y - rr * 3.2, x + rr * 3.2, y + rr * 3.2], fill=(255, 140, 60, int(150 * k)))
+
+def ondas_calor(d, x0, x1, k, t, top=GY - 420, col=(255, 190, 130), n=7, seed=5):
+    """Líneas onduladas de calor que suben del suelo entre x0 y x1. k 0..1."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        bx = lerp(x0, x1, (i + 0.5) / n) + rnd.uniform(-20, 20); ph = (t * 0.6 + rnd.random()) % 1
+        y0 = GY - 10 - ph * (GY - top) * 0.5; pts = []
+        for j in range(12):
+            yy = y0 - j * 16; pts.append(((bx + 9 * math.sin(yy * 0.05 + t * 5 + i)) * S, yy * S))
+        d.line(pts, fill=col + (int(150 * k * math.sin(math.pi * ph)),), width=int(4 * S), joint="curve")
+
+def dosel_sombra(d, g, x, y, k, t, w=300, col=(150, 245, 238), sombra_col=(20, 44, 60)):
+    """Dosel de luz sobre una figura con su sombra fresca debajo (la sombra el día en que no hay otra). (x, y) = centro del dosel; k 0..1."""
+    if k <= 0: return
+    a = int(255 * k); hw = w / 2 * (0.3 + 0.7 * k)
+    d.polygon([((x - hw * 0.9) * S, (y + 18) * S), ((x + hw * 0.9) * S, (y + 18) * S), ((x + hw * 1.15) * S, GY * S), ((x - hw * 1.15) * S, GY * S)],
+              fill=sombra_col + (int(150 * k),))
+    pts = [((x + hw * math.cos(math.pi * (1 - i / 30))) * S, (y - 46 * k * math.sin(math.pi * i / 30) + 3 * math.sin(t * 2 + i)) * S) for i in range(31)]
+    d.line(pts, fill=col + (a,), width=int(9 * S), joint="curve")
+    for i in range(7):   # flecos de luz
+        px = x - hw + 2 * hw * i / 6; py = y + 8 * math.sin(t * 2 + i)
+        d.ellipse([(px - 7) * S, (py - 7) * S, (px + 7) * S, (py + 7) * S], fill=(225, 255, 250, a))
+    g.ellipse([x - hw * 1.3, y - 90, x + hw * 1.3, y + 60], fill=(90, 235, 228, int(130 * k)))
+
+def contador_likes(d, g, x, y, n, alpha=255, size=34, col=(235, 110, 120)):
+    """Contador de «me gusta»: corazón + número (n entero). Formato español con punto de miles."""
+    if alpha <= 0: return
+    txt = f"{int(n):,}".replace(",", ".")
+    corazon(d, g, x - (len(txt) * size * 0.45) / 2 - 26, y, 15, col=col, alpha=alpha, brillo=0)
+    spaced(d, txt, x + 14, y, size, alpha, track=0.12, col=(245, 235, 235))

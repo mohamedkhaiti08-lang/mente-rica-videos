@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Te vienen preguntas raras… que no te atreves a decir?",
+  "El shaitán les susurra lo mismo a los dos.",
+  "¿Quién creó esto? ¿Y esto?… ¿Y a tu Señor, quién lo creó?",
+  "Uno sigue el hilo… y se enreda.",
+  "El otro dice: me refugio en Allah. Y lo deja ahí.",
+  "Día diez. Día treinta. Uno ya no descansa.",
+  "¿Y si te asusta haberlo pensado?",
+  "Unos compañeros se lo contaron al Profeta, la paz sea con él. Y él dijo: eso es la fe, clara.",
+  "No sigas el hilo. Córtalo.",
+  "¿Te ha pasado alguna vez? Escribe abajo: me refugio en Allah."
+ ],
+ "starts": [
+  0.3,
+  3.49,
+  6.03,
+  9.34,
+  11.46,
+  14.78,
+  17.72,
+  21.41,
+  27.58,
+  29.6
+ ],
+ "ends": [
+  3.14,
+  5.63,
+  8.84,
+  11.01,
+  13.98,
+  17.17,
+  19.51,
+  26.47,
+  29.11,
+  32.71
+ ],
+ "duration": 34.31,
+ "sfx": [
+  {
+   "t": 13.06,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 16.28,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 25.36,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 25.509999999999998,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
