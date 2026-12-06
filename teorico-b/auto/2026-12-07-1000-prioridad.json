@@ -1,0 +1,66 @@
+{
+ "seed": 202612071,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "izq_sin",
+  "peaton",
+  "ambulancia"
+ ],
+ "intro": "¿Circularías bien? Tres cruces, tres segundos.",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 32.01,
+ "cruces": [
+  {
+   "tipo": "izq_sin",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "VIENE POR TU IZQUIERDA: PASAS TÚ",
+   "q": "Cruce uno. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. No hay señales, y viene por tu izquierda: pasas tú.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.572916666666667,
+   "R": 7.572916666666667,
+   "tr": 7.672916666666667,
+   "E": 10.849333333333334,
+   "L": 8.472916666666666
+  },
+  {
+   "tipo": "peaton",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes pasar?",
+   "rotulo": "PASO DE PEATONES: PASA EL PEATÓN",
+   "q": "Cruce dos. ¿Puedes pasar?",
+   "escena": "cruce",
+   "r": "No. En el paso de peatones, el peatón tiene prioridad.",
+   "T0": 10.949333333333334,
+   "tq": 11.149333333333333,
+   "C": 12.755083333333333,
+   "R": 15.755083333333333,
+   "tr": 15.855083333333333,
+   "E": 19.161083333333334,
+   "L": 18.355083333333333
+  },
+  {
+   "tipo": "ambulancia",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "AMBULANCIA DE URGENCIA: PASA ELLA",
+   "q": "Cruce tres. ¿Y ahora qué?",
+   "escena": "cruce",
+   "r": "No. Con luces de emergencia, pasa la ambulancia.",
+   "T0": 20.555083333333336,
+   "tq": 20.755083333333335,
+   "C": 22.308833333333332,
+   "R": 25.308833333333332,
+   "tr": 25.408833333333334,
+   "E": 28.498333333333335,
+   "L": 27.908833333333334
+  }
+ ]
+}
