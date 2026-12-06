@@ -1,0 +1,68 @@
+{
+ "lines": [
+  "Cada día, unos ángeles preguntan por ti. ¿Qué van a contar?",
+  "Unos se quedan contigo de noche. Otros, de día.",
+  "Y se cruzan en el Fajr.",
+  "Uno sigue dormido. El otro, rezando.",
+  "Por la tarde… otra vez, en el Asr.",
+  "Uno, con el móvil. El otro, rezando.",
+  "Suben. Y Allah les pregunta, aunque Él lo sabe mejor: ¿cómo dejasteis a Mis siervos?",
+  "Los dejamos rezando… y los encontramos rezando.",
+  "Lo contó el Profeta, la paz sea con él.",
+  "Que te encuentren rezando.",
+  "¿Cuál te cuesta más: el Fajr o el Asr? Escríbelo abajo."
+ ],
+ "starts": [
+  0.3,
+  3.96,
+  6.95,
+  8.75,
+  11.37,
+  13.62,
+  16.12,
+  21.82,
+  25.11,
+  27.78,
+  29.75
+ ],
+ "ends": [
+  3.61,
+  6.55,
+  8.4,
+  10.81,
+  13.28,
+  15.56,
+  20.43,
+  24.56,
+  27.37,
+  29.25,
+  32.84
+ ],
+ "duration": 34.44,
+ "sfx": [
+  {
+   "t": 7.15,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 11.569999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 21.87,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 22.02,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

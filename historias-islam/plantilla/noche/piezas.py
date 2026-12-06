@@ -2123,3 +2123,86 @@ def contador_likes(d, g, x, y, n, alpha=255, size=34, col=(235, 110, 120)):
     txt = f"{int(n):,}".replace(",", ".")
     corazon(d, g, x - (len(txt) * size * 0.45) / 2 - 26, y, 15, col=col, alpha=alpha, brillo=0)
     spaced(d, txt, x + 14, y, size, alpha, track=0.12, col=(245, 235, 235))
+
+# ---------------- piezas del 6 dic 2026 (manos que soplan, pasada de manos por el cuerpo, capas de luz,
+#                  nombre de sura que flota; relevo de ángeles, sol que cruza el cielo, alfombra de oración) ----------------
+def sentado_manos(fase, u=0.0):
+    """Sentado en la cama (cadera en (0,0), piernas a la DERECHA; usar espejo() para el otro lado).
+    fase 'junta': manos juntas delante de la cara (para soplar); fase 'pasa': u 0..1 las manos recorren cabeza → cara → pecho → piernas."""
+    p = dict(SENTADO_DUA)
+    if fase == "junta":
+        p.update(head=(-4, -184), le=(16, -118), lh=(36, -168), re=(22, -116), rh=(42, -166))
+    else:
+        path = [(40, -168), (8, -232), (30, -178), (34, -118), (70, -40), (110, -18)]
+        n = len(path) - 1; i = min(n - 1, int(u * n)); f = u * n - i
+        hx, hy = lerp(path[i][0], path[i + 1][0], f), lerp(path[i][1], path[i + 1][1], f)
+        p.update(lh=(hx - 6, hy + 2), rh=(hx + 6, hy - 2),
+                 le=((0 + hx) / 2 - 18, (-146 + hy) / 2 + 22), re=((0 + hx) / 2 - 10, (-146 + hy) / 2 + 26),
+                 head=(4 if u < 0.2 else 10, -184 + 8 * max(0, math.sin(math.pi * u))))
+    return p
+
+def soplo_manos(d, g, x0, y0, x1, y1, k, t, col=(160, 245, 238)):
+    """Aliento de luz: motas que van de la boca (x0, y0) a las manos (x1, y1) y se quedan brillando en ellas (k 0..1)."""
+    if k <= 0: return
+    for i in range(10):
+        ph = (t * 1.4 + i / 10) % 1
+        px = lerp(x0, x1, ph) + 5 * math.sin(t * 6 + i); py = lerp(y0, y1, ph) - 10 * math.sin(math.pi * ph)
+        r = 3 + 3 * ph
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=col + (int(220 * k * (1 - 0.4 * ph)),))
+    g.ellipse([x1 - 50, y1 - 50, x1 + 50, y1 + 50], fill=col + (int(150 * k),))
+
+def estela_manos(d, g, pts, k, col=(150, 245, 238)):
+    """Rastro de luz que dejan las manos al pasar por el cuerpo (lista de puntos recorridos)."""
+    if k <= 0 or len(pts) < 2: return
+    d.line([(a * S, b * S) for a, b in pts], fill=col + (int(170 * k),), width=int(10 * S), joint="curve")
+    for a, b in pts[::3]: g.ellipse([a - 26, b - 26, a + 26, b + 26], fill=col + (int(70 * k),))
+
+def capas_luz(d, g, cx, cy, rx, ry, n, t, col=(130, 240, 232), brillo=0.0, sep=26):
+    """Capas de luz alrededor de alguien (n 0..3, puede ser fraccionario: la capa siguiente aparece).
+    Cada capa es un óvalo de luz que respira; brillo 0..1 las hace más intensas."""
+    if n <= 0: return
+    for i in range(3):
+        k = max(0.0, min(1.0, n - i))
+        if k <= 0: continue
+        r_x = rx + i * sep + 3 * math.sin(t * 2.4 + i); r_y = ry + i * sep * 0.7 + 2 * math.cos(t * 2 + i)
+        a = int((150 + 90 * brillo) * k * (1 - 0.18 * i))
+        d.ellipse([(cx - r_x) * S, (cy - r_y) * S, (cx + r_x) * S, (cy + r_y) * S], outline=col + (a,), width=int((5 - i) * S))
+        for j in range(6):                                   # chispas que recorren cada capa
+            ang = (t * (0.5 + 0.15 * i) + j / 6 + i * 0.3) * 2 * math.pi
+            px, py = cx + r_x * math.cos(ang), cy + r_y * math.sin(ang)
+            d.ellipse([(px - 4) * S, (py - 4) * S, (px + 4) * S, (py + 4) * S], fill=(220, 255, 250, int(a * 0.9)))
+    g.ellipse([cx - rx - 60, cy - ry - 50, cx + rx + 60, cy + ry + 50], fill=col + (int((40 + 50 * brillo) * min(1, n)),))
+
+def sura_luz(d, g, txt, x, y, k, t, size=30, col=(170, 245, 238)):
+    """Nombre de una sura que sube flotando en letras de luz (k 0..1 aparece; se puede desvanecer bajando k)."""
+    if k <= 0: return
+    spaced(d, txt, x, y - 16 * k + 3 * math.sin(t * 2), size, 255 * k, col=col, track=0.28)
+    g.ellipse([x - 130, y - 40, x + 130, y + 30], fill=(90, 235, 228, int(60 * k)))
+
+def alfombra(d, g, x0, x1, alpha=255, luz=0.0, col=CREAM, fondo=(40, 70, 76)):
+    """Alfombra de oración vista de lado-arriba sobre el suelo (x0..x1), con el arco del mihrab dibujado. luz 0..1 la hace brillar."""
+    if alpha <= 0: return
+    a = int(alpha); y0, y1 = GY - 14, GY + 4
+    d.polygon([(x0 * S, y1 * S), (x1 * S, y1 * S), ((x1 - 18) * S, y0 * S), ((x0 + 18) * S, y0 * S)], fill=fondo + (a,), outline=col + (a,))
+    cx = x1 - 46
+    d.arc([(cx - 22) * S, (y0 - 2) * S, (cx + 22) * S, (y1 + 10) * S], 180, 360, fill=col + (int(a * 0.9),), width=int(2 * S))
+    for xx in range(int(x0 + 30), int(x1 - 80), 22): d.line([(xx * S, (y0 + 4) * S), ((xx + 8) * S, (y1 - 3) * S)], fill=col + (int(a * 0.5),), width=int(2 * S))
+    if luz > 0: g.ellipse([x0 - 30, GY - 60, x1 + 30, GY + 40], fill=(90, 235, 228, int(120 * luz)))
+
+def sol_cielo(d, g, x, y, r, k, col=(252, 214, 150)):
+    """Sol redondo en el cielo (k 0..1 aparece). Si y + r pasa del suelo, solo se dibuja la parte de arriba (amanecer)."""
+    if k <= 0: return
+    a = int(255 * k)
+    if y + r <= GY:
+        d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=col + (a,))
+    else:
+        pts = [(x + r * math.cos(math.pi + i / 40 * math.pi), min(GY, y + r * math.sin(math.pi + i / 40 * math.pi))) for i in range(41)]
+        if y - r < GY: d.polygon([(p * S, q * S) for p, q in pts + [(x + r, GY), (x - r, GY)]], fill=col + (a,))
+    vis = max(0.0, min(1.0, (GY - (y - r)) / (2 * r))); yg = min(y, GY - 10)
+    g.ellipse([x - 3 * r, yg - 2.4 * r, x + 3 * r, min(GY, yg + 2.4 * r)], fill=(250, 190, 120, int(120 * k * vis)))
+
+def relevo(d, g, x, y_baja, y_sube, u, t, tam=0.6):
+    """Relevo de ángeles (sin cuerpo ni rostro): unas alas de luz suben y se desvanecen mientras otras bajan y aparecen (u 0..1)."""
+    if u <= 0 or u >= 1: return
+    alas_luz(d, g, x, lerp(y_baja, y_sube, u), 1.0, t, alpha=255 * (1 - u), tam=tam)
+    alas_luz(d, g, x, lerp(y_sube, y_baja, u), 0.4 + 0.6 * u, t + 1, alpha=255 * u, tam=tam)
