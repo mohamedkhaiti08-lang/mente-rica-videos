@@ -1,0 +1,66 @@
+{
+ "seed": 202612082,
+ "hora": "dia",
+ "tema": "giro",
+ "tipos": [
+  "r303_izq",
+  "r302_der",
+  "r302_izq"
+ ],
+ "intro": "Tres señales. ¿Puedes girar o no?",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 32.92,
+ "cruces": [
+  {
+   "tipo": "r303_izq",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "R-303: PROHIBIDO GIRAR A LA IZQUIERDA",
+   "q": "Calle uno. Quieres girar a la izquierda. ¿Puedes?",
+   "escena": "giro",
+   "r": "No. Flecha a la izquierda tachada: prohibido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.318541666666667,
+   "R": 8.318541666666668,
+   "tr": 8.418541666666668,
+   "E": 10.995208333333334,
+   "L": 9.518541666666668
+  },
+  {
+   "tipo": "r302_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "R-302: PROHIBIDO GIRAR A LA DERECHA",
+   "q": "Calle dos. Mira la señal. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "No. Flecha a la derecha tachada: giro prohibido.",
+   "T0": 11.718541666666667,
+   "tq": 11.918541666666666,
+   "C": 14.692625,
+   "R": 17.692625,
+   "tr": 17.792625,
+   "E": 20.73391666666667,
+   "L": 18.892625
+  },
+  {
+   "tipo": "r302_izq",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "SOLO PROHÍBE LA DERECHA: SÍ PUEDES",
+   "q": "Calle tres. Ahora quieres ir a la izquierda. ¿Puedes?",
+   "escena": "giro",
+   "r": "Sí. Lo prohibido es la derecha, no la izquierda.",
+   "T0": 21.092625,
+   "tq": 21.292625,
+   "C": 24.006416666666667,
+   "R": 27.006416666666667,
+   "tr": 27.106416666666668,
+   "E": 29.946416666666668,
+   "L": 28.206416666666666
+  }
+ ]
+}
