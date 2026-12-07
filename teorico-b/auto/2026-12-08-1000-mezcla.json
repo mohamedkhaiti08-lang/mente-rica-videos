@@ -1,0 +1,66 @@
+{
+ "seed": 202612081,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "r303_sentido",
+  "amarilla_cont_parar",
+  "sem_verde"
+ ],
+ "intro": "Cruce, giro y aparcar. ¿Aciertas las tres?",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 36.95,
+ "cruces": [
+  {
+   "tipo": "r303_sentido",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes cambiar de sentido?",
+   "rotulo": "TAMBIÉN PROHÍBE CAMBIAR DE SENTIDO",
+   "q": "Prueba uno. Quieres dar la vuelta. ¿Puedes cambiar de sentido aquí?",
+   "escena": "giro",
+   "r": "No. Prohibido girar a la izquierda incluye el cambio de sentido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.2582916666666675,
+   "R": 9.258291666666668,
+   "tr": 9.358291666666668,
+   "E": 13.046958333333334,
+   "L": 10.458291666666668
+  },
+  {
+   "tipo": "amarilla_cont_parar",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Prueba dos. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "No. Con línea amarilla continua no puedes ni parar.",
+   "T0": 13.146958333333334,
+   "tq": 13.346958333333333,
+   "C": 16.111166666666666,
+   "R": 19.111166666666666,
+   "tr": 19.211166666666667,
+   "E": 22.375,
+   "L": 20.311166666666665
+  },
+  {
+   "tipo": "sem_verde",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "EL SEMÁFORO MANDA: PASAS TÚ",
+   "q": "Prueba tres. Viene uno por la derecha. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. El semáforo manda más que la regla de la derecha: pasas tú.",
+   "T0": 23.511166666666668,
+   "tq": 23.711166666666667,
+   "C": 26.691916666666664,
+   "R": 29.691916666666664,
+   "tr": 29.791916666666665,
+   "E": 33.429916666666664,
+   "L": 30.591916666666663
+  }
+ ]
+}
