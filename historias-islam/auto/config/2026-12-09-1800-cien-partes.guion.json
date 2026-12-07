@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "Una yegua levanta la pata para no pisar a su cría.",
+  "¿Sabes de dónde sale ese cariño?",
+  "Allah creó la misericordia en cien partes.",
+  "Y envió solo una a la tierra.",
+  "Con esa una, la madre abraza a su hijo…",
+  "y el pájaro da de comer a sus crías.",
+  "¿Y las otras noventa y nueve?",
+  "Allah las guarda… para el Día del Juicio.",
+  "El Profeta, la paz sea con él, dijo: Allah guardó noventa y nueve, para Sus siervos el Día del Juicio.",
+  "Si esto es una… imagina noventa y nueve.",
+  "¿A quién se lo mandas? Escribe: Ya Rahmán."
+ ],
+ "starts": [
+  0.3,
+  3.49,
+  5.82,
+  8.43,
+  10.35,
+  12.78,
+  15.12,
+  18.42,
+  21.23,
+  27.05,
+  29.86
+ ],
+ "ends": [
+  3.19,
+  5.47,
+  8.08,
+  10.05,
+  12.57,
+  14.77,
+  16.82,
+  20.43,
+  26.59,
+  29.36,
+  32.05
+ ],
+ "duration": 33.65,
+ "sfx": [
+  {
+   "t": 9.43,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.06
+  },
+  {
+   "t": 10.95,
+   "f": 1480,
+   "dur": 0.7,
+   "v": 0.04
+  },
+  {
+   "t": 13.68,
+   "f": 1760,
+   "dur": 0.7,
+   "v": 0.04
+  },
+  {
+   "t": 18.62,
+   "f": 660,
+   "dur": 2.2,
+   "v": 0.08
+  },
+  {
+   "t": 18.770000000000003,
+   "f": 990,
+   "dur": 2.2,
+   "v": 0.06
+  }
+ ]
+}

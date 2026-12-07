@@ -2206,3 +2206,146 @@ def relevo(d, g, x, y_baja, y_sube, u, t, tam=0.6):
     if u <= 0 or u >= 1: return
     alas_luz(d, g, x, lerp(y_baja, y_sube, u), 1.0, t, alpha=255 * (1 - u), tam=tam)
     alas_luz(d, g, x, lerp(y_sube, y_baja, u), 0.4 + 0.6 * u, t + 1, alpha=255 * u, tam=tam)
+
+# ---------------- piezas del 9 dic 2026 (vela de mesita con mecha, ratón, cortina de tela que prende,
+#                  yegua y potro, nido con crías, cien gotas de misericordia) ----------------
+def vela_mesa(d, g, x, yb, t, llama_k=1.0, humo_k=0.0, caida=0.0, alpha=255, h=56):
+    """Vela con platito sobre una mesa (base en (x, yb)). llama_k 0..1 la apaga; humo_k hilo de humo al apagarla;
+    caida 0..1 la tumba hacia la izquierda (la arrastra el ratón). Devuelve (x, y) de la punta de la mecha."""
+    a = int(alpha); ang = -1.35 * caida
+    ca, sa = math.cos(ang), math.sin(ang)
+    def tr(px, py): return (x + px * ca - py * sa, yb + px * sa + py * ca)
+    d.ellipse([(x - 30) * S, (yb - 7) * S, (x + 30) * S, (yb + 3) * S], fill=CREAM + (a,))
+    body = [tr(-11, -2), tr(11, -2), tr(11, -h), tr(-11, -h)]
+    d.polygon([(p * S, q * S) for p, q in body], fill=(244, 236, 214, a))
+    wx, wy = tr(0, -h - 12)
+    d.line([(tr(0, -h)[0] * S, tr(0, -h)[1] * S), (wx * S, wy * S)], fill=(40, 34, 30, a), width=int(3 * S))
+    if llama_k > 0.02:
+        llama(d, g, wx, wy + 4, 40 * llama_k, 11 * llama_k + 2, t * 0.7, a)
+        g.ellipse([wx - 120 * llama_k, wy - 130 * llama_k, wx + 120 * llama_k, wy + 90 * llama_k], fill=(255, 200, 120, int(120 * llama_k * alpha / 255)))
+    if humo_k > 0:
+        for i in range(6):
+            ph = (t * 0.45 + i / 6) % 1
+            px = wx + 10 * math.sin(ph * 7 + i); py = wy - 10 - ph * 120
+            d.ellipse([(px - 5 - 6 * ph) * S, (py - 5 - 6 * ph) * S, (px + 5 + 6 * ph) * S, (py + 5 + 6 * ph) * S], fill=(170, 166, 178, int(150 * humo_k * (1 - ph))))
+    return wx, wy
+
+def raton(d, x, yb, k=1.0, t=0.0, alpha=255, lado=1, andar=0.0, col=(150, 140, 150)):
+    """Ratón pequeño de trazo (cuerpo ovalado, orejas, cola larga). lado=1 mira a la derecha. Devuelve (x, y) del hocico."""
+    if alpha <= 0: return x, yb
+    a = int(alpha); c = col + (a,)
+    X = lambda px: (x + lado * px * k) * S; Y = lambda py: (yb + py * k) * S
+    bob = 2 * math.sin(t * 22) * andar
+    d.ellipse(sorted([X(-26), X(20)]) and [min(X(-26), X(20)), Y(-30 + bob), max(X(-26), X(20)), Y(-2 + bob)], fill=c)
+    d.ellipse([min(X(10), X(38)), Y(-30 + bob), max(X(10), X(38)), Y(-10 + bob)], fill=c)
+    d.ellipse([min(X(10), X(24)), Y(-40 + bob), max(X(10), X(24)), Y(-26 + bob)], fill=(196, 170, 180, a))
+    d.ellipse([min(X(34), X(41)), Y(-24 + bob), max(X(34), X(41)), Y(-17 + bob)], fill=(230, 150, 160, a))
+    for i in range(2):
+        sw = 5 * math.sin(t * 22 + i * 3) * andar
+        for lx in (-14, 8):
+            d.line([(X(lx + sw), Y(-6 + bob)), (X(lx + sw + 2), Y(0))], fill=c, width=int(3 * k * S))
+    pts = [(X(-26 - q * 9), Y(-12 + 10 * math.sin(q * 0.7 + t * 4) * (q / 8))) for q in range(9)]
+    d.line(pts, fill=c, width=int(3 * k * S), joint="curve")
+    return (x + lado * 40 * k), (yb - 20 * k)
+
+def cortina_tela(d, g, x, top, h, t, fuego=0.0, quemada=0.0, w=70, alpha=255, col=(120, 140, 170)):
+    """Cortina de tela colgada de una barra (de x-w/2 a x+w/2), con pliegues. fuego 0..1 las llamas suben desde abajo;
+    quemada 0..1 la oscurece."""
+    a = int(alpha)
+    cc = tuple(int(lerp(p, q, quemada)) for p, q in zip(col, (48, 42, 46)))
+    d.line([((x - w / 2 - 14) * S, top * S), ((x + w / 2 + 14) * S, top * S)], fill=CREAM + (a,), width=int(5 * S))
+    pts = [(x - w / 2, top)]
+    for i in range(9):
+        u = i / 8; pts.append((x + w / 2 * (2 * u - 1) + 6 * math.sin(i * 1.7 + t * 0.8), top + h + 8 * math.sin(i * 2.3)))
+    pts.append((x + w / 2, top))
+    d.polygon([(p * S, q * S) for p, q in pts], fill=cc + (a,))
+    for i in range(1, 4):
+        xx = x - w / 2 + i * w / 4
+        d.line([(xx * S, (top + 4) * S), ((xx + 4 * math.sin(t + i)) * S, (top + h - 4) * S)], fill=CREAM + (int(a * 0.35),), width=int(2 * S))
+    if fuego > 0:
+        for i in range(4):
+            fx = x - w / 2 + 10 + i * (w - 20) / 3
+            llama(d, g, fx, top + h + 4, (60 + 150 * fuego) * (0.7 + 0.3 * math.sin(i * 2.1 + 1)), 16 + 10 * fuego, t, a, seed=i)
+        g.ellipse([x - 160, top + h - 260 * fuego - 60, x + 160, top + h + 80], fill=(255, 170, 90, int(150 * fuego)))
+
+def caballo(d, x, k=1.0, t=0.0, alpha=255, lado=1, pata=0.0, cabeza=0.0, gris=0.0, col=CREAM, fondo=(24, 30, 38), y0=GY):
+    """Caballo/yegua de trazo con los cascos en el suelo. pata 0..1 levanta la pata delantera (para no pisar);
+    cabeza 0..1 baja la cabeza (mira a la cría). lado=1 mira a la derecha. Devuelve (x, y) del morro."""
+    if alpha <= 0 or k <= 0: return x, y0
+    c0 = tuple(int(lerp(a_, b_, gris)) for a_, b_ in zip(col, (110, 108, 118)))
+    a = int(alpha); c = c0 + (a,)
+    X = lambda px: (x + lado * px * k) * S; Y = lambda py: (y0 + py * k) * S
+    L = lambda pts, w: d.line([(X(px), Y(py)) for px, py in pts], fill=c, width=int(w * k * S), joint="curve")
+    def dot(px, py, r): d.ellipse([X(px) - r * k * S, Y(py) - r * k * S, X(px) + r * k * S, Y(py) + r * k * S], fill=c)
+    # cola
+    sw = 5 * math.sin(t * 1.5)
+    L([(-86, -176), (-108, -160), (-118 + sw, -118), (-114 + sw, -84)], 12)
+    # patas (traseras con corvejón, delantera de apoyo)
+    for hx, kx in ((-70, -78), (-50, -58)):
+        L([(hx, -136), (kx, -70), (hx + 2, -4)], 12); L([(hx - 8, -3), (hx + 12, -3)], 12)
+    L([(66, -136), (70, -64), (68, -4)], 12); L([(60, -3), (80, -3)], 12)
+    # pata delantera que se levanta (rodilla adelante, casco recogido)
+    kx_, ky_ = lerp(86, 112, pata), lerp(-66, -96, pata)
+    hx_, hy_ = lerp(86, 100, pata), lerp(-4, -46, pata)
+    L([(84, -136), (kx_, ky_), (hx_, hy_)], 12); L([(hx_ - 9, hy_ + 1), (hx_ + 11, hy_ + 1)], 12)
+    # cuerpo
+    bx = sorted([X(-96), X(102)])
+    d.rounded_rectangle([bx[0], Y(-198), bx[1], Y(-124)], radius=int(36 * k * S), fill=fondo + (a,), outline=c, width=int(7 * k * S))
+    # cuello y cabeza
+    hx, hy = lerp(132, 150, cabeza), lerp(-270, -176, cabeza)
+    L([(76, -176), (lerp(108, 124, cabeza), lerp(-228, -186, cabeza)), (hx, hy)], 30)
+    ang = lerp(0.55, 1.25, cabeza)
+    mx, my = hx + math.cos(ang) * 50, hy + math.sin(ang) * 50
+    L([(hx, hy), (mx, my)], 30); dot(mx, my, 17)
+    d.polygon([(X(hx - 8), Y(hy - 6)), (X(hx - 2), Y(hy - 40)), (X(hx + 10), Y(hy - 8))], fill=c)    # oreja
+    d.ellipse([X(hx + 14) - 4 * k * S, Y(hy + 8) - 4 * k * S, X(hx + 14) + 4 * k * S, Y(hy + 8) + 4 * k * S], fill=fondo + (a,))  # ojo
+    for q in range(5):                                                                           # crin
+        u = q / 4; px, py = lerp(70, hx - 6, u), lerp(-188, hy - 10, u)
+        L([(px, py), (px - 20, py + 16 + 3 * math.sin(t * 2 + q))], 6)
+    return (x + lado * mx * k), (y0 + my * k)
+
+def potro(d, x, k=0.55, t=0.0, alpha=255, lado=1, y0=GY, col=CREAM, fondo=(24, 30, 38)):
+    """Potro tumbado en el suelo (patas recogidas), cabeza levantada. Devuelve (x, y) del lomo."""
+    if alpha <= 0: return x, y0
+    a = int(alpha); c = col + (a,); w = max(3, 9 * k) * S
+    X = lambda px: (x + lado * px * k) * S; Y = lambda py: (y0 + py * k) * S
+    bx = sorted([X(-80), X(70)])
+    d.rounded_rectangle([bx[0], Y(-78), bx[1], Y(-8)], radius=int(30 * k * S), fill=fondo + (a,), outline=c, width=int(w * 0.6))
+    for lx, ex in ((-40, -10), (30, 70)):
+        d.line([(X(lx), Y(-12)), (X(ex), Y(-4))], fill=c, width=int(w))
+    bob = 3 * math.sin(t * 1.8)
+    d.line([(X(56), Y(-62)), (X(84), Y(-120 + bob)), (X(96), Y(-142 + bob))], fill=c, width=int(w * 2), joint="curve")
+    d.line([(X(96), Y(-142 + bob)), (X(126), Y(-120 + bob))], fill=c, width=int(w * 2.3))
+    d.ellipse([X(126) - 11 * k * S, Y(-120 + bob) - 11 * k * S, X(126) + 11 * k * S, Y(-120 + bob) + 11 * k * S], fill=c)
+    d.polygon([(X(90), Y(-148 + bob)), (X(96), Y(-176 + bob)), (X(104), Y(-146 + bob))], fill=c)
+    d.line([(X(-80), Y(-60)), (X(-104), Y(-36))], fill=c, width=int(w * 0.8))
+    return x, y0 - 78 * k
+
+def nido(d, g, x, y, t, crias=3, boca=1.0, alpha=255, col=(214, 178, 122)):
+    """Nido (cuenco de ramitas) con crías que abren el pico. (x, y) centro del borde de arriba."""
+    a = int(alpha)
+    for i in range(crias):
+        cx = x - 22 + i * 22; hy = y - 14 - 6 * math.sin(t * 6 + i * 2) * boca
+        d.ellipse([(cx - 11) * S, (hy - 11) * S, (cx + 11) * S, (hy + 11) * S], fill=CREAM + (a,))
+        op = 6 + 6 * boca * (0.5 + 0.5 * math.sin(t * 6 + i * 2))
+        d.polygon([(cx * S, (hy - 8) * S), ((cx - 6) * S, (hy - 8 - op) * S), ((cx + 6) * S, (hy - 8 - op) * S)], fill=GOLD + (a,))
+    d.chord([(x - 50) * S, (y - 26) * S, (x + 50) * S, (y + 30) * S], 0, 180, fill=col + (a,))
+    for i in range(7):
+        xx = x - 44 + i * 14
+        d.line([(xx * S, (y + 2) * S), ((xx + 18) * S, (y + 18) * S)], fill=(150, 116, 70, a), width=int(3 * S))
+
+def cien_gotas(d, g, cx, cy, t, n=100, sep=24, alpha=255, fuera=(), col=(150, 245, 238), r=7, brillo=0.0):
+    """Cuadrícula 10x10 de gotas de luz (las cien partes de la misericordia). fuera: índices que no se dibujan
+    (ya han caído). Devuelve la lista de posiciones (x, y) de las 100 gotas."""
+    pos = []
+    for i in range(100):
+        fx, fy = i % 10, i // 10
+        pos.append((cx + (fx - 4.5) * sep, cy + (fy - 4.5) * sep))
+    for i, (px, py) in enumerate(pos):
+        if i >= n or i in fuera: continue
+        tw = 0.75 + 0.25 * math.sin(t * 3 + i * 0.7)
+        rr = r * (1 + 0.2 * brillo)
+        d.ellipse([(px - rr) * S, (py - rr) * S, (px + rr) * S, (py + rr) * S], fill=col + (int(alpha * tw),))
+    if alpha > 0:
+        g.ellipse([cx - 5.5 * sep - 40, cy - 5.5 * sep - 40, cx + 5.5 * sep + 40, cy + 5.5 * sep + 40], fill=(90, 235, 228, int((50 + 70 * brillo) * alpha / 255)))
+    return pos

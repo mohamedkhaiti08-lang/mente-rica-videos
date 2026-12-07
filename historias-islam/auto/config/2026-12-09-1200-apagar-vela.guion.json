@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán apaga la vela antes de dormir?",
+  "Dos casas. La misma noche.",
+  "Uno se duerme con la vela encendida.",
+  "El otro dice: Bismillah… y la apaga.",
+  "Día diez. No pasa nada.",
+  "¿Qué puede pasar por una vela?",
+  "Día treinta. Esa noche, un ratón tira de la mecha.",
+  "El Profeta, la paz sea con él, dijo: apagad las lámparas al dormir, porque el ratón puede tirar de la mecha y quemar la casa.",
+  "Apaga. Y nombra a Allah.",
+  "¿Tú la apagas? Escribe: Bismillah."
+ ],
+ "starts": [
+  0.3,
+  3.69,
+  5.68,
+  8.15,
+  10.96,
+  12.93,
+  16.15,
+  21.47,
+  28.78,
+  30.63
+ ],
+ "ends": [
+  3.34,
+  5.33,
+  7.75,
+  10.07,
+  12.42,
+  14.55,
+  18.87,
+  28.33,
+  30.13,
+  32.41
+ ],
+ "duration": 34.01,
+ "sfx": [
+  {
+   "t": 10.05,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 10.45,
+   "f": 1760,
+   "dur": 0.9,
+   "v": 0.04
+  },
+  {
+   "t": 20.869999999999997,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 21.02,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
