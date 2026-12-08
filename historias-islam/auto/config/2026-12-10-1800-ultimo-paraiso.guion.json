@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "El último hombre en entrar al Paraíso… ¿sabes qué recibe?",
+  "Sale del Fuego arrastrándose.",
+  "Allah le dice: ve, y entra en el Paraíso.",
+  "Llega… y le parece que está lleno.",
+  "Vuelve: Señor, está lleno.",
+  "Otra vez. Y otra.",
+  "¿Qué le queda al último?",
+  "Allah le dice: tienes como el mundo… y diez veces más.",
+  "Y él dice: ¿te burlas de mí, siendo Tú el Rey?",
+  "El Profeta, la paz sea con él, lo contó… y se rió.",
+  "Si ese es el último… ¿qué tendrá el primero?",
+  "¿Qué le pedirías tú a Allah? Escríbelo."
+ ],
+ "starts": [
+  0.3,
+  3.64,
+  5.59,
+  8.03,
+  10.08,
+  11.74,
+  13.43,
+  17.03,
+  20.37,
+  23.09,
+  26.3,
+  28.94
+ ],
+ "ends": [
+  3.29,
+  5.29,
+  7.68,
+  9.78,
+  11.44,
+  12.83,
+  14.73,
+  19.87,
+  22.68,
+  25.85,
+  28.54,
+  30.86
+ ],
+ "duration": 32.45,
+ "sfx": [
+  {
+   "t": 17.130000000000003,
+   "f": 660,
+   "dur": 2.2,
+   "v": 0.08
+  },
+  {
+   "t": 17.28,
+   "f": 990,
+   "dur": 2.2,
+   "v": 0.06
+  },
+  {
+   "t": 19.43,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 19.830000000000002,
+   "f": 1760,
+   "dur": 1.2,
+   "v": 0.04
+  }
+ ]
+}

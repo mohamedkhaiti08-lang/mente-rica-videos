@@ -2349,3 +2349,134 @@ def cien_gotas(d, g, cx, cy, t, n=100, sep=24, alpha=255, fuera=(), col=(150, 24
     if alpha > 0:
         g.ellipse([cx - 5.5 * sep - 40, cy - 5.5 * sep - 40, cx + 5.5 * sep + 40, cy + 5.5 * sep + 40], fill=(90, 235, 228, int((50 + 70 * brillo) * alpha / 255)))
     return pos
+
+# ---------------- piezas del 8 dic 2026 (perro que ladra, cascos, notas, farola; puerta del Paraíso, gateo, fuego bajo tierra) ----------------
+def perro(d, x, k=1.0, t=0.0, alpha=255, lado=1, ladra=0.0, col=CREAM, fondo=(24, 30, 38), tumbado=0.0):
+    """Perro de trazo con los pies en el suelo. lado=1 mira a la derecha. ladra 0..1 levanta el hocico y abre la boca;
+    tumbado 0..1 lo echa en el suelo (tranquilo). Devuelve (bx, by): punto de la boca."""
+    if alpha <= 0 or k <= 0: return (x, GY)
+    a = int(alpha); c = col + (a,); w = max(3, 9 * k) * S
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (GY + py * k) * S
+    baja = 40 * tumbado
+    by0, by1 = -100 + baja, -60 + baja                   # cuerpo
+    for i, lx in enumerate((-54, -40, 34, 48)):          # patas
+        if tumbado < 0.5:
+            d.line([(X(lx), Y(by1 - 4)), (X(lx + (4 if i % 2 else -4) * ladra), Y(0))], fill=c, width=int(w))
+        else:
+            d.line([(X(lx), Y(-6)), (X(lx + 26), Y(-6))], fill=c, width=int(w))
+    box = sorted([X(-68), X(62)])
+    d.rounded_rectangle([box[0], Y(by0), box[1], Y(by1)], radius=int(20 * k * S), fill=fondo + (a,), outline=c, width=int(w * 0.6))
+    tw = math.sin(t * (10 if ladra > 0.1 else 3)) * 10   # cola que se mueve
+    d.line([(X(-66), Y(by0 + 8)), (X(-86), Y(by0 - 12 + tw * 0.3)), (X(-94 + tw * 0.4), Y(by0 - 30))], fill=c, width=int(w * 0.7), joint="curve")
+    lift = 14 * ladra                                     # cuello corto y cabeza (sube al ladrar)
+    hx, hy = 78, by0 - 12 - lift
+    d.line([(X(50), Y(by0 + 10)), (X(hx - 10), Y(hy + 4))], fill=c, width=int(w * 2.2))
+    x0, x1 = sorted([X(hx - 24), X(hx + 22)])
+    d.ellipse([x0, Y(hy - 19), x1, Y(hy + 19)], fill=c)
+    d.polygon([(X(hx - 20), Y(hy - 10)), (X(hx - 30), Y(hy + 22)), (X(hx - 8), Y(hy + 6))], fill=c)   # oreja caída
+    ang = 0.12 + 0.6 * ladra                              # hocico y mandíbula
+    d.rounded_rectangle(sorted([X(hx + 6), X(hx + 44)]) and [min(X(hx + 6), X(hx + 44)), Y(hy - 12 - 4 * ladra), max(X(hx + 6), X(hx + 44)), Y(hy + 4 - 4 * ladra)], radius=int(7 * k * S), fill=c)
+    d.line([(X(hx + 8), Y(hy + 10)), (X(hx + 8 + 32 * math.cos(ang)), Y(hy + 10 + 32 * math.sin(ang)))], fill=c, width=int(w * 0.9))
+    d.ellipse([X(hx + 44) - 6 * k * S, Y(hy - 8 - 4 * ladra) - 6 * k * S, X(hx + 44) + 6 * k * S, Y(hy - 8 - 4 * ladra) + 6 * k * S], fill=(30, 30, 34, a))
+    d.ellipse([X(hx + 2) - 4 * k * S, Y(hy - 8) - 4 * k * S, X(hx + 2) + 4 * k * S, Y(hy - 8) + 4 * k * S], fill=(30, 30, 34, a))
+    return (x + lado * (hx + 44) * k, GY + (hy + 4) * k)
+
+def cascos(d, hx, hy, alpha=255, col=(120, 200, 230), r=34):
+    """Cascos de música sobre una cabeza con centro (hx, hy)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.arc([(hx - r - 6) * S, (hy - r - 8) * S, (hx + r + 6) * S, (hy + r + 4) * S], 180, 360, fill=col + (a,), width=int(7 * S))
+    for sx in (-1, 1):
+        d.rounded_rectangle([(hx + sx * (r + 2) - 11) * S, (hy - 14) * S, (hx + sx * (r + 2) + 11) * S, (hy + 16) * S], radius=int(8 * S), fill=col + (a,))
+
+def notas(d, x, y, t, k, seed=3, col=(120, 200, 230), n=4, alto=150):
+    """Notas musicales que suben y se desvanecen desde (x, y). k 0..1 intensidad (volumen)."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        ph = (t * 0.7 + i / n + rnd.random() * 0.1) % 1
+        px = x + rnd.uniform(-40, 40) + 18 * math.sin(t * 2 + i); py = y - ph * alto
+        a = int(255 * k * math.sin(math.pi * ph)); s = (10 + 6 * k)
+        if a <= 0: continue
+        d.ellipse([(px - s) * S, (py - s * 0.7) * S, (px + s) * S, (py + s * 0.7) * S], fill=col + (a,))
+        d.line([((px + s - 2) * S, py * S), ((px + s - 2) * S, (py - 3.2 * s) * S)], fill=col + (a,), width=int(3 * S))
+        if i % 2: d.line([((px + s - 2) * S, (py - 3.2 * s) * S), ((px + s + 14) * S, (py - 2.4 * s) * S)], fill=col + (a,), width=int(4 * S))
+
+def barra_volumen(d, x, y, nivel, alpha=255, col=(120, 200, 230), n=6):
+    """Barras de volumen (nivel 0..1) con la base en (x, y)."""
+    if alpha <= 0: return
+    for i in range(n):
+        on = nivel * n > i
+        h = 14 + i * 9
+        d.rectangle([(x + i * 16) * S, (y - h) * S, (x + i * 16 + 10) * S, y * S],
+                    fill=(col if on else (70, 76, 90)) + (int(alpha * (1 if on else 0.6)),))
+
+def farola(d, g, x, luz=1.0, alto=430, alpha=255, col=CREAM, lado=1):
+    """Farola de calle con la base en (x, GY); la lámpara cuelga hacia lado y da un cono de luz cálida."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    top = GY - alto
+    d.line([(x * S, GY * S), (x * S, top * S)], fill=c, width=int(9 * S))
+    lx = x + lado * 70
+    d.line([(x * S, top * S), (lx * S, top * S)], fill=c, width=int(7 * S))
+    d.polygon([((lx - 26) * S, (top + 4) * S), ((lx + 26) * S, (top + 4) * S), ((lx + 16) * S, (top + 30) * S), ((lx - 16) * S, (top + 30) * S)], fill=c)
+    if luz > 0:
+        d.ellipse([(lx - 13) * S, (top + 24) * S, (lx + 13) * S, (top + 40) * S], fill=(255, 226, 160, int(a * luz)))
+        g.polygon([(lx - 16, top + 34), (lx + 16, top + 34), (lx + 150, GY), (lx - 150, GY)], fill=(250, 215, 150, int(55 * luz)))
+        g.ellipse([lx - 60, top - 30, lx + 60, top + 90], fill=(250, 220, 150, int(110 * luz)))
+
+# gateo: la figura avanza a cuatro patas hacia la derecha (fase ph hace mover manos y rodillas)
+def gateo_pose(ph, lev=0.0):
+    s = math.sin(ph); c_ = math.cos(ph)
+    p = dict(head=(84, -150 - 6 * lev), neck=(52, -126), hip=(-56, -94), le=(60, -64), lh=(70 + 14 * s, 0), re=(44, -64), rh=(54 - 14 * s, 0),
+             lk=(-40 + 10 * c_, -8), lf=(-118 + 10 * c_, -6), rk=(-50 - 10 * c_, -8), rf=(-128 - 10 * c_, -6))
+    return p
+
+def fuego_bajo(d, g, x0, x1, k, t, seed=11, col=(200, 70, 40)):
+    """Resplandor de fuego bajo tierra entre x0 y x1 (lo que hay «debajo»): brasas rojas que laten. Dibujar en capa under."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(26):
+        px = rnd.uniform(x0, x1); py = rnd.uniform(GY + 40, GY + 520)
+        r = rnd.uniform(30, 80) * (0.8 + 0.2 * math.sin(t * 3 + i))
+        d.ellipse([(px - r) * S, (py - r * 0.6) * S, (px + r) * S, (py + r * 0.6) * S], fill=col + (int(110 * k),))
+    for i in range(10):
+        px = rnd.uniform(x0, x1); py = GY + 520 - ((t * 60 + rnd.uniform(0, 480)) % 480)
+        d.ellipse([(px - 5) * S, (py - 5) * S, (px + 5) * S, (py + 5) * S], fill=(255, 170, 90, int(200 * k)))
+
+def grieta_fuego(d, g, x, k, t, w=150):
+    """Grieta en el suelo con llamas que asoman (la salida del Fuego). k 0..1 tamaño de las llamas."""
+    d.polygon([((x - w / 2) * S, GY * S), ((x - w / 4) * S, (GY + 14) * S), (x * S, (GY + 8) * S), ((x + w / 4) * S, (GY + 16) * S), ((x + w / 2) * S, GY * S)],
+              fill=(20, 10, 10, 255))
+    if k > 0:
+        for i, (dx, h) in enumerate(((-45, 70), (-10, 110), (25, 85), (55, 60))):
+            llama(d, g, x + dx, GY + 4, h * k, 20, t, alpha=230, col=(240, 110, 60), seed=i * 3)
+        g.ellipse([x - w, GY - 120 * k, x + w, GY + 60], fill=(250, 120, 60, int(120 * k)))
+
+def puerta_paraiso(d, g, x, abre, t, luz=1.0, alto=400, ancho=230, alpha=255, col=CREAM):
+    """Puerta del Paraíso: arco con dos hojas de luz que se abren (abre 0..1). Base en (x, GY)."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    hw = ancho / 2; top = GY - alto
+    for sx in (-1, 1):                                     # columnas
+        d.rectangle([(x + sx * hw - 14) * S if sx < 0 else (x + sx * hw) * S, top * S + 60 * S, (x + sx * hw) * S if sx < 0 else (x + sx * hw + 14) * S, GY * S], fill=c)
+    d.arc([(x - hw - 14) * S, (top - 20) * S, (x + hw + 14) * S, (top + 140) * S], 180, 360, fill=c, width=int(14 * S))
+    star8(d, x, top - 40, 22, t * 0.4, alpha=a)
+    # interior de luz
+    g.rectangle([x - hw, top + 40, x + hw, GY], fill=(130, 240, 232, int(110 * luz * (0.3 + 0.7 * abre))))
+    d.rectangle([(x - hw) * S, (top + 60) * S, (x + hw) * S, GY * S], fill=(150, 245, 238, int(a * 0.35 * luz * (0.2 + 0.8 * abre))))
+    # hojas
+    hoja = hw * (1 - abre)
+    for sx in (-1, 1):
+        x0, x1 = sorted([x + sx * hw, x + sx * (hw - hoja)])
+        if x1 - x0 > 2:
+            d.rectangle([x0 * S, (top + 60) * S, x1 * S, GY * S], fill=(32, 44, 54, a), outline=c, width=int(4 * S))
+
+def mundos(d, g, cx, cy, n, t, r=58, sep=150, alpha=255):
+    """Hasta 11 globos (el mundo y diez veces más) en dos filas centrados en (cx, cy). n puede ser fraccionario."""
+    pos = [(-2, 0), (-1, 0), (0, 0), (1, 0), (2, 0), (-2.5, 1), (-1.5, 1), (-0.5, 1), (0.5, 1), (1.5, 1), (2.5, 1)]
+    for i in range(min(11, int(math.ceil(n)))):
+        px, py = pos[i]; k = min(1, n - i)
+        rr = r * (0.4 + 0.6 * k)
+        globo(d, g, cx + px * sep, cy + py * sep * 0.95, rr, t + i, alpha=alpha * k)

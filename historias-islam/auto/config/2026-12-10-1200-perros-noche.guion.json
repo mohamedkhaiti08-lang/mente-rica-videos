@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán pide refugio cuando ladran los perros de noche?",
+  "Uno se pone los cascos y sube el volumen.",
+  "El otro dice: me refugio en Allah.",
+  "Día diez. Ladran otra vez… y él, más volumen.",
+  "Pero… ¿a quién le ladran?",
+  "Mira lo que ven ellos.",
+  "Día treinta. Uno, más pesado. El otro, en paz.",
+  "El Profeta, la paz sea con él, dijo: si oís ladrar a los perros de noche, refugiaos en Allah: ven lo que vosotros no veis.",
+  "Ellos lo ven. Tú, refúgiate.",
+  "¿Lo sabías? Escribe: me refugio en Allah."
+ ],
+ "starts": [
+  0.3,
+  4.31,
+  6.85,
+  9.17,
+  12.11,
+  15.67,
+  18.0,
+  21.04,
+  27.8,
+  29.73
+ ],
+ "ends": [
+  4.01,
+  6.5,
+  8.67,
+  11.72,
+  13.37,
+  16.9,
+  20.59,
+  27.4,
+  29.38,
+  31.8
+ ],
+ "duration": 33.4,
+ "sfx": [
+  {
+   "t": 8.35,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 15.87,
+   "f": 880,
+   "dur": 1.2,
+   "v": 0.06
+  },
+  {
+   "t": 20.4,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 20.55,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
