@@ -38,7 +38,19 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 07/12/2026 (22:45, Aprender + programar): 7/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía del 8/12 al 12/12 → 8/12: mezcla 10:00 (r303_sentido NO · amarilla_cont_parar NO · sem_verde SÍ trampa) + giro 18:00 (r303_izq NO · r302_der NO · r302_izq SÍ trampa). Próxima ejecución: 9/12 prioridad + aparcar.
 
-## 3D: pistas (07/12/2026) — Metricool, TikTok 23/11-06/12
+- 08/12/2026 (22:40, Aprender + programar): 8/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía del 9/12 al 13/12 → 9/12: prioridad 10:00 (ceda_mio NO · sem_rojo NO · ceda_otro SÍ trampa) + aparcar 18:00 (r308 NO · amarilla_cont NO · r308_parar SÍ trampa). Próxima ejecución: 10/12 mezcla + giro.
+
+## 3D: pistas (08/12/2026) — Metricool, TikTok 24/11-07/12 (28 vídeos; el 8/12 aún sin datos)
+- Media 3D: **1.205**; mediana 941. Por TEMA: **giro 1.895** (mediana 1.037), **mezcla 1.125** (mediana 952), aparcar 1.028 (mediana 1.045), **prioridad 773** (mediana 764). Ningún tema al doble de la media → rotación 1:1:1:1.
+- **Experimento prioridad abriendo con SÍ (7/12, izq_sin · peaton · ambulancia) = 656** / 13 likes (~1,5 días): el PEOR prioridad de la ventana → abrir con SÍ no ayuda. Prioridad: 7 de 7 entre 656 y 930.
+- Mezcla: 6/12 (r303_sentido · amarilla_cont_parar · stop_otro) sube a **1.542** / 63 likes = la mejor mezcla; con la del 24/11 (1.508) confirma la pista «r303_sentido + amarilla_cont_parar» (el 8/12 lo repite con sem_verde).
+- Giro: la repetición del trío viral (6/12) = **1.037** / 72 likes (2 días; original 4.727). El 4/12 = 1.453. Abrir con r303_izq: 4.727 / 3.812 / 1.453 / 1.037 vs 688-788 los demás.
+- Aparcar 7/12 (vado · zigzag · amarilla_disc_parar) = **689** (1 día; el peor aparcar, pero aún sube).
+- Pista NUEVA a probar (9/12): llevar a prioridad y aparcar el patrón de los giros virales —la MISMA señal en la situación 1 y la 3 con respuesta opuesta—: prioridad ceda_mio · sem_rojo · ceda_otro, aparcar r308 · amarilla_cont · r308_parar.
+- Hora: 10:00 = 949 (14) vs 18:00 = 1.461 (14); sin los 2 giros virales, 18:00 ≈ 1.000. Se mantienen 10:00 y 18:00.
+- Duración: 32-35 s, sin diferencia. Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (07/12/2026) — Metricool, TikTok 23/11-06/12
 - **Mezcla: pista FUERTE «r303_sentido + amarilla_cont_parar»**: 6/12 (r303_sentido · amarilla_cont_parar · stop_otro trampa) = **1.516** / 62 likes / 2 compartidos = la mejor mezcla de la ventana; la del 24/11 (r303_sentido · ceda_otro · amarilla_cont_parar) = **1.507**. Las otras 5 mezclas = 915-1.066 (incluida la del 30/11 que abría con r303_sentido pero sin amarilla_cont_parar = 952). → el 8/12 se mantienen las dos con una 3ª nueva (sem_verde, SÍ trampa).
 - **Giro**: la REPETICIÓN del trío viral (6/12, r303_izq · r101_der · r302_izq, otra ciudad) = **867** / 58 likes en 1 día (el original del 28/11 = **4.604**, el del 2/12 = **3.779**). El 4/12 (r303_izq · r302_der · r303_der) sigue subiendo: **1.431** (era 1.398). Pista: repetir el trío exacto no repite el viral (al menos el 1er día); abrir con r303_izq sigue siendo lo mejor (4.604 / 3.779 / 1.431 / 867 vs 686-784 los demás). → 8/12: trío NUEVO r303_izq · r302_der · r302_izq (la trampa es la MISMA señal R-302 de la calle 2, ahora a la izquierda; cierra con r302_izq como los 2 virales).
 - Prioridad sigue en ~780 (7 de 7 entre 702 y 929). El experimento de abrir con SÍ (7/12) aún sin cifras.
