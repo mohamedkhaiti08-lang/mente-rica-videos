@@ -1,0 +1,66 @@
+{
+ "seed": 202612092,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "r308",
+  "amarilla_cont",
+  "r308_parar"
+ ],
+ "intro": "Tres sitios libres. ¿En cuáles puedes aparcar?",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 33.37,
+ "cruces": [
+  {
+   "tipo": "r308",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "R-308: ESTACIONAMIENTO PROHIBIDO",
+   "q": "Sitio uno. Mira la señal. ¿Aparcas?",
+   "escena": "aparcar",
+   "r": "No. Señal de estacionamiento prohibido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.840791666666667,
+   "R": 7.840791666666667,
+   "tr": 7.940791666666667,
+   "E": 10.414125,
+   "L": 9.040791666666667
+  },
+  {
+   "tipo": "amarilla_cont",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Sitio dos. Hay un hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Con amarilla continua no puedes ni parar.",
+   "T0": 11.240791666666667,
+   "tq": 11.440791666666666,
+   "C": 14.029625,
+   "R": 17.029625,
+   "tr": 17.129625,
+   "E": 19.968458333333334,
+   "L": 18.229625
+  },
+  {
+   "tipo": "r308_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "R-308: PARAR SÍ, APARCAR NO",
+   "q": "Sitio tres. Ojo, que es trampa. ¿Puedes parar aquí un momento?",
+   "escena": "aparcar",
+   "r": "Sí. Esa señal prohíbe aparcar, pero puedes parar.",
+   "T0": 20.429625,
+   "tq": 20.629625,
+   "C": 23.944583333333334,
+   "R": 26.944583333333334,
+   "tr": 27.044583333333335,
+   "E": 30.15816666666667,
+   "L": 28.144583333333333
+  }
+ ]
+}
