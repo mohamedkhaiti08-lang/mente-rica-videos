@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán mete a sus hijos en casa al ponerse el sol?",
+  "Se pone el sol. Uno sigue con el móvil… su hijo, fuera.",
+  "El otro llama: ¡a casa! Y cierra con Bismillah.",
+  "Día diez. Lo mismo. ¿Qué más da un rato?",
+  "Pero… ¿quién sale cuando se va el sol?",
+  "Mira debajo.",
+  "Día treinta. Pasa un rato… las sombras se van. Y sale a jugar.",
+  "El Profeta, la paz sea con él, dijo: al caer la noche, retened a vuestros hijos: los demonios se esparcen entonces. Pasado un rato, dejadlos.",
+  "Al anochecer, a casa.",
+  "¿Lo sabías? Dime sí o no, y mándaselo."
+ ],
+ "starts": [
+  0.3,
+  4.11,
+  7.27,
+  10.06,
+  12.42,
+  16.28,
+  18.08,
+  21.74,
+  29.7,
+  31.3
+ ],
+ "ends": [
+  3.86,
+  6.97,
+  9.66,
+  12.06,
+  14.39,
+  17.08,
+  21.34,
+  29.34,
+  31.01,
+  33.34
+ ],
+ "duration": 34.44,
+ "sfx": [
+  {
+   "t": 9.469999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 16.380000000000003,
+   "f": 880,
+   "dur": 1.2,
+   "v": 0.06
+  },
+  {
+   "t": 20.68,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 20.83,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

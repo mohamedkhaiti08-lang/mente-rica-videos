@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué una sura del Corán se llama La Hormiga?",
+  "Un ejército enorme avanza hacia un valle.",
+  "Abajo, miles de hormigas. Ni lo ven venir.",
+  "Más cerca. Una hormiga se sube a una piedra.",
+  "¿Qué puede hacer algo tan pequeño?",
+  "Grita: ¡hormigas, a vuestras casas!",
+  "Todas entran. Y el ejército pasa… sin aplastar a ninguna.",
+  "Sulaimán, la paz sea con él, la oyó, sonrió y dijo: Señor mío, haz que te agradezca Tu favor.",
+  "Nadie es demasiado pequeño.",
+  "¿Lo sabías? Escribe: An-Naml."
+ ],
+ "starts": [
+  0.3,
+  3.24,
+  5.88,
+  8.44,
+  11.18,
+  14.91,
+  17.24,
+  20.72,
+  26.01,
+  27.96
+ ],
+ "ends": [
+  2.94,
+  5.53,
+  8.04,
+  10.83,
+  13.01,
+  16.74,
+  20.28,
+  25.6,
+  27.61,
+  29.56
+ ],
+ "duration": 30.66,
+ "sfx": [
+  {
+   "t": 15.01,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 15.41,
+   "f": 1760,
+   "dur": 0.9,
+   "v": 0.04
+  },
+  {
+   "t": 19.439999999999998,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 19.59,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

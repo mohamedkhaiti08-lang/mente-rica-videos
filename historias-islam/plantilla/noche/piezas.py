@@ -2480,3 +2480,108 @@ def mundos(d, g, cx, cy, n, t, r=58, sep=150, alpha=255):
         px, py = pos[i]; k = min(1, n - i)
         rr = r * (0.4 + 0.6 * k)
         globo(d, g, cx + px * sep, cy + py * sep * 0.95, rr, t + i, alpha=alpha * k)
+
+
+# ---------------- piezas del 11 dic 2026 (pelota que bota, niño que juega, pose de llamar, hormiga, hormiguero, ejército en marcha) ----------------
+
+LLAMA = dict(P["stand"]); LLAMA.update(head=(6, -300), re=(30, -240), rh=(30, -292), le=(-30, -214), lh=(-60, -170))   # mano en la boca llamando (hacia la izquierda: espejo())
+
+def pelota(d, g, x, yb, t, bota=1.0, r=17, alpha=255, col=CREAM, luz=0.0, periodo=0.8, alto=90):
+    """Pelota de rayas que bota sobre yb (suelo). bota 0..1 la altura del bote. Devuelve (x, y) del centro."""
+    if alpha <= 0: return x, yb - r
+    ph = (t / periodo) % 1
+    y = yb - r - alto * bota * 4 * ph * (1 - ph)
+    sq = 1 - 0.18 * bota * max(0, 1 - min(ph, 1 - ph) * 12)       # se aplasta al tocar el suelo
+    a = int(alpha); rx, ry = r / sq ** 0.5, r * sq
+    d.ellipse([(x - rx) * S, (y - ry) * S, (x + rx) * S, (y + ry) * S], fill=col + (a,))
+    d.arc([(x - rx * 0.55) * S, (y - ry) * S, (x + rx * 0.55) * S, (y + ry) * S], 270, 450, fill=(30, 40, 50, a), width=int(3 * S))
+    d.line([((x - rx) * S, y * S), ((x + rx) * S, y * S)], fill=(30, 40, 50, a), width=int(3 * S))
+    if luz > 0: g.ellipse([x - 50, y - 50, x + 50, y + 50], fill=(130, 240, 232, int(110 * luz)))
+    return x, y
+
+def nino(d, x, t, k=0.58, juega=0.0, andar=0.0, salta=0.0, triste=0.0, alpha=255, col=CREAM, y0=GY, lado=1):
+    """Niño (figura pequeña). juega 0..1 = bota una pelota con la mano; andar = camina; salta 0..1 = da saltitos de alegría; triste = cabizbajo."""
+    if andar > 0:
+        p = walk_pose(t * 9, amp=0.9 * andar)
+    else:
+        p = dict(P["stand"])
+    if juega > 0:
+        b = math.sin(t / 0.8 * 2 * math.pi) * 0.5 + 0.5
+        p["re"] = (30, -212 + 10 * juega); p["rh"] = (lerp(32, 58, juega), lerp(-150, -170 + 30 * b, juega))
+    if triste > 0:
+        p = lerp_pose(p, dict(P["stand"], head=(16, -282), neck=(10, -248), lh=(-24, -140), rh=(24, -140)), triste)
+    if salta > 0:
+        p = lerp_pose(p, P["joy"], salta)
+        y0 = y0 - 26 * salta * abs(math.sin(t * 5))
+    if lado < 0: p = espejo(p)
+    mini_figure(d, x, p, k=k, col=col, alpha=alpha, y0=y0)
+    return x + p["rh"][0] * k, y0 + p["rh"][1] * k
+
+HORMIGA = (232, 228, 214)
+def hormiga(d, x, y, k=1.0, t=0.0, alpha=255, lado=1, andar=1.0, col=HORMIGA, grita=0.0, ph=0.0):
+    """Hormiga de perfil: abdomen, cintura fina, tórax, cabeza, antenas acodadas y 6 patas con la rodilla alta (animadas).
+    (x, y) = punto del suelo bajo el tórax. lado=1 mira a la derecha. grita 0..1 levanta la cabeza y las patas delanteras (aviso)."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); c = col + (a,); L = lado; gk = grita
+    def P_(px, py): return ((x + L * px * k) * S, (y + py * k) * S)
+    def E(cx, cy, rx, ry):
+        X, Y = P_(cx, cy); d.ellipse([X - rx * k * S, Y - ry * k * S, X + rx * k * S, Y + ry * k * S], fill=c)
+    lw = max(2, int(1.9 * k * S))
+    E(-18, -12 + 3 * gk, 11, 7.5)                          # abdomen
+    d.line([P_(-9, -13 + 2 * gk), P_(-4, -14 - 2 * gk)], fill=c, width=lw)   # cintura
+    E(1, -15 - 5 * gk, 6.5, 4.5)                           # tórax
+    hx, hy = 11 + 1 * gk, -18 - 12 * gk
+    E(hx, hy, 5.5, 5)                                      # cabeza
+    for s_ in (0, 1):                                      # antenas acodadas
+        wob = 1.5 * math.sin(t * 7 + s_ * 2)
+        d.line([P_(hx + 1 + 2 * s_, hy - 3), P_(hx + 2 + 3 * s_, hy - 12 + 2 * s_ - 3 * gk + wob), P_(hx + 11 + 2 * s_, hy - 16 + 3 * s_ - 4 * gk + wob)], fill=col + (int(a * (1 - 0.35 * s_)),), width=max(2, int(1.6 * k * S)), joint="curve")
+    for i, (bx, kx, fx) in enumerate(((-2, -10, -22), (1, -3, -6), (4, 10, 18))):
+        sw = math.sin(t * 15 * max(andar, 0.01) + ph + i * 2.1) * 5 * min(andar, 1.5)
+        top = (bx, -14 - 4 * gk)
+        if i == 2 and gk > 0:
+            kn = (lerp(kx + sw * 0.5, 14, gk), lerp(-24, -30, gk)); ft = (lerp(fx + sw, 22, gk), lerp(0, -38, gk))
+        else:
+            lift = max(0, math.cos(t * 15 * max(andar, 0.01) + ph + i * 2.1)) * 3 * min(andar, 1)
+            kn = (kx + sw * 0.5, -21); ft = (fx + sw, -lift)
+        d.line([P_(*top), P_(*kn), P_(*ft)], fill=c, width=lw, joint="curve")
+
+def _tuneles(seed=4, entradas=(600, 760, 910)):
+    rnd = random.Random(seed); out = []
+    for i, ex in enumerate(entradas):
+        pts = [(ex, GY + 2)]; px, py = ex, GY + 2
+        for _ in range(5):
+            px += rnd.uniform(-45, 45); py += rnd.uniform(40, 70); pts.append((px, py))
+        out.append((pts, (px, py + 26), rnd.uniform(56, 76)))
+    return out
+TUNELES = _tuneles()
+
+def hormiguero(d, g, k, t, luz=0.0, llenas=0.0, alpha=255, col=CREAM):
+    """Túneles y cámaras bajo el suelo (lo que no se ve). k 0..1 los dibuja; llenas 0..1 pone hormiguitas dentro; luz 0..1 las ilumina en turquesa."""
+    if k <= 0: return
+    a = int(alpha * k)
+    for i, (pts, (cx, cy), rr) in enumerate(TUNELES):
+        d.line([(px * S, py * S) for px, py in pts + [(cx, cy - rr * 0.5)]], fill=col + (int(a * 0.55),), width=int(10 * S), joint="curve")
+        d.ellipse([(cx - rr) * S, (cy - rr * 0.55) * S, (cx + rr) * S, (cy + rr * 0.55) * S],
+                  fill=(130, 240, 232, int(90 * luz * k)) if luz > 0 else (20, 24, 30, a), outline=col + (int(a * 0.7),), width=int(3 * S))
+        if luz > 0: g.ellipse([cx - rr - 40, cy - rr * 0.55 - 40, cx + rr + 40, cy + rr * 0.55 + 40], fill=(90, 235, 225, int(110 * luz)))
+        for j in range(int(7 * llenas)):
+            ax = cx - rr * 0.6 + (j % 4) * rr * 0.4 + 4 * math.sin(t * 2 + j); ay = cy + rr * 0.2 - (j // 4) * 16
+            hormiga(d, ax, ay, k=0.42, t=t, alpha=a, lado=1 if j % 2 else -1, andar=0.3, ph=j)
+        d.ellipse([(pts[0][0] - 16) * S, (GY - 6) * S, (pts[0][0] + 16) * S, (GY + 6) * S], fill=(14, 16, 20, a), outline=col + (int(a * 0.8),), width=int(2 * S))
+
+def ejercito(d, g, x_frente, t, andar=1.0, filas=3, n=6, sep=78, alpha=220, col=(196, 192, 204), banderas=True):
+    """Ejército en marcha hacia la derecha: filas de soldados con lanza (las de atrás más pequeñas y tenues). x_frente = x del primero."""
+    for f in range(filas - 1, -1, -1):
+        k = 0.72 - 0.1 * f; al = alpha * (1 - 0.25 * f); y0 = GY - 26 * f
+        for i in range(n):
+            x = x_frente - i * sep - f * 34
+            if x < -60 or x > W + 60: continue
+            p = walk_pose(t * 6 + i * 0.7 + f, amp=0.8 * andar)
+            mini_figure(d, x, p, k=k, col=col, alpha=al, y0=y0)
+            hx, hy = x + p["rh"][0] * k, y0 + p["rh"][1] * k
+            d.line([((hx - 6) * S, (hy + 50 * k) * S), ((hx + 18) * S, (hy - 240 * k) * S)], fill=col + (int(al * 0.85),), width=int(4 * S))
+            d.polygon([((hx + 18) * S, (hy - 240 * k - 22) * S), ((hx + 11) * S, (hy - 240 * k + 4) * S), ((hx + 25) * S, (hy - 240 * k + 2) * S)], fill=col + (int(al),))
+            if banderas and i % 3 == 1 and f == filas - 1:
+                tx, ty = hx + 18, hy - 240 * k
+                wv = 6 * math.sin(t * 5 + i)
+                d.polygon([(tx * S, (ty + 4) * S), ((tx - 46) * S, (ty + 12 + wv) * S), (tx * S, (ty + 26) * S)], fill=(150, 245, 238, int(al * 0.8)))
