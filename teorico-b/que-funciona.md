@@ -40,7 +40,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 08/12/2026 (22:40, Aprender + programar): 8/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía del 9/12 al 13/12 → 9/12: prioridad 10:00 (ceda_mio NO · sem_rojo NO · ceda_otro SÍ trampa) + aparcar 18:00 (r308 NO · amarilla_cont NO · r308_parar SÍ trampa). Próxima ejecución: 10/12 mezcla + giro.
 
-## 3D: pistas (08/12/2026) — Metricool, TikTok 24/11-07/12 (28 vídeos; el 8/12 aún sin datos)
+- 09/12/2026 (22:40, Aprender + programar): 9/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía del 10/12 al 14/12 → 10/12: mezcla 10:00 (der_sin NO · r302_izq SÍ · paso_cebra NO) + giro 18:00 (r303_izq NO · r303_der SÍ · r101_izq NO). Próxima ejecución: 11/12 prioridad + aparcar.
+
+## 3D: pistas (09/12/2026) — Metricool, TikTok 25/11-08/12 (28 vídeos; el 9/12 aún sin datos)
+- Media 3D: **1.191**; mediana 937. Por TEMA (7 vídeos cada uno): **giro 1.943** (mediana 1.050), aparcar 1.036 (mediana 1.046, el más regular), mezcla 1.011 (mediana 945), **prioridad 776** (mediana 771). El giro gana por 2 vídeos (4.918 y 3.850); ningún tema llega al doble de la media → rotación 1:1:1:1.
+- **La pista «r303_sentido + amarilla_cont_parar» NO se confirma**: la mezcla del 8/12 (con sem_verde) = **684** en ~1,5 días, la más baja de la ventana; la del 6/12 sigue en 1.553. Se deja descansar ese par.
+- Giro abriendo con r303_izq, por orden de fecha: 4.918 (28/11) → 3.850 (2/12) → 1.467 (4/12) → 1.050 (6/12) → 836 (8/12, 1 día). Sigue por encima de los demás giros (689 y 790), pero baja cada vez: posible cansancio por repetir la misma apertura y el mismo patrón.
+- **Patrón de respuestas**: desde el 1/12, 15 de los 16 vídeos con datos eran NO · NO · SÍ trampa (la excepción, el prioridad del 7/12), y los 4 más nuevos (7-8/12) se quedan en 663-836. Pista a probar el 10/12: romper el patrón con **NO · SÍ · NO** en los 2 vídeos, para que la última no se adivine.
+- Prioridad del 7/12 (única que abre con SÍ) = 663: sigue la peor prioridad de la ventana.
+- Hora: 10:00 = 894 (14) vs 18:00 = 1.489 (14); sin los 2 giros virales, 18:00 = 1.007. Se mantienen 10:00 y 18:00.
+- Hora del día en la escena: todos de día, no se puede comparar. Duración: 32-36 s, sin diferencia. Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (08/12/2026) — Metricool, TikTok 24/11-07/12 (28 vídeos; el 8/12 aún sin datos)
 - Media 3D: **1.205**; mediana 941. Por TEMA: **giro 1.895** (mediana 1.037), **mezcla 1.125** (mediana 952), aparcar 1.028 (mediana 1.045), **prioridad 773** (mediana 764). Ningún tema al doble de la media → rotación 1:1:1:1.
 - **Experimento prioridad abriendo con SÍ (7/12, izq_sin · peaton · ambulancia) = 656** / 13 likes (~1,5 días): el PEOR prioridad de la ventana → abrir con SÍ no ayuda. Prioridad: 7 de 7 entre 656 y 930.
 - Mezcla: 6/12 (r303_sentido · amarilla_cont_parar · stop_otro) sube a **1.542** / 63 likes = la mejor mezcla; con la del 24/11 (1.508) confirma la pista «r303_sentido + amarilla_cont_parar» (el 8/12 lo repite con sem_verde).
