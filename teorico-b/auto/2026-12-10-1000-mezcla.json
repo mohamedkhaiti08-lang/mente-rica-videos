@@ -1,0 +1,66 @@
+{
+ "seed": 202612101,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "der_sin",
+  "r302_izq",
+  "paso_cebra"
+ ],
+ "intro": "Examen relámpago: un cruce, un giro y un sitio para aparcar.",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 34.01,
+ "cruces": [
+  {
+   "tipo": "der_sin",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "SIN SEÑALES: PASA EL DE LA DERECHA",
+   "q": "Prueba uno. ¿Quién pasa primero?",
+   "escena": "cruce",
+   "r": "No. No hay señales, y viene por tu derecha: pasa él.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.5884583333333335,
+   "R": 7.5884583333333335,
+   "tr": 7.688458333333333,
+   "E": 10.777416666666667,
+   "L": 10.188458333333333
+  },
+  {
+   "tipo": "r302_izq",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "SOLO PROHÍBE LA DERECHA: SÍ PUEDES",
+   "q": "Prueba dos. Ojo, que es trampa. ¿Puedes girar a la izquierda?",
+   "escena": "giro",
+   "r": "Sí. Lo prohibido es la derecha, no la izquierda.",
+   "T0": 12.388458333333332,
+   "tq": 12.588458333333332,
+   "C": 15.729166666666666,
+   "R": 18.729166666666664,
+   "tr": 18.829166666666666,
+   "E": 21.669166666666666,
+   "L": 19.929166666666664
+  },
+  {
+   "tipo": "paso_cebra",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "PASO DE PEATONES: NI PARAR NI APARCAR",
+   "q": "Prueba tres. Es solo un segundo. ¿Puedes parar aquí?",
+   "escena": "aparcar",
+   "r": "No. Parar en el paso de peatones está prohibido.",
+   "T0": 22.129166666666666,
+   "tq": 22.329166666666666,
+   "C": 25.043874999999996,
+   "R": 28.043874999999996,
+   "tr": 28.143874999999998,
+   "E": 31.039041666666666,
+   "L": 29.243874999999996
+  }
+ ]
+}
