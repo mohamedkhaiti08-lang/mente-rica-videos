@@ -2585,3 +2585,165 @@ def ejercito(d, g, x_frente, t, andar=1.0, filas=3, n=6, sep=78, alpha=220, col=
                 tx, ty = hx + 18, hy - 240 * k
                 wv = 6 * math.sin(t * 5 + i)
                 d.polygon([(tx * S, (ty + 4) * S), ((tx - 46) * S, (ty + 12 + wv) * S), (tx * S, (ty + 26) * S)], fill=(150, 245, 238, int(al * 0.8)))
+
+# ---------------- piezas del 12 dic 2026 (lupa con perfil y nariz, lavabo, gato, cuenco, recuerdos bajo tierra, temblor) ----------------
+_PERFIL = [(-170, -170), (-20, -170), (2, -140), (8, -106), (0, -76), (10, -52), (40, -20), (74, 10), (100, 34), (98, 54), (80, 64), (50, 67),
+           (44, 84), (62, 98), (50, 112), (60, 126), (40, 144), (52, 170), (36, 200), (-170, 200)]
+_CANAL = [(76, 58), (52, 38), (22, 12), (-4, -18), (-22, -52)]        # de la aleta de la nariz a lo alto de ella
+
+def _en_canal(u):
+    u = max(0.0, min(1.0, u)) * (len(_CANAL) - 1); i = min(int(u), len(_CANAL) - 2); f = u - i
+    return lerp(_CANAL[i][0], _CANAL[i + 1][0], f), lerp(_CANAL[i][1], _CANAL[i + 1][1], f)
+
+def lupa_nariz(fg, d, g, cx, cy, r, t, revela=0.0, sombra_k=1.0, sombra_u=1.0, agua=0.0, limpio=0.0, alpha=255, hacia=None, inter=1.0):
+    """Lupa redonda con el perfil de una cara (sin rasgos: solo la silueta) y el canal de la nariz por dentro.
+    revela 0 = solo un «?» · 1 = se ve el perfil; sombra_k 0..1 la sombra que duerme en la nariz (sombra_u 1 = en lo alto, 0 = en la salida);
+    agua 0..1: un ciclo de agua que entra (0→0.5) y sale (0.5→1); limpio 0..1 ilumina el canal. hacia=(x, y): línea hasta la cabeza."""
+    if alpha <= 0 or r < 4: return
+    a = int(alpha); k = r / 150 * S; n = int(2 * r * S); c = n / 2
+    if hacia:
+        ang = math.atan2(hacia[1] - cy, hacia[0] - cx)
+        d.line([((cx + r * math.cos(ang)) * S, (cy + r * math.sin(ang)) * S), (hacia[0] * S, hacia[1] * S)], fill=CREAM + (int(a * 0.55),), width=int(3 * S))
+    im = Image.new("RGBA", (n, n), (12, 22, 30, 255)); q = ImageDraw.Draw(im)
+    M = lambda p: (c + (p[0] - 8) * k, c + p[1] * k)
+    if revela > 0:
+        ra = int(255 * revela)
+        cara = [M(p) for p in spline(_PERFIL, 6)]
+        pl = Image.new("RGBA", (n, n), (0, 0, 0, 0)); e = ImageDraw.Draw(pl)
+        e.polygon(cara + [M((-170, 200)), M((-170, -170))], fill=(70, 92, 106, ra))
+        e.line(cara, fill=CREAM + (ra,), width=int(6 * k), joint="curve")
+        cc = tuple(int(lerp(u_, v_, limpio)) for u_, v_ in zip((14, 18, 26), (70, 215, 210)))
+        cpt = [M(_en_canal(i / 24)) for i in range(25)]
+        for i, (px, py) in enumerate(cpt):
+            rr = (14 + 12 * i / 24) * k
+            e.ellipse([px - rr, py - rr, px + rr, py + rr], fill=cc + (ra,))
+        if 0 < agua < 1:                                          # agua que entra y sale
+            u1 = seg(agua, 0, 0.45) if agua < 0.5 else 1 - seg(agua, 0.55, 0.95)
+            for i in range(22):
+                u_ = i / 21
+                if u_ <= u1:
+                    px, py = M(_en_canal(u_)); rr = (10 + 8 * u_) * k
+                    e.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(110, 205, 235, ra))
+            if agua > 0.5:
+                rnd = random.Random(int(sombra_u * 10)); v = seg(agua, 0.5, 1.0)
+                for i in range(16):
+                    ang = rnd.uniform(0.1, 1.2); dist = v * rnd.uniform(40, 130)
+                    px, py = M((70 + dist * math.cos(ang), 54 + dist * math.sin(ang))); rr = rnd.uniform(3, 7) * k
+                    e.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(140, 225, 245, int(ra * (1 - v * 0.8))))
+        if sombra_k > 0:
+            sx, sy = _en_canal(sombra_u) if sombra_u >= 0 else (76 - 60 * sombra_u, 58 - 40 * sombra_u)
+            for j, (ox, oy, rr) in enumerate(((0, 0, 21), (10, 15, 16), (-7, -15, 15), (17, 27, 10))):
+                oy += 2.5 * math.sin(t * 2.2 + j); rr = rr * sombra_k * (1 + 0.05 * math.sin(t * 2.2))
+                px, py = M((sx + ox, sy + oy)); e.ellipse([px - rr * k, py - rr * k, px + rr * k, py + rr * k], fill=(138, 112, 178, int(ra * sombra_k)))
+        im.alpha_composite(pl)
+    if inter > 0 and revela < 1:
+        sz = 150 * (1 + 0.06 * math.sin(t * 4)); f = ImageFont.truetype(N.FONT_B, int(sz * k))
+        q = ImageDraw.Draw(im); q.text((c, c), "?", font=f, fill=(190, 235, 230, int(255 * inter * (1 - revela))), anchor="mm")
+    mask = Image.new("L", (n, n), 0); ImageDraw.Draw(mask).ellipse([0, 0, n - 1, n - 1], fill=a); im.putalpha(mask)
+    fg.alpha_composite(im, (int((cx - r) * S), int((cy - r) * S)))
+    col = tuple(int(lerp(u_, v_, limpio)) for u_, v_ in zip(CREAM, (130, 240, 232)))
+    d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], outline=col + (a,), width=int(7 * S))
+    if limpio > 0: g.ellipse([cx - r - 20, cy - r - 20, cx + r + 20, cy + r + 20], fill=(90, 230, 225, int(110 * limpio * a / 255)))
+
+def lavabo(d, g, x, t, agua=0.0, h=150, w=120, alpha=255, col=CREAM):
+    """Lavabo con grifo y pie (x centro). agua 0..1 abre el chorro."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,); y = GY - h
+    d.line([(x * S, (y + 34) * S), (x * S, GY * S)], fill=c, width=int(12 * S))
+    d.line([((x - 30) * S, (GY - 3) * S), ((x + 30) * S, (GY - 3) * S)], fill=c, width=int(7 * S))
+    d.pieslice([(x - w / 2) * S, (y - 42) * S, (x + w / 2) * S, (y + 42) * S], 0, 180, fill=(30, 44, 54, a), outline=c, width=int(5 * S))
+    d.line([((x - w / 2 - 6) * S, y * S), ((x + w / 2 + 6) * S, y * S)], fill=c, width=int(7 * S))
+    gx = x + w / 2 - 12
+    d.line([(gx * S, y * S), (gx * S, (y - 46) * S), ((gx - 44) * S, (y - 46) * S), ((gx - 44) * S, (y - 34) * S)], fill=c, width=int(8 * S), joint="curve")
+    if agua > 0:
+        d.line([((gx - 44) * S, (y - 32) * S), ((gx - 44 + 1.5 * math.sin(t * 20)) * S, (y + 2) * S)], fill=(130, 215, 240, int(a * agua)), width=int(7 * S))
+        g.ellipse([gx - 74, y - 40, gx - 14, y + 20], fill=(100, 220, 235, int(90 * agua)))
+
+LAVA = dict(P["stand"]); LAVA.update(head=(34, -276), neck=(22, -242), hip=(-8, -126), le=(34, -196), lh=(62, -252), re=(52, -190), rh=(72, -246))   # inclinado sobre el lavabo, manos a la nariz
+COGE_AGUA = dict(LAVA); COGE_AGUA.update(le=(40, -190), lh=(96, -172), re=(56, -184), rh=(108, -170))                                             # manos bajo el chorro
+LANZA = dict(P["stand"]); LANZA.update(head=(-8, -298), neck=(-4, -260), re=(-30, -292), rh=(-52, -340), le=(34, -232), lh=(74, -214))            # brazo atrás para lanzar
+LANZADO = dict(P["stand"]); LANZADO.update(head=(14, -292), neck=(8, -256), re=(50, -246), rh=(104, -214), le=(-26, -208), lh=(-44, -160))         # tras el lanzamiento
+AGACHADO = dict(head=(62, -176), neck=(46, -144), hip=(-18, -70), le=(64, -88), lh=(98, -26), re=(76, -92), rh=(112, -30), lk=(34, -84), lf=(10, 0), rk=(-2, -10), rf=(-46, -4))   # rodilla en tierra, deja algo en el suelo
+
+def gato(d, x, k=1.0, t=0.0, alpha=255, lado=1, bebe=0.0, corre=0.0, triste=0.0, col=CREAM, fondo=(24, 30, 38)):
+    """Gato de trazo con los pies en el suelo. lado=1 mira a la derecha. Sentado por defecto; bebe 0..1 baja la cabeza al cuenco;
+    corre 0..1 huye estirado; triste 0..1 cabeza y cola caídas. Devuelve (x, y) de la boca."""
+    if alpha <= 0 or k <= 0: return (x, GY)
+    a = int(alpha); c = col + (a,); w = max(3, 8 * k) * S
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (GY + py * k) * S
+    L = lambda pts, ww=w: d.line([(X(p), Y(q)) for p, q in pts], fill=c, width=int(ww), joint="curve")
+    if corre > 0.3:
+        f = math.sin(t * 22)
+        box = sorted([X(-46), X(44)]); d.rounded_rectangle([box[0], Y(-66), box[1], Y(-34)], radius=int(16 * k * S), fill=fondo + (a,), outline=c, width=int(w * 0.7))
+        for lx, s_ in ((-36, 1), (-28, -1), (30, 1), (38, -1)): L([(lx, -38), (lx + 24 * f * s_, -2)])
+        L([(-44, -58), (-74, -84), (-92, -76)]); hx, hy = 58, -78
+    else:
+        cab = 44 * bebe + 12 * triste
+        cuerpo = [(-34, 0), (-40, -34), (-26, -66), (2, -84 + 22 * bebe), (24, -70 + 22 * bebe), (28, -30), (26, 0)]
+        d.polygon([(X(p), Y(q)) for p, q in spline(cuerpo, 6)], fill=fondo + (a,)); L(spline(cuerpo, 6) + [(-34, 0)], w * 0.7)
+        L([(14, -44), (18, 0)], w * 0.8)
+        s_ = math.sin(t * 2.4) * 8 * (1 - triste)
+        L(spline([(-34, -6), (-62, -8), (-76, -28 + 18 * triste), (-66 + s_, -56 + 46 * triste)], 6), w * 0.9)
+        hx, hy = 24 + 20 * bebe, -104 + cab + (2 * math.sin(t * 9) if bebe > 0.8 else 0)
+    r = 24
+    for sx in (-1, 1):                                    # orejas de punta
+        d.polygon([(X(hx + sx * 21), Y(hy - 8)), (X(hx + sx * 17), Y(hy - 40 + 6 * triste)), (X(hx + sx * 2), Y(hy - 20))], fill=c)
+    x0, x1 = sorted([X(hx - r), X(hx + r)]); d.ellipse([x0, Y(hy - r * 0.86), x1, Y(hy + r * 0.86)], fill=c)
+    for sy in (-3, 4):                                    # bigotes
+        L([(hx + 18, hy + 6), (hx + 42, hy + 6 + sy * 2)], 2 * S)
+    return (x + lado * (hx + 16) * k, GY + (hy + 14) * k)
+
+def cuenco(d, g, x, t, lleno=1.0, y=GY, w=84, h=34, alpha=255, col=GOLD):
+    """Cuenco de agua en el suelo (centro x, base y). lleno 0..1."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.pieslice([(x - w / 2) * S, (y - 2 * h) * S, (x + w / 2) * S, y * S], 0, 180, fill=(70, 60, 44, a), outline=col + (a,), width=int(4 * S))
+    ry = 8; d.ellipse([(x - w / 2) * S, (y - h - ry) * S, (x + w / 2) * S, (y - h + ry) * S], fill=(30, 34, 40, a), outline=col + (a,), width=int(4 * S))
+    if lleno > 0:
+        q = 0.82 * lleno; d.ellipse([(x - w / 2 * q) * S, (y - h - ry * q * 0.7) * S, (x + w / 2 * q) * S, (y - h + ry * q * 0.7) * S], fill=(120, 225, 240, a))
+        g.ellipse([x - w / 2, y - h - 26, x + w / 2, y - h + 22], fill=(100, 225, 235, int(110 * lleno * a / 255)))
+
+def recuerdo(d, g, x, y, icono, k, t, bueno=True, brillo=0.0, r=52, alpha=255):
+    """Recuerdo guardado bajo tierra: cápsula redonda con lo que pasó encima (la tierra lo guarda). k 0..1 aparece.
+    icono: 'piedra', 'cuenco', 'basura', 'pan', 'grito', 'flor'. bueno=False lo pinta en humo rojizo; brillo 0..1 lo enciende."""
+    if k <= 0 or alpha <= 0: return
+    rr = r * (0.4 + 0.6 * k) * (1 + 0.05 * brillo * math.sin(t * 6)); a = int(alpha * k)
+    col = (140, 240, 232) if bueno else (206, 104, 92)
+    d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=((16, 46, 54) if bueno else (44, 24, 30)) + (a,), outline=col + (a,), width=int(5 * S))
+    for j in range(3):                                    # anillos de tierra que lo guardan
+        q = rr + 12 + 10 * j; d.arc([(x - q) * S, (y - q) * S, (x + q) * S, (y + q) * S], 200 + 25 * j, 330 - 15 * j, fill=col + (int(a * (0.5 - 0.13 * j)),), width=int(3 * S))
+    if brillo > 0: g.ellipse([x - rr - 30, y - rr - 30, x + rr + 30, y + rr + 30], fill=col + (int(150 * brillo * a / 255),))
+    z = rr / 52; c = (235, 232, 220, a)
+    if icono == "piedra":
+        piedra(d, x + 8 * z, y - 4 * z, r=19 * z, alpha=a, rot=0.4, col=(170, 150, 150))
+        for q in (-14, 0, 14): d.line([((x - 36 * z) * S, (y + (q + 4) * z) * S), ((x - 18 * z) * S, (y + q * z) * S)], fill=c, width=int(4 * z * S))
+    elif icono == "cuenco": cuenco(d, g, x, t, 1.0, y=y + 18 * z, w=62 * z, h=26 * z, alpha=a)
+    elif icono == "basura":
+        piedra(d, x, y + 2 * z, r=20 * z, alpha=a, rot=1.1, col=(196, 190, 180))
+        d.line([((x - 10 * z) * S, (y - 6 * z) * S), ((x + 2 * z) * S, (y + 6 * z) * S), ((x + 12 * z) * S, (y - 4 * z) * S)], fill=(100, 96, 96, a), width=int(3 * z * S))
+    elif icono == "pan": bocado(d, g, x, y + 16 * z, alpha=a, brillo=0.4, r=24 * z)
+    elif icono == "grito":
+        f = ImageFont.truetype(N.FONT_B, int(56 * z * S)); d.text((x * S, y * S), "!", font=f, fill=c, anchor="mm")
+    elif icono == "flor":
+        for q in range(5):
+            an = q * 2 * math.pi / 5 + t * 0.3; px, py = x + 15 * z * math.cos(an), y + 15 * z * math.sin(an)
+            d.ellipse([(px - 11 * z) * S, (py - 11 * z) * S, (px + 11 * z) * S, (py + 11 * z) * S], fill=(255, 245, 230, a))
+        d.ellipse([(x - 8 * z) * S, (y - 8 * z) * S, (x + 8 * z) * S, (y + 8 * z) * S], fill=GOLD + (a,))
+
+def temblor(img, t, k, amp=13):
+    """Terremoto: desplaza la imagen final (array) unos píxeles. k 0..1 intensidad. Usar sobre lo que devuelve finish()."""
+    if k <= 0: return img
+    dx = int(round(amp * k * math.sin(t * 47))); dy = int(round(amp * 0.7 * k * math.sin(t * 61 + 1)))
+    return np.roll(np.roll(img, dx, axis=1), dy, axis=0)
+
+def suelo_abierto(d, g, k, t, seed=4, col=(150, 245, 238), x0=40, x1=1040, n=9):
+    """El suelo se raja de lado a lado y sale luz de las grietas (la tierra que va a hablar). k 0..1."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        px = lerp(x0, x1, (i + 0.5) / n) + rnd.uniform(-30, 30); py = GY; pts = [(px, py)]
+        for _ in range(5):
+            px += rnd.uniform(-34, 34); py += rnd.uniform(16, 40) * k; pts.append((px, py))
+        d.line([(p * S, q * S) for p, q in pts], fill=col + (int(230 * k),), width=int((3 + 3 * k) * S), joint="curve")
+        g.ellipse([pts[0][0] - 40, GY - 50 * k, pts[0][0] + 40, GY + 60 * k], fill=col + (int(110 * k * (0.7 + 0.3 * math.sin(t * 5 + i))),))

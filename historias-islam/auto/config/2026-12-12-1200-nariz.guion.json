@@ -1,0 +1,86 @@
+{
+ "lines": [
+  "¿Sabes dónde pasa la noche el shaitán? Más cerca de lo que crees.",
+  "Los dos duermen. Algo se acerca… y se queda.",
+  "Suena la alarma. Uno se levanta y sigue.",
+  "El otro va directo al agua.",
+  "Día diez. Lo lleva encima… y no lo sabe.",
+  "¿Dónde se esconde?",
+  "En lo alto de la nariz.",
+  "Agua dentro, agua fuera. Una.",
+  "Dos.",
+  "Y tres.",
+  "El Profeta, la paz sea con él, dijo: al despertar y hacer el wudú, limpiaos la nariz tres veces: el shaitán pasa la noche en ella.",
+  "Agua. Tres veces. Cada mañana.",
+  "¿Lo sabías? Dime sí o no."
+ ],
+ "starts": [
+  0.3,
+  3.71,
+  6.38,
+  8.8,
+  10.88,
+  13.25,
+  15.6,
+  17.31,
+  19.59,
+  20.67,
+  22.52,
+  29.59,
+  31.61
+ ],
+ "ends": [
+  3.46,
+  6.03,
+  8.45,
+  10.28,
+  12.95,
+  14.25,
+  16.72,
+  18.99,
+  20.02,
+  21.22,
+  29.23,
+  31.27,
+  32.91
+ ],
+ "duration": 34.12,
+ "sfx": [
+  {
+   "t": 15.6,
+   "f": 880,
+   "dur": 1.2,
+   "v": 0.06
+  },
+  {
+   "t": 19.209999999999997,
+   "f": 1320,
+   "dur": 0.7,
+   "v": 0.05
+  },
+  {
+   "t": 19.69,
+   "f": 1480,
+   "dur": 0.7,
+   "v": 0.05
+  },
+  {
+   "t": 20.87,
+   "f": 1760,
+   "dur": 0.9,
+   "v": 0.06
+  },
+  {
+   "t": 21.57,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 21.720000000000002,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}

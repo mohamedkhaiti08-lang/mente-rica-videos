@@ -1,0 +1,89 @@
+{
+ "lines": [
+  "¿Sabes que el suelo que pisas… va a hablar de ti?",
+  "Es de noche. No hay nadie. Solo un gato con sed.",
+  "Uno le tira una piedra.",
+  "El otro le pone agua.",
+  "Día treinta. Ya nadie se acuerda.",
+  "¿Seguro que nadie lo vio?",
+  "El Día del Juicio, la tierra tiembla… y habla.",
+  "Aquí tiró una piedra.",
+  "Aquí dio de beber.",
+  "Dice el Corán: ese día, la tierra contará sus noticias, porque tu Señor se lo habrá ordenado.",
+  "Aún estás a tiempo. Que hable bien de ti.",
+  "¿Qué quieres que cuente de hoy? Escríbelo."
+ ],
+ "starts": [
+  0.3,
+  2.96,
+  5.68,
+  7.72,
+  10.15,
+  12.44,
+  15.17,
+  17.88,
+  19.45,
+  21.14,
+  26.59,
+  29.35
+ ],
+ "ends": [
+  2.61,
+  5.32,
+  6.92,
+  8.96,
+  11.98,
+  13.77,
+  17.54,
+  19.0,
+  20.54,
+  26.09,
+  28.75,
+  31.15
+ ],
+ "duration": 32.46,
+ "sfx": [
+  {
+   "t": 9.219999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 15.37,
+   "f": 70,
+   "dur": 2.6,
+   "v": 0.2
+  },
+  {
+   "t": 16.07,
+   "f": 55,
+   "dur": 2.6,
+   "v": 0.2
+  },
+  {
+   "t": 19.55,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 20.84,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 20.990000000000002,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 27.79,
+   "f": 1760,
+   "dur": 1.0,
+   "v": 0.05
+  }
+ ]
+}
