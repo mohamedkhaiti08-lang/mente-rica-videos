@@ -1,0 +1,66 @@
+{
+ "seed": 202612111,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "zigzag",
+  "amarilla_disc_parar",
+  "amarilla_cont_parar"
+ ],
+ "intro": "Tres sitios libres. ¿En cuáles puedes aparcar?",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 34.13,
+ "cruces": [
+  {
+   "tipo": "zigzag",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "ZIGZAG AMARILLO: PROHIBIDO ESTACIONAR",
+   "q": "Sitio uno. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. El zigzag amarillo prohíbe estacionar: está reservado.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.263583333333334,
+   "R": 8.263583333333333,
+   "tr": 8.363583333333333,
+   "E": 11.978041666666666,
+   "L": 9.463583333333332
+  },
+  {
+   "tipo": "amarilla_disc_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA DISCONTINUA: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "Sí. Con amarilla discontinua puedes parar, pero no aparcar.",
+   "T0": 12.078041666666666,
+   "tq": 12.278041666666665,
+   "C": 14.962625,
+   "R": 17.962625,
+   "tr": 18.062625,
+   "E": 21.526208333333333,
+   "L": 19.162625
+  },
+  {
+   "tipo": "amarilla_cont_parar",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Sitio tres. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "No. La amarilla continua prohíbe parar y estacionar.",
+   "T0": 21.626208333333334,
+   "tq": 21.826208333333334,
+   "C": 24.588625,
+   "R": 27.588625,
+   "tr": 27.688625000000002,
+   "E": 30.926875000000003,
+   "L": 28.788625
+  }
+ ]
+}
