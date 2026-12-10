@@ -1,0 +1,66 @@
+{
+ "seed": 202612112,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "ambulancia",
+  "stop_otro",
+  "stop_mio"
+ ],
+ "intro": "Tres cruces. Tres segundos para cada uno. ¿Los aciertas?",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 32.02,
+ "cruces": [
+  {
+   "tipo": "ambulancia",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "AMBULANCIA DE URGENCIA: PASA ELLA",
+   "q": "Cruce uno. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "No. Una ambulancia en servicio de urgencia siempre tiene prioridad.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.572916666666667,
+   "R": 7.572916666666667,
+   "tr": 7.672916666666667,
+   "E": 11.731208333333333,
+   "L": 10.172916666666667
+  },
+  {
+   "tipo": "stop_otro",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE STOP: TE CEDE EL PASO",
+   "q": "Cruce dos. Mira las señales. ¿Pasas tú?",
+   "escena": "cruce",
+   "r": "Sí. El stop es suyo: te tiene que ceder el paso.",
+   "T0": 12.372916666666667,
+   "tq": 12.572916666666666,
+   "C": 14.930333333333333,
+   "R": 17.930333333333333,
+   "tr": 18.030333333333335,
+   "E": 21.02691666666667,
+   "L": 18.830333333333332
+  },
+  {
+   "tipo": "stop_mio",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "TIENES STOP: CEDE EL PASO",
+   "q": "Cruce tres. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "No. Tienes un stop: para y cede el paso a todos.",
+   "T0": 21.12691666666667,
+   "tq": 21.32691666666667,
+   "C": 23.108416666666667,
+   "R": 26.108416666666667,
+   "tr": 26.20841666666667,
+   "E": 29.04804166666667,
+   "L": 28.70841666666667
+  }
+ ]
+}
