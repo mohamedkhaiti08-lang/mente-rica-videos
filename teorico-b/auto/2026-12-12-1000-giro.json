@@ -1,0 +1,66 @@
+{
+ "seed": 202612121,
+ "hora": "dia",
+ "tema": "giro",
+ "tipos": [
+  "r303_sentido",
+  "r303_der",
+  "r101_der"
+ ],
+ "intro": "Hay trampa. Tres calles, tres segundos.",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 33.81,
+ "cruces": [
+  {
+   "tipo": "r303_sentido",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes cambiar de sentido?",
+   "rotulo": "TAMBIÉN PROHÍBE CAMBIAR DE SENTIDO",
+   "q": "Calle uno. Quieres dar la vuelta. ¿Puedes cambiar de sentido aquí?",
+   "escena": "giro",
+   "r": "No. Esta señal también prohíbe cambiar de sentido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.183750000000001,
+   "R": 9.18375,
+   "tr": 9.28375,
+   "E": 12.422541666666666,
+   "L": 10.38375
+  },
+  {
+   "tipo": "r303_der",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "SOLO PROHÍBE LA IZQUIERDA: SÍ PUEDES",
+   "q": "Calle dos. Quieres ir a la derecha. ¿Puedes?",
+   "escena": "giro",
+   "r": "Sí. Esa señal solo prohíbe girar a la izquierda.",
+   "T0": 12.583749999999998,
+   "tq": 12.783749999999998,
+   "C": 15.107874999999998,
+   "R": 18.107875,
+   "tr": 18.207875,
+   "E": 21.200666666666667,
+   "L": 19.307875
+  },
+  {
+   "tipo": "r101_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Calle tres. Quieres entrar en esa calle de la derecha. ¿Puedes?",
+   "escena": "giro",
+   "r": "No. Esa calle tiene entrada prohibida.",
+   "T0": 21.507875000000002,
+   "tq": 21.707875,
+   "C": 24.963124999999998,
+   "R": 27.963124999999998,
+   "tr": 28.063125,
+   "E": 30.59725,
+   "L": 29.163124999999997
+  }
+ ]
+}
