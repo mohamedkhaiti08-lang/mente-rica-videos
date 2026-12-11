@@ -2747,3 +2747,125 @@ def suelo_abierto(d, g, k, t, seed=4, col=(150, 245, 238), x0=40, x1=1040, n=9):
             px += rnd.uniform(-34, 34); py += rnd.uniform(16, 40) * k; pts.append((px, py))
         d.line([(p * S, q * S) for p, q in pts], fill=col + (int(230 * k),), width=int((3 + 3 * k) * S), joint="curve")
         g.ellipse([pts[0][0] - 40, GY - 50 * k, pts[0][0] + 40, GY + 60 * k], fill=col + (int(110 * k * (0.7 + 0.3 * math.sin(t * 5 + i))),))
+
+# ---------------- piezas del 13 dic 2026 (mezquita con minarete, telaraña-casa, araña, viento) ----------------
+def mezquita(d, g, x, t, luz=0.0, alto=500, alpha=255, col=CREAM, fondo=(16, 20, 28)):
+    """Mezquita pequeña de líneas: cúpula delante y minarete detrás (centrado en x). luz 0..1 enciende puerta y ventana del
+    minarete (adhan). Devuelve (x, y) del balcón del minarete, de donde sale la voz del adhan."""
+    a = int(alpha); c = col + (a,); lw = int(5 * S)
+    top = GY - alto; bal = top + 120
+    # minarete: torre ancha hasta el balcón, más estrecha arriba, cupulita, aguja y media luna
+    d.rectangle([(x - 28) * S, bal * S, (x + 28) * S, GY * S], fill=fondo + (a,), outline=c, width=lw)
+    d.polygon([((x - 46) * S, bal * S), ((x + 46) * S, bal * S), ((x + 30) * S, (bal + 22) * S), ((x - 30) * S, (bal + 22) * S)], fill=c)
+    for xx in range(-40, 44, 16): d.line([((x + xx) * S, (bal - 22) * S), ((x + xx) * S, bal * S)], fill=c, width=int(3 * S))
+    d.line([((x - 46) * S, (bal - 22) * S), ((x + 46) * S, (bal - 22) * S)], fill=c, width=int(3 * S))
+    d.rectangle([(x - 20) * S, (top + 36) * S, (x + 20) * S, (bal - 22) * S], fill=fondo + (a,), outline=c, width=lw)
+    d.chord([(x - 24) * S, (top + 10) * S, (x + 24) * S, (top + 60) * S], 180, 360, fill=c)
+    d.line([(x * S, (top + 12) * S), (x * S, (top - 22) * S)], fill=c, width=int(3 * S))
+    d.arc([(x - 13) * S, (top - 52) * S, (x + 13) * S, (top - 26) * S], 300, 160, fill=GOLD + (a,), width=int(4 * S))
+    wy = bal + 22                                         # ventana en arco del minarete
+    d.rounded_rectangle([(x - 10) * S, wy * S, (x + 10) * S, (wy + 40) * S], radius=10 * S, fill=(250, 215, 140, int(a * (0.25 + 0.75 * luz))))
+    # sala de oración con cúpula delante
+    bx0, bx1, bt = x - 105, x + 105, GY - 150
+    d.rectangle([bx0 * S, bt * S, bx1 * S, GY * S], fill=fondo + (a,), outline=c, width=lw)
+    d.chord([(x - 78) * S, (bt - 78) * S, (x + 78) * S, (bt + 78) * S], 180, 360, fill=fondo + (a,), outline=c, width=lw)
+    d.line([(x * S, (bt - 78) * S), (x * S, (bt - 104) * S)], fill=c, width=int(3 * S))
+    d.arc([(x - 11) * S, (bt - 128) * S, (x + 11) * S, (bt - 106) * S], 300, 160, fill=GOLD + (a,), width=int(4 * S))
+    d.rounded_rectangle([(x - 30) * S, (GY - 100) * S, (x + 30) * S, GY * S], radius=28 * S, fill=(250, 215, 140, int(a * (0.18 + 0.7 * luz))), outline=c, width=int(4 * S))
+    for sx in (-70, 70):
+        d.rounded_rectangle([(x + sx - 12) * S, (GY - 110) * S, (x + sx + 12) * S, (GY - 66) * S], radius=12 * S, fill=(250, 215, 140, int(a * (0.15 + 0.6 * luz))))
+    if luz > 0:
+        g.ellipse([x - 140, GY - 160, x + 140, GY + 30], fill=(250, 215, 140, int(70 * luz)))
+        g.ellipse([x - 60, wy - 40, x + 60, wy + 80], fill=(250, 215, 140, int(90 * luz)))
+    return x, bal - 30
+
+def _web_pts(x0, x1, h, roof):
+    cx = (x0 + x1) / 2
+    outline = [(x0, GY), (x0, GY - h), (cx, GY - h - roof), (x1, GY - h), (x1, GY)]
+    pts = []                                              # puntos de anclaje repartidos por el contorno
+    for (ax, ay), (bx, by) in zip(outline[:-1], outline[1:]):
+        n = 3
+        for i in range(n): pts.append((lerp(ax, bx, i / n), lerp(ay, by, i / n)))
+    pts.append(outline[-1])
+    return (cx, GY - h * 0.58), pts
+
+def telarana_casa(d, g, x0, x1, k, t, rota=0.0, brillo=0.0, alpha=255, h=330, roof=130, col=(205, 210, 222), seed=3, viento=1):
+    """Casa hecha de TELARAÑA (Corán 29:41): radios y espiral con forma de casa. k 0..1 la teje (crece), brillo 0..1 destellos
+    dorados (parece valiosa), rota 0..1 el viento la rompe: los hilos se sueltan y salen volando hacia 'viento' (+1 derecha).
+    Devuelve el centro (cx, cy)."""
+    if k <= 0 or alpha <= 0: return None
+    cx_, cy_ = (x0 + x1) / 2, GY
+    hk, rk = h * (0.45 + 0.55 * k), roof * (0.45 + 0.55 * k)
+    wk = (x1 - x0) * (0.6 + 0.4 * k) / 2
+    (cx, cy), pts = _web_pts(cx_ - wk, cx_ + wk, hk, rk)
+    rnd = random.Random(seed)
+    a = int(alpha)
+    def frag(p, q, i):                                   # dibuja un hilo, o sus restos volando si está roto
+        sway = 3 * math.sin(t * 2 + i)
+        if rota <= 0:
+            d.line([(p[0] * S, (p[1] + sway * 0.3) * S), (q[0] * S, (q[1] + sway) * S)], fill=col + (a,), width=int(2 * S)); return
+        r0 = rnd.random()
+        if r0 > rota * 1.3:                              # aún aguanta, pero tiembla
+            j = 14 * rota * math.sin(t * 23 + i)
+            d.line([(p[0] * S, (p[1] + j * 0.4) * S), (q[0] * S, (q[1] + j) * S)], fill=col + (a,), width=int(2 * S))
+        else:                                            # roto: el trozo sale volando y se desvanece
+            u = min(1, (rota * 1.3 - r0) * 2.2)
+            dx = viento * u * (260 + 300 * rnd.random()); dy = -u * (120 + 200 * rnd.random()) + 40 * math.sin(t * 6 + i)
+            al = int(a * (1 - u))
+            if al > 4:
+                mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+                d.line([((mx + (p[0] - mx) * (1 - u * 0.6) + dx) * S, (my + (p[1] - my) * (1 - u * 0.6) + dy) * S),
+                        ((mx + (q[0] - mx) * (1 - u * 0.6) + dx + 20 * u) * S, (my + (q[1] - my) * (1 - u * 0.6) + dy + 30 * u) * S)],
+                       fill=col + (al,), width=int(2 * S))
+    i = 0
+    for p in pts:                                        # radios
+        frag((cx, cy), p, i); i += 1
+    rings = 6
+    for r in range(1, rings + 1):                        # espiral (anillos con forma de casa, algo combados)
+        f = r / (rings + 0.6)
+        ring = [(lerp(cx, p[0], f), lerp(cy, p[1], f)) for p in pts]
+        for p, q in zip(ring[:-1], ring[1:]):
+            mid = ((p[0] + q[0]) / 2 + (cx - (p[0] + q[0]) / 2) * 0.06, (p[1] + q[1]) / 2 + (cy - (p[1] + q[1]) / 2) * 0.06)
+            frag(p, mid, i); frag(mid, q, i + 1); i += 2
+    outline_k = 1 - rota
+    if outline_k > 0:                                    # contorno de la casa
+        poly = [(cx_ - wk, GY), (cx_ - wk, GY - hk), (cx_, GY - hk - rk), (cx_ + wk, GY - hk), (cx_ + wk, GY)]
+        d.line([(p * S, q * S) for p, q in poly], fill=col + (int(a * outline_k),), width=int(3 * S), joint="curve")
+    if brillo > 0:                                       # destellos dorados que recorren los hilos
+        for j in range(14):
+            p = pts[j % len(pts)]; u = (t * 0.35 + j * 0.13) % 1
+            px, py = lerp(cx, p[0], u), lerp(cy, p[1], u)
+            al = int(230 * brillo * (1 - rota) * (0.5 + 0.5 * math.sin(t * 5 + j)))
+            if al > 0:
+                d.ellipse([(px - 4) * S, (py - 4) * S, (px + 4) * S, (py + 4) * S], fill=GOLD + (al,))
+                g.ellipse([px - 22, py - 22, px + 22, py + 22], fill=(250, 215, 140, int(al * 0.5)))
+        g.ellipse([cx - wk - 40, GY - hk - rk - 30, cx + wk + 40, GY + 10], fill=(250, 215, 140, int(40 * brillo * (1 - rota))))
+    return cx, cy
+
+def arana(d, x, y, k=1.0, t=0.0, alpha=255, col=CREAM, hilo_y=None):
+    """Araña pequeña de líneas en (x, y); hilo_y dibuja el hilo del que cuelga."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    if hilo_y is not None: d.line([(x * S, hilo_y * S), (x * S, (y - 14 * k) * S)], fill=col + (int(a * 0.7),), width=int(2 * S))
+    for sg in (-1, 1):
+        for i in range(4):
+            ang = math.radians(-50 + i * 32) ; wig = 6 * math.sin(t * 6 + i * 1.3)
+            kx, ky = x + sg * (18 + 4 * i) * k, y + (-14 + 9 * i + wig * 0.3) * k
+            fx, fy = x + sg * (34 + 3 * i) * k, y + (-4 + 12 * i + wig * 0.5) * k
+            d.line([(x * S, y * S), (kx * S, (ky - 10 * k) * S), (fx * S, fy * S)], fill=c, width=int(max(2, 3 * k) * S), joint="curve")
+    d.ellipse([(x - 11 * k) * S, (y - 10 * k) * S, (x + 11 * k) * S, (y + 14 * k) * S], fill=c)
+    d.ellipse([(x - 7 * k) * S, (y - 20 * k) * S, (x + 7 * k) * S, (y - 6 * k) * S], fill=c)
+
+def viento(d, t, k, y0=640, y1=GY - 20, n=16, seed=5, dir_=1, col=(190, 205, 220), alpha=200):
+    """Ráfagas de viento: trazos curvos que cruzan la pantalla hacia dir_ (k 0..1 intensidad). Dibujar en fg o en una capa."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        y = rnd.uniform(y0, y1); sp = rnd.uniform(0.9, 1.5); ln = rnd.uniform(140, 300)
+        ph = (t * sp * 0.9 + rnd.random()) % 1
+        xh = -300 + ph * 1700 if dir_ > 0 else 1380 - ph * 1700
+        pts = [(xh - dir_ * ln * j / 8, y + 10 * math.sin((xh - dir_ * ln * j / 8) / 70 + i)) for j in range(9)]
+        al = int(alpha * k * math.sin(math.pi * ph))
+        if al > 3: d.line([(p * S, q * S) for p, q in pts], fill=col + (al,), width=int(3 * S), joint="curve")
+        if i % 4 == 0 and al > 3:                        # remolino al final de algunas ráfagas
+            d.arc([(xh - 18) * S, (y - 18) * S, (xh + 18) * S, (y + 18) * S], 200, 470, fill=col + (al,), width=int(3 * S))

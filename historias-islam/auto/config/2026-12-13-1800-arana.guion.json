@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes cuál es la casa más frágil del mundo? El Corán lo dice.",
+  "Uno se apoya solo en la gente, en el móvil, en lo que tiene.",
+  "El otro se apoya en Allah.",
+  "Día diez. La casa del primero crece… y brilla.",
+  "La del otro es pequeña. Pero tiene raíces.",
+  "¿Cuál aguanta más?",
+  "Día treinta. Llega el viento.",
+  "Allah dice: los que toman protectores fuera de Allah son como la araña que se hace una casa. Y la casa más frágil es la de la araña.",
+  "Apóyate en quien no se cae.",
+  "¿Y tú, en qué te apoyas? Comenta."
+ ],
+ "starts": [
+  0.3,
+  3.81,
+  7.18,
+  9.1,
+  11.94,
+  14.61,
+  17.8,
+  21.6,
+  28.81,
+  30.76
+ ],
+ "ends": [
+  3.46,
+  6.82,
+  8.65,
+  11.59,
+  14.21,
+  15.8,
+  19.4,
+  28.41,
+  30.36,
+  32.49
+ ],
+ "duration": 34.09,
+ "sfx": [
+  {
+   "t": 7.779999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 12.54,
+   "f": 880,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 20.0,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 20.150000000000002,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  }
+ ]
+}
