@@ -1,0 +1,66 @@
+{
+ "seed": 202612122,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "peaton",
+  "plaza_blanca",
+  "r302_der"
+ ],
+ "intro": "Cruce, giro y aparcar. ¿Aciertas las tres?",
+ "final": "¿Cuántas has acertado? Pon tu número abajo.",
+ "dur": 34.45,
+ "cruces": [
+  {
+   "tipo": "peaton",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes pasar?",
+   "rotulo": "PASO DE PEATONES: PASA EL PEATÓN",
+   "q": "Prueba uno. ¿Puedes pasar?",
+   "escena": "cruce",
+   "r": "No. Está en el paso de peatones: pasa él primero.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.3170833333333345,
+   "R": 7.3170833333333345,
+   "tr": 7.417083333333334,
+   "E": 10.362541666666667,
+   "L": 9.917083333333334
+  },
+  {
+   "tipo": "plaza_blanca",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "PLAZA EN BLANCO: SÍ PUEDES APARCAR",
+   "q": "Prueba dos. Plaza libre. ¿Aparcas?",
+   "escena": "aparcar",
+   "r": "Sí. Líneas blancas y ninguna señal: adelante.",
+   "T0": 12.117083333333333,
+   "tq": 12.317083333333333,
+   "C": 14.365874999999999,
+   "R": 17.365875,
+   "tr": 17.465875,
+   "E": 20.479791666666667,
+   "L": 18.565875
+  },
+  {
+   "tipo": "r302_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "R-302: PROHIBIDO GIRAR A LA DERECHA",
+   "q": "Prueba tres. Mira la señal. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "No. Flecha a la derecha tachada: giro prohibido.",
+   "T0": 21.765875,
+   "tq": 21.965875,
+   "C": 25.006,
+   "R": 28.006,
+   "tr": 28.106,
+   "E": 31.04729166666667,
+   "L": 29.206
+  }
+ ]
+}
