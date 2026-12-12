@@ -1,0 +1,66 @@
+{
+ "seed": 202612132,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "r308",
+  "r308_parar",
+  "vado"
+ ],
+ "intro": "¿Aparcarías aquí? Tres huecos, tres segundos.",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 34.74,
+ "cruces": [
+  {
+   "tipo": "r308",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "R-308: ESTACIONAMIENTO PROHIBIDO",
+   "q": "Sitio uno. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Señal de estacionamiento prohibido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.263583333333334,
+   "R": 8.263583333333333,
+   "tr": 8.363583333333333,
+   "E": 10.836916666666665,
+   "L": 9.463583333333332
+  },
+  {
+   "tipo": "r308_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "R-308: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. Ojo, que es trampa. ¿Puedes parar aquí un momento?",
+   "escena": "aparcar",
+   "r": "Sí. Una sola raya: prohibido estacionar, pero parar sí.",
+   "T0": 11.663583333333332,
+   "tq": 11.863583333333331,
+   "C": 15.103708333333332,
+   "R": 18.10370833333333,
+   "tr": 18.20370833333333,
+   "E": 21.690624999999997,
+   "L": 19.30370833333333
+  },
+  {
+   "tipo": "vado",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "VADO: PROHIBIDO APARCAR",
+   "q": "Sitio tres. Sitio perfecto. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Delante de un vado señalizado está prohibido aparcar.",
+   "T0": 21.790625,
+   "tq": 21.990624999999998,
+   "C": 24.82845833333333,
+   "R": 27.82845833333333,
+   "tr": 27.92845833333333,
+   "E": 31.53695833333333,
+   "L": 29.02845833333333
+  }
+ ]
+}
