@@ -1,0 +1,86 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán se levanta a las cuatro?",
+  "Suena la alarma. Uno la apaga, y sigue durmiendo.",
+  "El otro se levanta, hace el wudu, y levanta las manos.",
+  "Día diez. Todas las ventanas, apagadas… menos una.",
+  "¿Para qué, si nadie le ve?",
+  "El Profeta, la paz sea con él, dijo: en el último tercio de cada noche, nuestro Señor dice: ¿quién Me llama, para que le responda? ¿Quién Me pide, para que le dé?",
+  "Día treinta. Uno, dormido. El otro, treinta noches pidiendo.",
+  "Pide. Él pregunta cada noche.",
+  "¿Qué le pedirías tú esta noche? Escríbelo."
+ ],
+ "starts": [
+  0.3,
+  3.19,
+  6.08,
+  9.34,
+  12.45,
+  15.73,
+  24.18,
+  27.89,
+  29.97
+ ],
+ "ends": [
+  2.89,
+  5.78,
+  8.94,
+  12.15,
+  13.72,
+  23.78,
+  27.49,
+  29.62,
+  32.06
+ ],
+ "duration": 33.66,
+ "sfx": [
+  {
+   "t": 1.9000000000000001,
+   "f": 880,
+   "dur": 1.0,
+   "v": 0.04
+  },
+  {
+   "t": 3.2399999999999998,
+   "f": 1320,
+   "dur": 0.18,
+   "v": 0.035
+  },
+  {
+   "t": 3.46,
+   "f": 1320,
+   "dur": 0.18,
+   "v": 0.035
+  },
+  {
+   "t": 3.6799999999999997,
+   "f": 1320,
+   "dur": 0.18,
+   "v": 0.035
+  },
+  {
+   "t": 3.9,
+   "f": 1320,
+   "dur": 0.18,
+   "v": 0.035
+  },
+  {
+   "t": 15.93,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 16.080000000000002,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 24.38,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

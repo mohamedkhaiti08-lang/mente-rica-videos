@@ -1,0 +1,77 @@
+{
+ "lines": [
+  "Llegó al Juicio con montañas de buenas obras… y se quedó sin nada.",
+  "Los dos rezan. Los dos ayunan. Sus montañas crecen.",
+  "Pero uno insulta… se burla… y empuja.",
+  "El otro reza… y respeta.",
+  "El Día del Juicio. Sus montañas, iguales.",
+  "¿Quién de los dos se queda con más?",
+  "Llegan los que insultó… y cada uno se lleva un trozo.",
+  "El Profeta, la paz sea con él, dijo: el arruinado llega con oración y ayuno… pero insultó a este y pegó a aquel. Y se reparten sus obras.",
+  "Hoy todavía puedes pedir perdón.",
+  "¿A quién le debes un perdón? Mándaselo."
+ ],
+ "starts": [
+  0.3,
+  4.09,
+  7.35,
+  9.67,
+  11.55,
+  14.23,
+  18.04,
+  21.18,
+  28.88,
+  31.15
+ ],
+ "ends": [
+  3.79,
+  7.05,
+  9.37,
+  11.15,
+  13.93,
+  16.04,
+  20.78,
+  28.49,
+  30.8,
+  33.19
+ ],
+ "duration": 34.69,
+ "sfx": [
+  {
+   "t": 11.65,
+   "f": 330,
+   "dur": 1.6,
+   "v": 0.06
+  },
+  {
+   "t": 18.64,
+   "f": 520,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 19.34,
+   "f": 490,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 20.04,
+   "f": 440,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 28.98,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 29.13,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  }
+ ]
+}

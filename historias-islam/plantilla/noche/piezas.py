@@ -2869,3 +2869,66 @@ def viento(d, t, k, y0=640, y1=GY - 20, n=16, seed=5, dir_=1, col=(190, 205, 220
         if al > 3: d.line([(p * S, q * S) for p, q in pts], fill=col + (al,), width=int(3 * S), joint="curve")
         if i % 4 == 0 and al > 3:                        # remolino al final de algunas ráfagas
             d.arc([(xh - 18) * S, (y - 18) * S, (xh + 18) * S, (y + 18) * S], 200, 470, fill=col + (al,), width=int(3 * S))
+
+# ---------------- 14 dic 2026: último tercio de la noche (reloj, rayos del cielo) y el arruinado (montaña que se reparte) ----------------
+def reloj_digital(d, g, x, y, hh, mm, t, alpha=255, size=64, col=(150, 245, 238), parpadeo=True, marco=True):
+    """Reloj digital luminoso «HH:MM» centrado en (x, y); los dos puntos parpadean. Para marcar la hora de la escena."""
+    if alpha <= 0: return
+    a = int(alpha)
+    txt = f"{hh:02d}{':' if (not parpadeo or (t * 1.0) % 1 < 0.6) else ' '}{mm:02d}"
+    w = size * 3.9; h = size * 1.5
+    if marco:
+        d.rounded_rectangle([(x - w / 2) * S, (y - h / 2) * S, (x + w / 2) * S, (y + h / 2) * S], radius=int(18 * S),
+                            fill=(14, 20, 28, int(a * 0.85)), outline=CREAM + (int(a * 0.8),), width=int(4 * S))
+    spaced(d, txt, x, y + 2, size, a, track=0.12, col=col)
+    g.ellipse([x - w * 0.6, y - h, x + w * 0.6, y + h], fill=col + (int(70 * a / 255),))
+
+def rayos_cielo(d, g, x, y, k, t, x0=60, x1=1020, yb=None, n=11, col=(150, 245, 238)):
+    """Rayos de luz que bajan en abanico desde (x, y) (el cielo que se abre). k 0..1. yb = hasta dónde llegan."""
+    if k <= 0: return
+    yb = yb if yb is not None else GY
+    for i in range(n):
+        u = i / (n - 1); xe = lerp(x0, x1, u)
+        tw = 0.65 + 0.35 * math.sin(t * 1.6 + i * 1.7)
+        al = int(60 * k * tw)
+        pts = [(x - 8 + 16 * u, y), (x - 4 + 16 * u, y), (xe + 26, yb), (xe - 26, yb)]
+        d.polygon([(a_ * S, b_ * S) for a_, b_ in pts], fill=col + (al,))
+    g.polygon([(x - 40, y), (x + 40, y), (x1, yb), (x0, yb)], fill=col + (int(40 * k),))
+
+def ventanas_barrio(d, g, xs, apagadas, t, yb=GY, k=0.95, alpha=255):
+    """Fila de casitas al fondo; apagadas[i] 0..1 apaga la ventana i (luz cálida → oscuro)."""
+    for i, x in enumerate(xs):
+        casita(d, x, yb, k=k, alpha=alpha, ventana_luz=max(0.0, 1 - apagadas[i]))
+        if apagadas[i] < 1: g.ellipse([x + 4 * k, yb - 50 * k, x + 36 * k, yb - 2 * k], fill=(250, 215, 140, int(60 * (1 - apagadas[i]))))
+
+def trozo_luz(d, g, t, t0, x0, y0, x1, y1, dur=1.2, r=26, seed=0, col=(150, 245, 238), alpha=255):
+    """Trozo (esquirla) de luz que se desprende en (x0, y0) y vuela en arco hasta (x1, y1), donde se queda. Para obras que se reparten."""
+    if t < t0 or alpha <= 0: return
+    k = seg(t, t0, t0 + dur); rnd = random.Random(seed)
+    px = lerp(x0, x1, k); py = lerp(y0, y1, k) - 170 * math.sin(math.pi * k)
+    rot = rnd.uniform(0, 6) + 3 * k
+    pts = []
+    for j in range(5):
+        ang = rot + j * 2 * math.pi / 5; rr = r * (0.6 + 0.4 * ((j * 7 + seed) % 3) / 2)
+        pts.append(((px + math.cos(ang) * rr) * S, (py + math.sin(ang) * rr * 0.8) * S))
+    d.polygon(pts, fill=(40, 120, 128, int(alpha)), outline=col + (int(alpha),))
+    d.line(pts + [pts[0]], fill=col + (int(alpha),), width=int(3 * S))
+    if k < 1:
+        for j in range(1, 8):
+            u = max(0.0, k - j * 0.03)
+            qx = lerp(x0, x1, u); qy = lerp(y0, y1, u) - 170 * math.sin(math.pi * u)
+            rr = 7 * (1 - j / 8)
+            d.ellipse([(qx - rr) * S, (qy - rr) * S, (qx + rr) * S, (qy + rr) * S], fill=col + (int(alpha * 0.7 * (1 - j / 8)),))
+    g.ellipse([px - 50, py - 50, px + 50, py + 50], fill=col + (int(110 * alpha / 255),))
+
+def montana_rota(d, g, x, yb, k, quitado, t, alpha=255, w=200, h=230, col=(150, 245, 238)):
+    """Montaña de luz (montana_luz) que va perdiendo trozos: quitado 0..1 la encoge y la mella; con 1 queda solo una mancha apagada."""
+    if quitado < 1:
+        kk = k * (1 - 0.85 * quitado)
+        montana_luz(d, g, x, yb, kk, t, alpha=alpha * (1 - 0.3 * quitado), col=col, w=w, h=h)
+        rnd = random.Random(7)
+        for j in range(int(6 * quitado)):                    # mellas oscuras donde faltan trozos
+            mx = x + rnd.uniform(-0.25, 0.25) * w * kk; my = yb - rnd.uniform(0.25, 0.7) * h * kk; r = rnd.uniform(10, 18) * kk
+            d.ellipse([(mx - r) * S, (my - r) * S, (mx + r) * S, (my + r) * S], fill=(16, 20, 28, int(alpha)))
+    else:
+        d.ellipse([(x - w * 0.3) * S, (yb - 8) * S, (x + w * 0.3) * S, (yb + 4) * S], fill=(60, 70, 80, int(alpha * 0.6)))
