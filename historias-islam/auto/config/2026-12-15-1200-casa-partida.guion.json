@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "¿Sabes cuál es el trabajo favorito del shaitán? Pasa en tu casa.",
+  "Dos parejas. La misma noche.",
+  "En una, se gritan… y algo tira de ellos.",
+  "En la otra, uno se para: me refugio en Allah.",
+  "Día diez. Una casa se parte. La otra, se cierra con luz.",
+  "¿Quién crees que se alegra más?",
+  "El Profeta, la paz sea con él, dijo: Iblís pone su trono sobre el agua. Y al que separa a un hombre de su mujer, lo acerca… y lo abraza.",
+  "Día treinta. Una, rota. La otra, más unida que nunca.",
+  "Que no gane él.",
+  "¿Quién pide perdón primero en tu casa?"
+ ],
+ "starts": [
+  0.3,
+  3.91,
+  5.81,
+  8.25,
+  10.86,
+  14.2,
+  17.46,
+  24.68,
+  27.92,
+  29.14
+ ],
+ "ends": [
+  3.66,
+  5.55,
+  7.95,
+  10.56,
+  13.9,
+  15.86,
+  24.34,
+  27.62,
+  28.84,
+  31.23
+ ],
+ "duration": 32.83,
+ "sfx": [
+  {
+   "t": 9.85,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 11.76,
+   "f": 990,
+   "dur": 1.0,
+   "v": 0.05
+  },
+  {
+   "t": 17.66,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 17.810000000000002,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 24.88,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

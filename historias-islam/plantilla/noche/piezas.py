@@ -2932,3 +2932,84 @@ def montana_rota(d, g, x, yb, k, quitado, t, alpha=255, w=200, h=230, col=(150, 
             d.ellipse([(mx - r) * S, (my - r) * S, (mx + r) * S, (my + r) * S], fill=(16, 20, 28, int(alpha)))
     else:
         d.ellipse([(x - w * 0.3) * S, (yb - 8) * S, (x + w * 0.3) * S, (yb + 4) * S], fill=(60, 70, 80, int(alpha * 0.6)))
+
+# ---------------- 15 dic 2026: casa que se parte en dos, trono sobre el agua (bajo el suelo), pareja (Muslim 2813) ----------------
+def casa_partida(d, g, x0, x1, split, t, wall_h=330, roof_h=120, col=CREAM, alpha=255, gris=0.0, seed=4):
+    """Casa de líneas que se parte por la mitad: split 0..1 (0 = entera; >0 aparece una grieta en zigzag de arriba
+    abajo; las dos mitades se separan hasta 70 px y se inclinan un poco hacia fuera). gris apaga la casa."""
+    c0 = tuple(int(lerp(a, b, gris)) for a, b in zip(col, (120, 116, 126)))
+    c = c0 + (int(alpha),); w = 6 * S; top = GY - wall_h; cx = (x0 + x1) / 2; peak = top - roof_h
+    rnd = random.Random(seed)
+    zz = [(cx, peak)] + [(cx + rnd.uniform(-16, 16), lerp(peak, GY, i / 7)) for i in range(1, 7)] + [(cx, GY)]
+    gap = 35 * split; tilt = 0.035 * split
+    for sg in (-1, 1):
+        def q(px, py):
+            dx, dy = px - cx, py - GY
+            rx, ry = dx * math.cos(sg * tilt) - dy * math.sin(sg * tilt), dx * math.sin(sg * tilt) + dy * math.cos(sg * tilt)
+            return ((cx + rx + sg * gap) * S, (GY + ry) * S)
+        xe = x0 if sg < 0 else x1
+        d.line([q(xe + sg * 25, top), q(cx, peak)], fill=c, width=w)       # tejado
+        d.line([q(xe + sg * 25, top), q(zz[3][0], top)], fill=c, width=w)                         # viga
+        d.line([q(xe, top), q(xe, GY)], fill=c, width=w)                                         # pared
+        if split > 0.02:                                                                         # borde roto
+            d.line([q(px, py) for px, py in zz], fill=c0 + (int(alpha * min(1, split * 3)),), width=int(4 * S), joint="curve")
+    if 0 < split < 0.6:                                                                          # grieta roja al empezar
+        a = int(230 * math.sin(math.pi * split / 0.6))
+        d.line([(px * S, py * S) for px, py in zz[: 2 + int(6 * min(1, split * 3))]], fill=(220, 90, 80, a), width=int(5 * S), joint="curve")
+        g.line([(px, py) for px, py in zz], fill=(220, 90, 80, a // 2), width=10)
+    if split > 0.3:                                                                              # grietas en la tierra
+        grietas(d, cx, min(1, (split - 0.3) * 1.5), seed=seed + 2, col=(120, 60, 66))
+
+def trono_agua(d, g, x, y, t, k=1.0, alpha=235, abrazo=0.0, col=(66, 58, 84), agua=(26, 40, 58)):
+    """Trono oscuro sobre el agua, bajo el suelo (lo que no se ve). Dibujar en una capa new_layer(). (x, y) = centro de la
+    superficie del agua. abrazo 0..1 hace un pulso: los brazos del trono se cierran y late un brillo rojizo."""
+    if alpha <= 0: return
+    a = int(alpha)
+    for i in range(4):                                                    # agua con ondas
+        rx = (190 + 40 * i) * k + 6 * math.sin(t * 1.5 + i); ry = (22 + 7 * i) * k
+        d.ellipse([(x - rx) * S, (y - ry) * S, (x + rx) * S, (y + ry) * S], outline=agua + (int(a * (0.9 - 0.18 * i)),), width=int(4 * S))
+    d.ellipse([(x - 170 * k) * S, (y - 18 * k) * S, (x + 170 * k) * S, (y + 18 * k) * S], fill=agua + (a,))
+    bob = 4 * math.sin(t * 1.2)
+    seat = y - 40 * k + bob
+    d.rectangle([(x - 62 * k) * S, (seat - 8 * k) * S, (x + 62 * k) * S, (seat + 22 * k) * S], fill=col + (a,))     # asiento
+    for sx in (-1, 1):
+        d.line([((x + sx * 52 * k) * S, (seat + 20 * k) * S), ((x + sx * 58 * k) * S, (y - 4 * k) * S)], fill=col + (a,), width=int(10 * k * S))
+    back = [(x - 56 * k, seat), (x - 64 * k, seat - 150 * k), (x - 40 * k, seat - 120 * k), (x - 22 * k, seat - 175 * k),
+            (x, seat - 140 * k), (x + 22 * k, seat - 175 * k), (x + 40 * k, seat - 120 * k), (x + 64 * k, seat - 150 * k), (x + 56 * k, seat)]
+    d.polygon([(px * S, py * S) for px, py in back], fill=col + (a,))
+    cl = 0.55 * abrazo
+    for sx in (-1, 1):                                                    # brazos del trono (se cierran al abrazar)
+        ex = x + sx * (110 - 60 * cl) * k; ey = seat - (70 + 30 * cl) * k
+        d.line([((x + sx * 60 * k) * S, (seat - 4 * k) * S), (((x + ex) / 2 + sx * 30 * k) * S, (seat - 60 * k) * S), (ex * S, ey * S)],
+               fill=col + (a,), width=int(16 * k * S), joint="curve")
+    sombra(d, x, 0.55 * k, a, t, y0=seat - 6 * k)                         # la sombra sentada
+    if abrazo > 0:
+        g.ellipse([x - 160 * k, seat - 200 * k, x + 160 * k, seat + 40 * k], fill=(200, 70, 70, int(110 * abrazo)))
+
+def pareja(d, x_el, x_ella, p_el, p_ella, k=0.74, alpha=255, col=CREAM, gris=0.0):
+    """Pareja: él (figura) en x_el y ella (figura con velo) en x_ella, a escala k. gris 0..1 los apaga."""
+    c = tuple(int(lerp(a, b, gris)) for a, b in zip(col, (120, 118, 128)))
+    mini_figure(d, x_el, p_el, k=k, col=c, alpha=alpha)
+    mini_figure(d, x_ella, p_ella, k=k, col=c, alpha=alpha)
+    velo(d, x_ella, p_ella, k=k, col=c, alpha=alpha)
+
+# ---------------- 15 dic 2026 (b): pájaro con la tripa vacía/llena y grano en el pico, vuelo en arco (Tirmidhi 2344) ----------------
+def pajaro_tripa(d, g, x, y, t, k=1.6, lleno=0.0, grano=0.0, alpha=255, lado=1, aleteo=1.0, col=CREAM):
+    """Pájaro (pajaro) con una tripa que se ve: lleno 0 = círculo vacío (hambre), 1 = tripa llena de luz dorada.
+    grano 0..1 lleva un grano de luz en el pico (para dar de comer a las crías)."""
+    if alpha <= 0: return
+    pajaro(d, x, y, t, k=k, alpha=alpha, col=col, aleteo=aleteo, lado=lado)
+    a = int(alpha); r = 7 * k; bx, by = x - lado * 2 * k, y + 2 * k
+    d.ellipse([(bx - r) * S, (by - r) * S, (bx + r) * S, (by + r) * S], fill=(24, 30, 38, a), outline=GOLD + (a,), width=int(2 * S))
+    if lleno > 0:
+        rr = r * (0.3 + 0.7 * lleno)
+        d.ellipse([(bx - rr) * S, (by - rr) * S, (bx + rr) * S, (by + rr) * S], fill=GOLD + (a,))
+        g.ellipse([bx - 40 * lleno, by - 40 * lleno, bx + 40 * lleno, by + 40 * lleno], fill=(250, 220, 140, int(140 * lleno * a / 255)))
+    if grano > 0:
+        gx = x + lado * 32 * k; gy = y - 6 * k
+        d.ellipse([(gx - 4 * k) * S, (gy - 4 * k) * S, (gx + 4 * k) * S, (gy + 4 * k) * S], fill=GOLD + (int(a * grano),))
+
+def vuelo(u, x0, y0, x1, y1, alto=160):
+    """Posición en un vuelo en arco de (x0, y0) a (x1, y1) (u 0..1). Devuelve (x, y, lado)."""
+    x = lerp(x0, x1, u); y = lerp(y0, y1, u) - alto * math.sin(math.pi * u)
+    return x, y, (1 if x1 >= x0 else -1)

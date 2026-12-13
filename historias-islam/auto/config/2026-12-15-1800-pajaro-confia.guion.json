@@ -1,0 +1,68 @@
+{
+ "lines": [
+  "¿Sabes por qué un pájaro sale con hambre… y nunca vuelve vacío?",
+  "Amanece. Uno se queda en la cama: ¿y si no llega?",
+  "El otro dice: confío en Allah. Y sale, como el pájaro.",
+  "Día diez. El pájaro vuelve lleno. Otra vez.",
+  "¿Quién le da de comer?",
+  "El Profeta, la paz sea con él, dijo: si confiarais en Allah como se debe, os daría el sustento como al pájaro: sale por la mañana con hambre, y vuelve por la tarde lleno.",
+  "Día treinta. Uno, sigue preocupado. El otro, sale cada mañana… y vuelve en paz.",
+  "Sal. Y confía en Él.",
+  "¿Qué te preocupa hoy? Escribe: confío en Allah."
+ ],
+ "starts": [
+  0.3,
+  3.73,
+  6.52,
+  9.54,
+  12.04,
+  14.83,
+  24.16,
+  28.75,
+  30.19
+ ],
+ "ends": [
+  3.43,
+  6.22,
+  9.23,
+  11.74,
+  13.13,
+  23.81,
+  28.45,
+  29.88,
+  32.43
+ ],
+ "duration": 34.02,
+ "sfx": [
+  {
+   "t": 10.44,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 11.139999999999999,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 15.03,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 15.18,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 24.36,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
