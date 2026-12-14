@@ -1,0 +1,66 @@
+{
+ "seed": 202612152,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "amarilla_cont_parar",
+  "amarilla_disc_parar",
+  "paso_cebra"
+ ],
+ "intro": "Parar o aparcar. ¿Sabes la diferencia?",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 34.46,
+ "cruces": [
+  {
+   "tipo": "amarilla_cont_parar",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Sitio uno. Solo un minuto, para recoger a alguien. ¿Puedes parar aquí?",
+   "escena": "aparcar",
+   "r": "No. Con línea amarilla continua no puedes ni parar.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.285166666666667,
+   "R": 9.285166666666667,
+   "tr": 9.385166666666667,
+   "E": 12.549,
+   "L": 10.485166666666666
+  },
+  {
+   "tipo": "amarilla_disc_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA DISCONTINUA: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "Sí. La discontinua solo prohíbe estacionar.",
+   "T0": 12.685166666666666,
+   "tq": 12.885166666666665,
+   "C": 15.569749999999999,
+   "R": 18.56975,
+   "tr": 18.66975,
+   "E": 21.482958333333332,
+   "L": 19.76975
+  },
+  {
+   "tipo": "paso_cebra",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "PASO DE PEATONES: NI PARAR NI APARCAR",
+   "q": "Sitio tres. No viene nadie. ¿Puedes parar aquí un momento?",
+   "escena": "aparcar",
+   "r": "No. Parar en el paso de peatones está prohibido.",
+   "T0": 21.96975,
+   "tq": 22.16975,
+   "C": 25.258875,
+   "R": 28.258875,
+   "tr": 28.358875,
+   "E": 31.25404166666667,
+   "L": 29.458875
+  }
+ ]
+}
