@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes qué le dijo un camello al Profeta… llorando?",
+  "Dos dueños. Uno lo carga hasta arriba… y no le da de comer.",
+  "El otro le pone lo justo. Agua, comida y descanso.",
+  "Día diez. Un camello tiembla. Y llora.",
+  "¿Quién le escucha?",
+  "Un día, un camello lloró al ver al Profeta, la paz sea con él. Le acarició la cabeza… y se calmó.",
+  "Y dijo a su dueño: ¿no temes a Allah con este animal? Se me ha quejado de que le haces pasar hambre y lo agotas.",
+  "Día treinta. El primero le quita la carga… y le da de comer.",
+  "Ellos también se quejan. Y Allah los oye.",
+  "¿Tienes un animal en casa? Escribe su nombre."
+ ],
+ "starts": [
+  0.3,
+  3.14,
+  6.35,
+  9.47,
+  11.75,
+  14.09,
+  19.44,
+  25.2,
+  28.54,
+  30.85
+ ],
+ "ends": [
+  2.84,
+  6.1,
+  9.16,
+  11.45,
+  12.75,
+  19.13,
+  24.85,
+  28.24,
+  30.56,
+  33.25
+ ],
+ "duration": 34.75,
+ "sfx": [
+  {
+   "t": 16.69,
+   "f": 1320,
+   "dur": 1.0,
+   "v": 0.05
+  },
+  {
+   "t": 19.64,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 19.790000000000003,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 27.4,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

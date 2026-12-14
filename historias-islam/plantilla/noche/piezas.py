@@ -3013,3 +3013,156 @@ def vuelo(u, x0, y0, x1, y1, alto=160):
     """Posición en un vuelo en arco de (x0, y0) a (x1, y1) (u 0..1). Devuelve (x, y, lado)."""
     x = lerp(x0, x1, u); y = lerp(y0, y1, u) - alto * math.sin(math.pi * u)
     return x, y, (1 if x1 >= x0 else -1)
+
+# ---------------- 16 dic 2026 (a): luz de la oración que pierde trozos, botín de luz robada, cabeza que se gira (Bujari 751) ----------------
+REZA = dict(P["stand"]); REZA.update(le=(-20, -208), lh=(8, -200), re=(20, -208), rh=(-4, -198), head=(4, -298))   # de pie en la oración, manos al pecho
+def mira(p, k):
+    """Gira la cabeza hacia un lado: k -1..1 (negativo = izquierda). k = 0 la deja; la cabeza baja un poco al mirar al suelo con mira_suelo()."""
+    q = dict(p); hx, hy = p["head"]; q["head"] = (hx + 36 * k, hy + 8 * abs(k)); return q
+def mira_suelo(p, k):
+    """Inclina la cabeza hacia delante y abajo (mira al sitio del sujud). k 0..1."""
+    q = dict(p); hx, hy = p["head"]; q["head"] = (hx + 14 * k, hy + 14 * k); return q
+
+def luz_oracion(d, g, x, y, nivel, t, mellas=0, alpha=255, r=58, col=(150, 245, 238), seed=3):
+    """La oración como esfera de luz sobre la cabeza (centro x, y). nivel escala el tamaño (1 = entera);
+    mellas = nº de mordiscos oscuros (trozos que le han quitado)."""
+    if alpha <= 0 or nivel <= 0.02: return
+    a = int(alpha); rr = r * nivel * (1 + 0.04 * math.sin(t * 3))
+    g.ellipse([x - rr * 2.2, y - rr * 2.2, x + rr * 2.2, y + rr * 2.2], fill=(90, 235, 228, int(150 * alpha / 255 * min(1, nivel))))
+    d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=(40, 120, 128, a), outline=col + (a,), width=int(4 * S))
+    star8(d, x, y, rr * 0.55, t * 0.5, alpha=a)
+    rnd = random.Random(seed)
+    for j in range(int(mellas)):                       # mordiscos: círculos del color del cielo en el borde
+        ang = rnd.uniform(0, 2 * math.pi) + j * 2.1; mr = rr * rnd.uniform(0.28, 0.38)
+        mx, my = x + math.cos(ang) * rr * 0.95, y + math.sin(ang) * rr * 0.95
+        d.ellipse([(mx - mr) * S, (my - mr) * S, (mx + mr) * S, (my + mr) * S], fill=(14, 36, 44, a))
+
+def botin(d, g, x, y, n, t, alpha=255, col=(110, 170, 172), seed=9):
+    """Bajo el suelo: hueco oscuro donde se amontonan n trozos de luz robados (apagados). Lo que no ves."""
+    if alpha <= 0: return
+    a = int(alpha); w = 120 + 6 * n
+    d.ellipse([(x - w) * S, (y - 46) * S, (x + w) * S, (y + 60) * S], fill=(26, 22, 34, a), outline=(66, 60, 82, int(a * 0.8)), width=int(3 * S))
+    rnd = random.Random(seed)
+    for j in range(int(n)):
+        px = x + rnd.uniform(-w * 0.7, w * 0.7); py = y + rnd.uniform(-10, 34); rot = rnd.uniform(0, 6); rr = rnd.uniform(12, 18)
+        pts = [((px + math.cos(rot + k_ * 1.26) * rr) * S, (py + math.sin(rot + k_ * 1.26) * rr * 0.8) * S) for k_ in range(5)]
+        d.polygon(pts, fill=(30, 70, 76, a), outline=col + (int(a * 0.8),))
+    for j in range(5):                                  # humo del hueco
+        ph = (t * 0.4 + j / 5) % 1; px = x + (j - 2) * w * 0.3 + 10 * math.sin(t + j)
+        d.ellipse([(px - 14) * S, (y - 50 - ph * 50 - 14) * S, (px + 14) * S, (y - 50 - ph * 50 + 14) * S], fill=(66, 60, 82, int(a * 0.5 * (1 - ph))))
+
+def zumbido(d, x, y, t, k, col=(150, 190, 255)):
+    """Rayitas de vibración alrededor de un móvil (k 0..1)."""
+    if k <= 0: return
+    for sg in (-1, 1):
+        for i in range(2):
+            o = 24 + 12 * i + 3 * math.sin(t * 30)
+            d.line([((x + sg * o) * S, (y - 14) * S), ((x + sg * (o + 4)) * S, (y + 14) * S)], fill=col + (int(220 * k),), width=int(3 * S))
+
+# ---------------- 16 dic 2026 (b): camello con carga, lágrimas y temblor; caricia de luz (Abu Dawud 2549) ----------------
+SACO = (176, 150, 118)
+def camello(d, g, x, k=1.0, t=0.0, alpha=255, lado=1, carga=0.0, triste=0.0, lagrima=0.0, temblor=0.0, gris=0.0, brillo=0.0,
+            come=0.0, col=CREAM, fondo=(24, 30, 38)):
+    """Camello en silueta maciza color crema (pies en GY, mira a la derecha con lado=1, ~300 px de alto con k=1).
+    carga 0..1 = hasta 5 sacos en pirámide sobre la joroba (lo hunde y le dobla las rodillas); triste 0..1 baja el cuello;
+    lagrima 0..1 lágrimas que caen del ojo; temblor 0..1 tiemblan las patas; come 0..1 baja la cabeza al suelo;
+    brillo 0..1 halo turquesa (cuidado)."""
+    if alpha <= 0: return
+    a = int(alpha); c0 = tuple(int(lerp(p, q, gris)) for p, q in zip(col, (118, 114, 124))); c = c0 + (a,)
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (GY + py * k) * S
+    w = max(3, 13 * k) * S
+    hunde = 16 * carga
+    if brillo > 0: g.ellipse([x - 200 * k, GY - 340 * k, x + 220 * k, GY + 20], fill=(90, 235, 228, int(120 * brillo * a / 255)))
+    def dot(px, py, r):
+        d.ellipse([X(px) - r, Y(py) - r, X(px) + r, Y(py) + r], fill=c)
+    # patas (de la tripa al suelo, rodilla a media altura; tiemblan con el peso)
+    for i, lx in enumerate((-72, -50, 52, 74)):
+        j = temblor * 6 * math.sin(t * 38 + i * 1.7)
+        kx = lx + (7 if i < 2 else -7) * carga + j; ky = -76 + hunde * 0.5
+        d.line([(X(lx), Y(-150 + hunde)), (X(kx), Y(ky)), (X(lx + j * 0.4), Y(-4))], fill=c, width=int(w), joint="curve")
+        dot(kx, ky, w * 0.75); dot(lx + j * 0.4, -6, w * 0.6)
+        d.ellipse([X(lx + j * 0.4) - w, Y(-8), X(lx + j * 0.4) + w, Y(0)], fill=c)        # pezuña
+    # cuerpo con joroba (silueta)
+    body = [(-96, -150), (-104, -182), (-88, -214), (-60, -252), (-22, -282), (14, -270), (40, -236), (72, -214), (98, -196),
+            (104, -172), (86, -150), (40, -140), (-40, -140)]
+    d.polygon([(X(px), Y(py + hunde)) for px, py in spline(body + [body[0]], 6)], fill=c)
+    d.line([(X(-100), Y(-184 + hunde)), (X(-118), Y(-150 + hunde)), (X(-114), Y(-122 + hunde))], fill=c, width=int(w * 0.5), joint="curve")  # cola
+    # cuello y cabeza: erguido -> triste (cabeza baja) -> come (cabeza al suelo)
+    up = [(90, -196), (118, -232), (132, -272), (150, -296)]
+    sad = [(90, -196), (128, -200), (156, -186), (178, -166)]
+    eat = [(90, -196), (130, -172), (152, -110), (166, -36)]
+    pts = []
+    for (ux, uy), (sx, sy), (ex, ey) in zip(up, sad, eat):
+        px, py = lerp(ux, sx, triste), lerp(uy, sy, triste); px, py = lerp(px, ex, come), lerp(py, ey, come)
+        pts.append((px, py + hunde * 0.6))
+    for i in range(len(pts) - 1):
+        ww = w * lerp(2.0, 1.4, i / 3)
+        d.line([(X(pts[i][0]), Y(pts[i][1])), (X(pts[i + 1][0]), Y(pts[i + 1][1]))], fill=c, width=int(ww))
+        dot(pts[i + 1][0], pts[i + 1][1], ww / 2)
+    hpx, hpy = pts[-1]
+    hl = sorted([X(hpx - 14), X(hpx + 46)])
+    d.ellipse([hl[0], Y(hpy - 18), hl[1], Y(hpy + 14)], fill=c)
+    d.ellipse([X(hpx + 34) - 9 * k * S, Y(hpy - 4) - 9 * k * S, X(hpx + 34) + 9 * k * S, Y(hpy + 12) + 0 * S], fill=c)   # hocico
+    d.line([(X(hpx - 6), Y(hpy - 14)), (X(hpx - 14), Y(hpy - 32))], fill=c, width=int(w * 0.55))                         # oreja
+    ex_, ey_ = X(hpx + 10), Y(hpy - 4); er = 4.4 * k * S
+    d.ellipse([ex_ - er, ey_ - er, ex_ + er, ey_ + er], fill=(16, 18, 26, a))                                             # ojo
+    if lagrima > 0:                                                                                                       # lágrimas
+        for j in range(3):
+            ph = (t * 0.7 + j / 3) % 1
+            ty = ey_ / S + 10 * k + ph * 70 * k; tx = ex_ / S + lado * 3
+            r_ = (6 - 2.5 * ph) * k
+            d.ellipse([(tx - r_) * S, (ty - r_ * 1.35) * S, (tx + r_) * S, (ty + r_ * 1.35) * S], fill=(140, 210, 250, int(a * lagrima * (1 - ph * 0.8))))
+        g.ellipse([ex_ / S - 28, ey_ / S - 10, ex_ / S + 28, ey_ / S + 80], fill=(110, 190, 240, int(110 * lagrima)))
+    # sacos en pirámide sobre la joroba
+    slots = [(-52, -262), (20, -262), (-16, -300), (-60, -300), (-20, -338)]
+    n = 5 * carga
+    for i in range(int(math.ceil(n))):
+        aa = int(a * min(1, n - i)); sx, sy = slots[i]; sy += hunde
+        sl = sorted([X(sx - 40), X(sx + 40)])
+        d.rounded_rectangle([sl[0], Y(sy - 40), sl[1], Y(sy)], radius=int(13 * k * S), fill=SACO + (aa,), outline=(40, 34, 30, aa), width=int(3 * S))
+        d.line([(X(sx - 6), Y(sy - 40)), (X(sx + 4), Y(sy - 50))], fill=SACO + (aa,), width=int(4 * S))
+    if carga > 0.05:                                                                                                      # cuerda
+        d.line([(X(-70), Y(-240 + hunde)), (X(-70), Y(-150 + hunde))], fill=(40, 34, 30, a), width=int(3 * S))
+        d.line([(X(36), Y(-240 + hunde)), (X(36), Y(-150 + hunde))], fill=(40, 34, 30, a), width=int(3 * S))
+
+def caricia(d, g, x, y, k, t, col=(170, 250, 242)):
+    """Caricia de luz sobre una cabeza (sin mostrar quién): un brillo suave que pasa de un lado a otro, k 0..1 intensidad."""
+    if k <= 0: return
+    ox = 26 * math.sin(t * 2.4)
+    g.ellipse([x + ox - 70, y - 60, x + ox + 70, y + 60], fill=(120, 245, 238, int(170 * k)))
+    for i in range(3):
+        d.arc([(x + ox - 30 - 8 * i) * S, (y - 34 - 8 * i) * S, (x + ox + 30 + 8 * i) * S, (y + 10) * S], 200, 340, fill=col + (int(160 * k * (1 - i / 3)),), width=int(3 * S))
+
+def saco_suelo(d, x, alpha=255, col=CREAM):
+    """Saco en el suelo (para la carga que se quita)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.rounded_rectangle([(x - 40) * S, (GY - 54) * S, (x + 40) * S, GY * S], radius=14 * S, fill=SACO + (a,), outline=col + (a,), width=int(3 * S))
+    d.line([((x - 6) * S, (GY - 54) * S), ((x + 4) * S, (GY - 64) * S)], fill=col + (a,), width=int(3 * S))
+
+def brazo_sombra(d, x0, x1, y1, k, t, agarra=0.0, alpha=230, col=(96, 86, 118), curva=-70, grosor=26):
+    """Brazo de humo que sale de la tierra en x0 y se curva hasta (x1, y1) (k 0..1 = cuánto se ha estirado).
+    curva < 0 lo arquea hacia la izquierda. agarra 0..1 cierra los dedos. Dibujar en capa new_layer()."""
+    if k <= 0.02 or alpha <= 0: return
+    a = int(alpha)
+    def B(u):
+        cx, cy = (x0 + x1) / 2 + curva, (GY + y1) / 2
+        return ((1 - u) ** 2 * x0 + 2 * (1 - u) * u * cx + u * u * x1 + 5 * math.sin(t * 4 + u * 3) * u,
+                (1 - u) ** 2 * (GY + 24) + 2 * (1 - u) * u * cy + u * u * y1)
+    n = 14; pts = [B(k * i / n) for i in range(n + 1)]
+    for i in range(n):
+        w = grosor * (1 - 0.45 * i / n)
+        d.line([(pts[i][0] * S, pts[i][1] * S), (pts[i + 1][0] * S, pts[i + 1][1] * S)], fill=col + (a,), width=int(w * S))
+        d.ellipse([(pts[i][0] - w / 2) * S, (pts[i][1] - w / 2) * S, (pts[i][0] + w / 2) * S, (pts[i][1] + w / 2) * S], fill=col + (a,))
+    hx, hy = pts[-1]; px, py = pts[-2]; ang0 = math.atan2(hy - py, hx - px)
+    d.ellipse([(hx - 18) * S, (hy - 16) * S, (hx + 18) * S, (hy + 16) * S], fill=col + (a,))
+    for i in range(4):
+        sp = (i - 1.5) * lerp(0.42, 0.16, agarra); L = lerp(36, 22, agarra)
+        ang = ang0 + sp; mx, my = hx + math.cos(ang) * L * 0.6, hy + math.sin(ang) * L * 0.6
+        ex, ey = hx + math.cos(ang + 0.9 * agarra) * L, hy + math.sin(ang + 0.9 * agarra) * L
+        d.line([(hx * S, hy * S), (mx * S, my * S), (ex * S, ey * S)], fill=col + (a,), width=int(9 * S), joint="curve")
+    for i in range(5):
+        ph = (t * 0.7 + i / 5) % 1; q = B(max(0.0, k - 0.15 * i))
+        r = 6 + 6 * ph
+        d.ellipse([(q[0] - r + 8 * math.sin(t * 2 + i)) * S, (q[1] - r - ph * 40) * S, (q[0] + r + 8 * math.sin(t * 2 + i)) * S, (q[1] + r - ph * 40) * S], fill=col + (int(a * 0.5 * (1 - ph)),))

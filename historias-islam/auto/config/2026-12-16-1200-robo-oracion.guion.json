@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes qué te roban… mientras rezas?",
+  "Los dos rezan. Uno gira la cabeza: el móvil, un ruido…",
+  "Y cada vez que mira, algo le quita un trozo.",
+  "El otro mira al sitio de su sujud. Su luz sube entera.",
+  "Día diez. Uno sigue rezando… pero su luz, cada vez más pequeña.",
+  "¿Quién se la lleva?",
+  "Le preguntaron al Profeta, la paz sea con él, por girarse al rezar. Y dijo: es un robo, con el que el shaitán se lleva parte de la oración.",
+  "Día treinta. Aleja el móvil… y mira al suelo. Ya no le roban.",
+  "Tu oración es tuya. No la regales.",
+  "¿Qué te distrae a ti al rezar? Escríbelo."
+ ],
+ "starts": [
+  0.3,
+  2.57,
+  5.71,
+  8.39,
+  11.59,
+  15.13,
+  17.77,
+  25.11,
+  28.62,
+  30.82
+ ],
+ "ends": [
+  2.27,
+  5.46,
+  8.1,
+  11.28,
+  14.83,
+  16.07,
+  24.76,
+  28.32,
+  30.52,
+  32.91
+ ],
+ "duration": 34.51,
+ "sfx": [
+  {
+   "t": 8.99,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 17.97,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 18.12,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 27.31,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
