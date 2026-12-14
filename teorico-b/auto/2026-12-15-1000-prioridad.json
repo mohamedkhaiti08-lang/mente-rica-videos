@@ -1,0 +1,66 @@
+{
+ "seed": 202612151,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "ceda_mio",
+  "ceda_otro",
+  "peaton"
+ ],
+ "intro": "¿Sabes quién pasa primero? Tres cruces.",
+ "final": "¿Cuántas has acertado? Pon tu número abajo.",
+ "dur": 32.27,
+ "cruces": [
+  {
+   "tipo": "ceda_mio",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "TIENES CEDA EL PASO: ESPERA",
+   "q": "Cruce uno. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "No. Tienes un ceda el paso: pasa él primero.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.572916666666667,
+   "R": 7.572916666666667,
+   "tr": 7.672916666666667,
+   "E": 10.469125,
+   "L": 10.172916666666667
+  },
+  {
+   "tipo": "ceda_otro",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE CEDA EL PASO: PASAS TÚ",
+   "q": "Cruce dos. ¿Quién tiene que ceder?",
+   "escena": "cruce",
+   "r": "Sí. Él tiene un ceda el paso: pasas tú.",
+   "T0": 12.372916666666667,
+   "tq": 12.572916666666666,
+   "C": 14.50675,
+   "R": 17.50675,
+   "tr": 17.60675,
+   "E": 20.137083333333337,
+   "L": 18.40675
+  },
+  {
+   "tipo": "peaton",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes pasar?",
+   "rotulo": "PASO DE PEATONES: PASA EL PEATÓN",
+   "q": "Cruce tres. ¿Puedes pasar?",
+   "escena": "cruce",
+   "r": "No. En el paso de peatones, el peatón tiene prioridad.",
+   "T0": 20.60675,
+   "tq": 20.80675,
+   "C": 22.462208333333333,
+   "R": 25.462208333333333,
+   "tr": 25.562208333333334,
+   "E": 28.868208333333335,
+   "L": 28.062208333333334
+  }
+ ]
+}

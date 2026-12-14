@@ -50,7 +50,16 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 13/12/2026 (22:40, Aprender + programar): 13/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía del 14/12 al 18/12 → 14/12: mezcla 10:00 (r303_sentido NO · stop_otro SÍ trampa · zigzag NO; zigzag se estrena en mezcla) + giro 18:00 (r303_izq NO · r302_izq SÍ trampa · r101_izq NO; «¿a la izquierda?» ×3 como los 2 virales). Fin del experimento de hora: cada tema vuelve a su mejor hora. Próxima ejecución: 15/12 prioridad + aparcar.
 
-## 3D: pistas (13/12/2026) — Metricool, TikTok 29/11-12/12 (28 vídeos; el 13/12 aún sin datos)
+- 14/12/2026 (22:40, Aprender + programar): 14/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía del 15/12 al 19/12 → 15/12: prioridad 10:00 (ceda_mio NO · ceda_otro SÍ trampa · peaton NO) + aparcar 18:00 (amarilla_cont_parar NO · amarilla_disc_parar SÍ trampa · paso_cebra NO; las 3 «¿Puedes parar un momento?»). Próxima ejecución: 16/12 mezcla + giro.
+
+## 3D: pistas (14/12/2026) — Metricool, TikTok 30/11-13/12 (28 vídeos; el 14/12 aún sin datos)
+- Media 3D: **1.049**; mediana 808. Por TEMA (7 cada uno): **giro 1.608** (mediana 1.150), mezcla 961 (mediana 932), aparcar 869 (mediana 778), **prioridad 759** (mediana 787). Ningún tema llega al doble de la media → rotación 1:1:1:1.
+- **Pista NUEVA en prioridad**: 13/12 10:00 sem_rojo NO · sem_verde SÍ · der_sin NO (misma «señal» en la 1 y la 2 con respuesta opuesta, patrón NO · SÍ · NO del giro) = **924** / **95 likes** (10,3 %) en ~1,5 días → la mejor prioridad de la ventana y la mejor tasa de likes de todos los 3D (las otras 6 prioridad: 615-817, 13-65 likes). 15/12 repite el patrón con el ceda el paso: ceda_mio NO · ceda_otro SÍ · peaton NO.
+- Aparcar 13/12 18:00 (r308 NO · r308_parar SÍ · vado NO, mismo patrón) = **778** / 31 likes en ~1 día (los aparcar de las 18:00 de los días 7 y 9/12 estaban en 722-735 ya maduros) → pista débil a favor. 15/12 lo repite con la línea amarilla (continua NO → discontinua SÍ) y paso de peatones; se evita amarilla_disc antes de amarilla_disc_parar (su rótulo regala la respuesta).
+- Hora: 10:00 = 855 (14) vs 18:00 = 1.243 (14), mezclada con el tema (giro siempre por la tarde salvo el 12/12). Se mantiene prioridad/mezcla 10:00, giro/aparcar 18:00.
+- Escena: todos de día. Duración 32-36 s, sin diferencia. Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+### (anterior) 3D: pistas (13/12/2026) — Metricool, TikTok 29/11-12/12 (28 vídeos; el 13/12 aún sin datos)
 - Media 3D: **1.053**; mediana 807. Por TEMA (7 cada uno): **giro 1.591** (mediana 1.137), mezcla 946 (mediana 931), aparcar 941 (mediana 907), **prioridad 734** (mediana 765). Ningún tema llega al doble de la media → rotación 1:1:1:1.
 - **Resultado del EXPERIMENTO de hora (11-12/12)**: los 4 vídeos cambiados de hora son los 4 más bajos de la ventana: aparcar 10:00 = **602** (2 días; aparcar a las 18:00 = 721-1.382), prioridad 18:00 = **606** (prioridad 10:00 = 679-816), **giro 10:00 = 602** / 24 likes en ~1,5 días (el giro del 10/12 a las 18:00 iba por 1.486 a la misma edad; hoy 2.120), mezcla 18:00 = **598** / 7 likes en ~1 día (mezclas de las 10:00 a esa edad: 689-751). → **Pista clara: prioridad y mezcla a las 10:00; giro y aparcar a las 18:00.** Se fija así.
 - Ojo: el giro del 12/12 (r303_sentido · r303_der · r101_der) tenía el patrón NO · SÍ · NO del de 2.120 pero NO abría con r303_izq → o es la hora o es la apertura; el 14/12 vuelve r303_izq a las 18:00.
