@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes a qué insecto le dio Alá una orden… en el Corán?",
+  "Una abeja se acerca. Uno la espanta: ¡qué pesada!",
+  "El otro se para… y la mira.",
+  "Va de flor en flor. Y dentro, algo se va llenando.",
+  "Día diez. Miles de celdas. Todas, de seis lados.",
+  "¿Quién le enseñó a hacer esto?",
+  "Alá dice en el Corán: tu Señor inspiró a la abeja: haz tus casas en los montes y en los árboles. De su vientre sale una bebida de colores, en la que hay curación para la gente.",
+  "Día treinta. El que la espantó se pone malo… y le traen miel.",
+  "Tan pequeña… y tiene una sura entera.",
+  "¿Lo sabías? Escribe: An-Nájl."
+ ],
+ "starts": [
+  0.3,
+  3.31,
+  6.05,
+  7.76,
+  10.65,
+  13.46,
+  16.2,
+  25.16,
+  28.57,
+  30.84
+ ],
+ "ends": [
+  3.06,
+  5.8,
+  7.46,
+  10.35,
+  13.17,
+  14.89,
+  24.81,
+  28.27,
+  30.54,
+  32.42
+ ],
+ "duration": 34.01,
+ "sfx": [
+  {
+   "t": 10.950000000000001,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 16.4,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 16.55,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 27.76,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

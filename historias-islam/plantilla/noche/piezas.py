@@ -3166,3 +3166,131 @@ def brazo_sombra(d, x0, x1, y1, k, t, agarra=0.0, alpha=230, col=(96, 86, 118), 
         ph = (t * 0.7 + i / 5) % 1; q = B(max(0.0, k - 0.15 * i))
         r = 6 + 6 * ph
         d.ellipse([(q[0] - r + 8 * math.sin(t * 2 + i)) * S, (q[1] - r - ph * 40) * S, (q[0] + r + 8 * math.sin(t * 2 + i)) * S, (q[1] + r - ph * 40) * S], fill=col + (int(a * 0.5 * (1 - ph)),))
+
+# ---------------- 17 dic 2026 (a): mejor que un sirviente (Sahih al-Bujari 3705): platos, anillos de dhikr 33·33·34, molino de mano ----------------
+def pila_platos(d, x, n, alpha=255, col=CREAM, w=74, gris=0.0, tambalea=0.0, t=0.0):
+    """Pila de n platos sucios en el suelo (base en x, GY). tambalea 0..1 la hace oscilar (cansancio, demasiado trabajo)."""
+    if alpha <= 0 or n <= 0: return
+    a = int(alpha); c = tuple(int(lerp(p, q, gris)) for p, q in zip(col, (120, 116, 126)))
+    for i in range(int(n)):
+        off = tambalea * 6 * math.sin(t * 5 + i * 0.7) * (i / max(1, n))
+        y = GY - 12 - i * 15; xx = x + off
+        d.ellipse([(xx - w / 2) * S, (y - 8) * S, (xx + w / 2) * S, (y + 8) * S], fill=(30, 34, 42, a), outline=c + (a,), width=int(3 * S))
+        if i % 2 == 0: d.ellipse([(xx - 8) * S, (y - 4) * S, (xx + 4) * S, (y + 2) * S], fill=(96, 86, 92, int(a * 0.8)))   # mancha
+
+def anillos_dhikr(d, g, cx, cy, fases, t, alpha=255, r0=62, sep=24, col=(150, 245, 238), numeros=True, size=26):
+    """Tres anillos concéntricos que se llenan como un contador: fases = (f1, f2, f3) 0..1 para 33 Subhanallah, 33 Alhamdulillah y 34 Allahu akbar.
+    Debajo (o en el centro) el número que va contando. Un anillo lleno brilla."""
+    if alpha <= 0: return
+    a = int(alpha); tot = (33, 33, 34)
+    for i, f in enumerate(fases):
+        r = r0 + sep * (2 - i)
+        d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], outline=(60, 80, 90, int(a * 0.7)), width=int(9 * S))
+        if f > 0.005:
+            d.arc([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], -90, -90 + 360 * min(1, f), fill=col + (a,), width=int(9 * S))
+            ang = math.radians(-90 + 360 * min(1, f)); px, py = cx + r * math.cos(ang), cy + r * math.sin(ang)
+            d.ellipse([(px - 8) * S, (py - 8) * S, (px + 8) * S, (py + 8) * S], fill=(225, 255, 250, a))
+            g.ellipse([px - 30, py - 30, px + 30, py + 30], fill=(120, 245, 238, int(150 * a / 255)))
+        if f >= 1: g.ellipse([cx - r - 20, cy - r - 20, cx + r + 20, cy + r + 20], outline=(120, 245, 238, int(90 * a / 255)), width=18)
+    if numeros:
+        act = next((i for i, f in enumerate(fases) if f < 1), None)
+        if act is None: txt = "100"
+        else: txt = str(int(round(tot[act] * fases[act]))) if fases[act] > 0 else "0"
+        spaced(d, txt, cx, cy, size, alpha, col=(210, 250, 246))
+
+def molino(d, g, x, t, gira=0.0, alpha=255, col=(150, 146, 156), w=130):
+    """Molino de mano de piedra (dos ruedas y un mango) con harina; gira 0..1 hace girar el mango."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    for j, (yb, hh) in enumerate(((GY, 40), (GY - 40, 34))):
+        d.rounded_rectangle([(x - w / 2 + 6 * j) * S, (yb - hh) * S, (x + w / 2 - 6 * j) * S, yb * S], radius=12 * S, fill=(44, 42, 52, a), outline=c, width=int(4 * S))
+    d.ellipse([(x - 10) * S, (GY - 84) * S, (x + 10) * S, (GY - 70) * S], fill=c)
+    ang = t * 4 * gira
+    hx = x + math.cos(ang) * (w / 2 - 22); hy = GY - 74 + math.sin(ang) * 10
+    d.line([(hx * S, hy * S), (hx * S, (hy - 46) * S)], fill=CREAM + (a,), width=int(8 * S))
+    for i in range(7):                                   # harina
+        px = x - w / 2 - 10 + i * 5; d.ellipse([(px - 6) * S, (GY - 6 - (i % 3) * 3) * S, (px + 6) * S, GY * S], fill=(225, 220, 205, int(a * 0.8)))
+
+# ---------------- 17 dic 2026 (b): la abeja (Corán 16:68-69): abeja, panal bajo tierra, tarro de miel, poses ESPANTA y MALO ----------------
+MIEL = (240, 186, 80)
+ESPANTA = dict(P["stand"]); ESPANTA.update(head=(-10, -298), re=(44, -250), rh=(80, -318), le=(-28, -210), lh=(-40, -150))   # agita la mano derecha en alto (espanta un bicho)
+MALO = dict(head=(26, -168), neck=(18, -132), hip=(0, -10), le=(34, -104), lh=(16, -132), re=(40, -100), rh=(22, -128),
+            lk=(56, -60), lf=(112, -4), rk=(62, -56), rf=(118, -4))   # sentado encogido, con la mano en el pecho (enfermo)
+
+def abeja(d, g, x, y, t, k=1.0, alpha=255, lado=1, col=CREAM, rayas=(40, 36, 30), polen=0.0):
+    """Abeja de trazo (cuerpo ovalado con rayas, alas que baten, aguijón). lado 1 mira a la derecha. polen 0..1 la llena de puntitos dorados."""
+    if alpha <= 0: return
+    a = int(alpha); bw, bh = 30 * k, 19 * k
+    bat = abs(math.sin(t * 40))
+    for sg, dx in ((-1, -6), (1, 8)):                    # alas
+        wh = (20 + 10 * bat) * k
+        d.ellipse([(x + dx * k * lado - 13 * k) * S, (y - bh - wh) * S, (x + dx * k * lado + 13 * k) * S, (y - bh + 4 * k) * S],
+                  fill=(200, 230, 240, int(a * 0.55)), outline=(220, 240, 245, int(a * 0.9)), width=int(2 * S))
+    d.ellipse([(x - bw) * S, (y - bh) * S, (x + bw) * S, (y + bh) * S], fill=MIEL + (a,), outline=col + (a,), width=int(3 * S))
+    for i in (-1, 0, 1):
+        xx = x + i * 11 * k
+        d.line([(xx * S, (y - bh + 3 * k) * S), (xx * S, (y + bh - 3 * k) * S)], fill=rayas + (a,), width=int(5 * k * S))
+    hx = x + lado * (bw + 6 * k)
+    d.ellipse([(hx - 11 * k) * S, (y - 11 * k) * S, (hx + 11 * k) * S, (y + 11 * k) * S], fill=col + (a,))
+    for sg in (-1, 1):                                   # antenas
+        d.line([(hx * S, (y - 8 * k) * S), ((hx + lado * 10 * k + sg * 4 * k) * S, (y - 24 * k) * S)], fill=col + (a,), width=int(2 * S))
+    sx = x - lado * bw
+    d.polygon([(sx * S, (y - 4 * k) * S), (sx * S, (y + 4 * k) * S), ((sx - lado * 10 * k) * S, y * S)], fill=col + (a,))
+    if polen > 0:
+        rnd = random.Random(int(x) % 7)
+        for _ in range(int(6 * polen)):
+            px, py = x + rnd.uniform(-bw, bw) * 0.8, y + rnd.uniform(-bh, bh) * 0.6
+            d.ellipse([(px - 3) * S, (py - 3) * S, (px + 3) * S, (py + 3) * S], fill=GOLD + (a,))
+    g.ellipse([x - 40 * k, y - 40 * k, x + 40 * k, y + 40 * k], fill=(250, 210, 120, int(60 * a / 255)))
+
+def ruta_abeja(t, pts, periodo):
+    """Posición (x, y, lado) de una abeja que recorre en bucle la lista de puntos pts, con un zigzag suave."""
+    n = len(pts); u = (t / periodo) % 1 * n; i = int(u) % n; f = u - int(u); f = f * f * (3 - 2 * f)
+    (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
+    x = lerp(x0, x1, f); y = lerp(y0, y1, f) - 40 * math.sin(math.pi * f) + 6 * math.sin(t * 9)
+    return x, y, (1 if x1 >= x0 else -1)
+
+PANAL_COLS = [(240, 186, 80), (226, 150, 60), (250, 214, 120), (200, 120, 60), (246, 200, 96)]
+def panal(d, g, cx, cy, n_vis, lleno, t, r=30, cols=7, filas=4, alpha=255, col=CREAM, brillo=0.0):
+    """Panal de celdas hexagonales (bajo el suelo: lo que no ves). n_vis = cuántas celdas se ven construidas;
+    lleno 0..1 = cuántas de ellas tienen miel (de colores distintos, como dice la aleya). brillo hace que la miel brille."""
+    if alpha <= 0: return
+    a = int(alpha); hx = r * math.sqrt(3); celdas = []
+    for fi in range(filas):
+        for ci in range(cols):
+            x = cx + (ci - (cols - 1) / 2) * hx + (hx / 2 if fi % 2 else 0); y = cy + fi * r * 1.5
+            celdas.append((abs(ci - cols / 2) + fi * 0.8, x, y))
+    celdas.sort()
+    nmax = int(n_vis); nm = int(round(nmax * lleno))
+    for j, (_, x, y) in enumerate(celdas[:nmax]):
+        pts = [((x + r * math.cos(math.radians(60 * k_ + 30))) * S, (y + r * math.sin(math.radians(60 * k_ + 30))) * S) for k_ in range(6)]
+        if j < nm:
+            mc = PANAL_COLS[(j * 3) % len(PANAL_COLS)]
+            d.polygon(pts, fill=mc + (a,), outline=col + (a,))
+            if brillo > 0: g.ellipse([x - r * 1.4, y - r * 1.4, x + r * 1.4, y + r * 1.4], fill=(250, 200, 110, int(70 * brillo * a / 255)))
+        else:
+            d.polygon(pts, fill=(26, 24, 30, a), outline=col + (a,))
+        d.line(pts + [pts[0]], fill=col + (a,), width=int(3 * S))
+
+def tarro_miel(d, g, x, yb, nivel=1.0, alpha=255, col=CREAM, brillo=0.0, w=56, h=70):
+    """Tarro de cristal con miel (nivel 0..1) y tapa; base en (x, yb)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    if nivel > 0:
+        top = yb - 6 - (h - 14) * nivel
+        d.rounded_rectangle([(x - w / 2 + 5) * S, top * S, (x + w / 2 - 5) * S, (yb - 5) * S], radius=8 * S, fill=MIEL + (a,))
+    d.rounded_rectangle([(x - w / 2) * S, (yb - h) * S, (x + w / 2) * S, yb * S], radius=12 * S, outline=col + (a,), width=int(4 * S))
+    d.rounded_rectangle([(x - w / 2 - 4) * S, (yb - h - 14) * S, (x + w / 2 + 4) * S, (yb - h + 2) * S], radius=5 * S, fill=col + (a,))
+    if brillo > 0: g.ellipse([x - 70, yb - h - 50, x + 70, yb + 20], fill=(250, 200, 110, int(140 * brillo * a / 255)))
+
+def colmena(d, g, x, y, t, alpha=255, col=CREAM, k=1.0, brillo=0.0):
+    """Colmena colgada de una rama (óvalo con franjas y una entrada), con la parte de arriba en (x, y)."""
+    if alpha <= 0: return
+    a = int(alpha); w, h = 46 * k, 70 * k
+    d.line([(x * S, (y - 24 * k) * S), (x * S, y * S)], fill=col + (a,), width=int(5 * S))
+    d.ellipse([(x - w) * S, y * S, (x + w) * S, (y + 2 * h) * S], fill=MIEL + (a,), outline=col + (a,), width=int(4 * S))
+    for i in range(1, 4):
+        yy = y + 2 * h * i / 4; hw = w * math.sqrt(max(0, 1 - ((yy - y - h) / h) ** 2))
+        d.line([((x - hw) * S, yy * S), ((x + hw) * S, yy * S)], fill=(150, 100, 40, a), width=int(3 * S))
+    d.ellipse([(x - 10 * k) * S, (y + 1.35 * h) * S, (x + 10 * k) * S, (y + 1.35 * h + 16 * k) * S], fill=(30, 24, 20, a))
+    g.ellipse([x - 90 * k, y - 20, x + 90 * k, y + 2 * h + 30], fill=(250, 200, 110, int((40 + 80 * brillo) * a / 255)))
