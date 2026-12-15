@@ -1,0 +1,66 @@
+{
+ "seed": 202612161,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "r101_der",
+  "r308_parar",
+  "ambulancia"
+ ],
+ "intro": "Cruce, giro y aparcar. ¿Aciertas las tres?",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 33.55,
+ "cruces": [
+  {
+   "tipo": "r101_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Prueba uno. Mira bien esa calle. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "No. Señal de entrada prohibida: no puedes entrar.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.039625000000001,
+   "R": 9.039625000000001,
+   "tr": 9.139625,
+   "E": 12.176875,
+   "L": 10.239625
+  },
+  {
+   "tipo": "r308_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "R-308: PARAR SÍ, APARCAR NO",
+   "q": "Prueba dos. Solo vas a parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "Sí. Esa señal prohíbe aparcar, pero puedes parar.",
+   "T0": 12.439625,
+   "tq": 12.639624999999999,
+   "C": 14.761833333333332,
+   "R": 17.761833333333332,
+   "tr": 17.861833333333333,
+   "E": 20.975416666666668,
+   "L": 18.96183333333333
+  },
+  {
+   "tipo": "ambulancia",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "AMBULANCIA DE URGENCIA: PASA ELLA",
+   "q": "Prueba tres. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "No. Con luces de emergencia, pasa la ambulancia.",
+   "T0": 22.161833333333334,
+   "tq": 22.361833333333333,
+   "C": 24.15075,
+   "R": 27.15075,
+   "tr": 27.25075,
+   "E": 30.34025,
+   "L": 29.75075
+  }
+ ]
+}
