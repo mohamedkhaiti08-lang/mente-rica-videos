@@ -1,0 +1,66 @@
+{
+ "seed": 202612171,
+ "hora": "dia",
+ "tema": "prioridad",
+ "tipos": [
+  "der_sin",
+  "izq_sin",
+  "stop_otro"
+ ],
+ "intro": "¿Circularías bien? Tres cruces, tres segundos.",
+ "final": "¿Tres de tres? Escríbelo en comentarios.",
+ "dur": 32.73,
+ "cruces": [
+  {
+   "tipo": "der_sin",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "SIN SEÑALES: PASA EL DE LA DERECHA",
+   "q": "Cruce uno. ¿Pasas tú o pasa él?",
+   "escena": "cruce",
+   "r": "No. Sin señales, manda la derecha: pasa él primero.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.650375,
+   "R": 7.650375,
+   "tr": 7.750375,
+   "E": 10.964166666666667,
+   "L": 10.250375
+  },
+  {
+   "tipo": "izq_sin",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "VIENE POR TU IZQUIERDA: PASAS TÚ",
+   "q": "Cruce dos. ¿Y aquí, quién pasa?",
+   "escena": "cruce",
+   "r": "Sí. Tú vienes por su derecha: pasas tú.",
+   "T0": 12.450375,
+   "tq": 12.650374999999999,
+   "C": 14.525916666666665,
+   "R": 17.525916666666667,
+   "tr": 17.62591666666667,
+   "E": 20.254583333333336,
+   "L": 18.425916666666666
+  },
+  {
+   "tipo": "stop_otro",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE STOP: TE CEDE EL PASO",
+   "q": "Cruce tres. Fíjate bien. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. Él tiene un stop: debe parar y dejarte pasar.",
+   "T0": 20.62591666666667,
+   "tq": 20.825916666666668,
+   "C": 23.283625,
+   "R": 26.283625,
+   "tr": 26.383625000000002,
+   "E": 29.522708333333334,
+   "L": 27.183625
+  }
+ ]
+}
