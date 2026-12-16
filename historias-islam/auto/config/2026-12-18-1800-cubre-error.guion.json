@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "Tu amigo se cae delante de todos… ¿lo grabas?",
+  "Uno saca el móvil… y lo sube.",
+  "El otro le echa su chaqueta por encima… y le levanta.",
+  "Día diez. El vídeo sigue dando vueltas.",
+  "Y llega el Día del Juicio. Los dos, con sus propios errores.",
+  "¿A quién crees que cubrirá Allah?",
+  "El Profeta, la paz sea con él, dijo: quien cubre a un musulmán, Allah le cubrirá el Día de la Resurrección.",
+  "Y a Su siervo le dirá: te los cubrí en el mundo… y hoy te los perdono.",
+  "Cubre… y Allah te cubrirá.",
+  "¿Qué haces tú cuando ves el error de alguien?"
+ ],
+ "starts": [
+  0.3,
+  2.97,
+  4.91,
+  7.85,
+  10.16,
+  13.62,
+  16.81,
+  22.41,
+  26.08,
+  27.81
+ ],
+ "ends": [
+  2.72,
+  4.66,
+  7.55,
+  9.85,
+  13.32,
+  15.31,
+  22.11,
+  25.72,
+  27.51,
+  30.06
+ ],
+ "duration": 31.65,
+ "sfx": [
+  {
+   "t": 6.51,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.06
+  },
+  {
+   "t": 17.009999999999998,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 17.16,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 23.61,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 26.279999999999998,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán saluda al entrar en casa?",
+  "Dos padres vuelven a casa. La misma noche.",
+  "Uno entra callado. Cada uno, con su pantalla.",
+  "El otro abre la puerta y dice: as salámu aláikum.",
+  "Día diez. Debajo, unas raíces se separan… y otras se abrazan.",
+  "¿Qué casa tiene más baraka?",
+  "Allah dice en el Corán: cuando entréis en las casas, saludaos con un saludo de Allah, bendito y bueno.",
+  "Y el Profeta, la paz sea con él, enseñó: si queréis amaros… difundid el salam.",
+  "Día treinta. Dos palabras… y entra la baraka.",
+  "¿Tú saludas al entrar en casa?"
+ ],
+ "starts": [
+  0.3,
+  3.31,
+  5.98,
+  8.64,
+  11.51,
+  15.29,
+  18.41,
+  23.92,
+  28.38,
+  31.12
+ ],
+ "ends": [
+  3.06,
+  5.77,
+  8.4,
+  11.2,
+  14.99,
+  16.91,
+  23.62,
+  28.08,
+  30.77,
+  32.9
+ ],
+ "duration": 34.5,
+ "sfx": [
+  {
+   "t": 10.14,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.06
+  },
+  {
+   "t": 13.11,
+   "f": 990,
+   "dur": 1.0,
+   "v": 0.05
+  },
+  {
+   "t": 18.61,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 18.76,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 28.58,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

@@ -3294,3 +3294,136 @@ def colmena(d, g, x, y, t, alpha=255, col=CREAM, k=1.0, brillo=0.0):
         d.line([((x - hw) * S, yy * S), ((x + hw) * S, yy * S)], fill=(150, 100, 40, a), width=int(3 * S))
     d.ellipse([(x - 10 * k) * S, (y + 1.35 * h) * S, (x + 10 * k) * S, (y + 1.35 * h + 16 * k) * S], fill=(30, 24, 20, a))
     g.ellipse([x - 90 * k, y - 20, x + 90 * k, y + 2 * h + 30], fill=(250, 200, 110, int((40 + 80 * brillo) * a / 255)))
+
+# ---------------- 18 dic 2026 (a): ola de luz del salam que entra por la puerta, raíces de la familia que se separan o se trenzan,
+#                  móvil en la mano de una figura sentada (Corán 24:61 · Muslim 54) ----------------
+FRIA = (110, 150, 255)
+def ola_salam(d, g, xd, xe, u, alpha=255, alto=250, col=TEAL_L):
+    """Ola de luz que entra por una puerta (xd) y recorre la casa hasta xe. u 0..1 avance. Arcos verticales + resplandor."""
+    if u <= 0 or alpha <= 0: return
+    for i in range(3):
+        v = u - i * 0.14
+        if v <= 0 or v >= 1.15: continue
+        x = lerp(xd, xe, min(v, 1)); a = alpha * (1 - i * 0.28) * (1 - max(0, v - 0.85) / 0.3)
+        if a <= 0: continue
+        h = alto * (0.7 + 0.3 * math.sin(math.pi * min(v, 1)))
+        sg = 1 if xe > xd else -1
+        bb = [(x - 40) * S, (GY - h) * S, (x + 40) * S, GY * S]
+        d.arc(bb, start=-90 if sg > 0 else 90, end=90 if sg > 0 else 270, fill=col + (int(a),), width=int(5 * S))
+        g.ellipse([x - 70, GY - h - 20, x + 70, GY + 10], fill=(90, 235, 228, int(0.45 * a)))
+
+def raices_familia(d, g, xs, cx, k, unidas, t, alpha=255, prof=330, seed=4, col=CREAM, col_luz=TEAL_L):
+    """Raíces que bajan desde los pies de cada miembro de la familia. unidas 1 = se trenzan hacia un nudo de luz en (cx, GY+prof);
+    unidas 0 = se separan hacia fuera y se apagan. k 0..1 cuánto han crecido."""
+    if k <= 0 or alpha <= 0: return
+    rnd = random.Random(seed)
+    c = tuple(int(lerp(a, b, unidas)) for a, b in zip(col, col_luz))
+    for j, x in enumerate(xs):
+        tx = lerp(x + (x - cx) * 0.9 + (j - 1) * 40, cx + (j - 1) * 12, unidas)
+        ty = GY + prof * lerp(0.85, 1.0, unidas)
+        pts = []
+        for i in range(7):
+            u = i / 6
+            wob = 22 * math.sin(u * 5 + j * 2.1 + 0.6 * t) * (1 - u * 0.5) * lerp(0.4, 1.0, unidas)
+            pts.append((lerp(x, tx, u * u * (3 - 2 * u)) + wob, lerp(GY + 6, ty, u)))
+        sp = spline(pts, 8); n = max(2, int(len(sp) * k))
+        w = int(lerp(5, 6, unidas) * S)
+        d.line([(a * S, b * S) for a, b in sp[:n]], fill=c + (int(alpha),), width=w, joint="curve")
+        for m in range(4):                                     # ramitas
+            idx = int(len(sp) * (0.25 + 0.18 * m))
+            if idx >= n: break
+            bx, by = sp[idx]; ang = rnd.uniform(0.5, 1.2) * (1 if m % 2 else -1)
+            L = rnd.uniform(26, 50) * min(1, (n - idx) / 8)
+            d.line([(bx * S, by * S), ((bx + math.sin(ang) * L) * S, (by + math.cos(ang) * L * 0.8) * S)], fill=c + (int(alpha * 0.85),), width=int(3 * S))
+        if unidas > 0.3:
+            for a, b in sp[:n:5]: g.ellipse([a - 14, b - 14, a + 14, b + 14], fill=(90, 235, 228, int(alpha * 0.3 * unidas)))
+    if unidas > 0.5 and k > 0.9:
+        r = 16 + 4 * math.sin(t * 3); a = alpha * (unidas - 0.5) * 2 * (k - 0.9) * 10
+        d.ellipse([(cx - r) * S, (GY + prof - r) * S, (cx + r) * S, (GY + prof + r) * S], fill=(220, 255, 250, int(min(255, a))))
+        g.ellipse([cx - 80, GY + prof - 80, cx + 80, GY + prof + 80], fill=(90, 235, 228, int(min(255, a) * 0.6)))
+
+def pantalla_mano(d, g, x, y, alpha=255, k=0.7):
+    """Móvil pequeño en la mano de una figura sentada (luz azul fría hacia la cara)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.rounded_rectangle([(x - 10 * k) * S, (y - 17 * k) * S, (x + 10 * k) * S, (y + 17 * k) * S], radius=int(3 * S), fill=(150, 190, 255, a), outline=CREAM + (a,), width=int(2 * S))
+    g.ellipse([x - 55, y - 70, x + 45, y + 30], fill=FRIA + (int(100 * alpha / 255),))
+
+
+# ---------------- 18 dic 2026 (b): grabar con el móvil (REC), charco, chaqueta que cubre, vídeo viral, papeles de errores,
+#                  velo de luz que baja del cielo (Bujari 2442 · 2441) ----------------
+REC = (235, 80, 80)
+CHARCO = (40, 56, 80)
+GRABA = dict(P["stand"]); GRABA.update(re=(46, -240), rh=(96, -262), le=(-26, -212), lh=(-32, -150))   # brazo estirado grabando (móvil en x+96, GY-262)
+def movil_rec(d, g, x, y, t, alpha=255, rec=1.0):
+    """Móvil en vertical grabando: pantalla fría con un punto rojo REC que parpadea."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.rounded_rectangle([(x - 15) * S, (y - 26) * S, (x + 15) * S, (y + 26) * S], radius=int(4 * S), fill=(150, 190, 255, a), outline=CREAM + (a,), width=int(2 * S))
+    if rec > 0 and math.sin(t * 7) > -0.2:
+        d.ellipse([(x - 6) * S, (y - 46) * S, (x + 6) * S, (y - 34) * S], fill=REC + (int(a * rec),))
+    g.ellipse([x - 60, y - 60, x + 60, y + 60], fill=(110, 150, 255, int(100 * alpha / 255)))
+
+def charco(d, g, x, w=150, alpha=255):
+    d.ellipse([(x - w / 2) * S, (GY - 10) * S, (x + w / 2) * S, (GY + 12) * S], fill=CHARCO + (int(alpha),), outline=(90, 120, 160, int(alpha * 0.8)), width=int(2 * S))
+
+def chaqueta(d, x, y, k=0.74, alpha=255, rot=0.0, col=(70, 84, 98), borde=CREAM):
+    """Chaqueta/manto doblado: trapecio de tela con borde, centrado en (x, y) (sobre los hombros de una figura)."""
+    if alpha <= 0: return
+    cr, sr = math.cos(rot), math.sin(rot)
+    def q(u, v): return ((x + (u * cr - v * sr) * k) * S, (y + (u * sr + v * cr) * k) * S)
+    pts = [q(-38, -14), q(38, -14), q(62, 92), q(30, 100), q(0, 94), q(-30, 100), q(-62, 92)]
+    d.polygon(pts, fill=col + (int(alpha),))
+    d.line(pts + [pts[0]], fill=borde + (int(alpha * 0.85),), width=int(3 * S), joint="curve")
+    d.line([q(0, -12), q(0, 92)], fill=borde + (int(alpha * 0.5),), width=int(2 * S))
+
+def virales(d, g, cx, cy, n, t, alpha=255, seed=5):
+    """Copias del vídeo dando vueltas: pantallitas con una figura caída y un triángulo de «play» (n = cuántas)."""
+    if alpha <= 0 or n <= 0: return
+    rnd = random.Random(seed)
+    for i in range(int(math.ceil(n))):
+        a = alpha * min(1, n - i)
+        if a <= 0: continue
+        ang = rnd.uniform(0, 6.28) + t * rnd.uniform(0.25, 0.5) * (1 if i % 2 else -1)
+        rx, ry = rnd.uniform(110, 190), rnd.uniform(60, 120)
+        x, y = cx + rx * math.cos(ang), cy + ry * math.sin(ang)
+        w, h = 54, 86
+        d.rounded_rectangle([(x - w / 2) * S, (y - h / 2) * S, (x + w / 2) * S, (y + h / 2) * S], radius=int(5 * S),
+                            fill=(70, 90, 140, int(a * 0.85)), outline=CREAM + (int(a),), width=int(2 * S))
+        d.ellipse([(x - 6) * S, (y + 4) * S, (x + 6) * S, (y + 16) * S], fill=CREAM + (int(a),))            # figurita caída
+        d.line([((x - 2) * S, (y + 14) * S), ((x + 14) * S, (y + 24) * S)], fill=CREAM + (int(a),), width=int(3 * S))
+        d.polygon([((x - 6) * S, (y - 24) * S), ((x - 6) * S, (y - 8) * S), ((x + 8) * S, (y - 16) * S)], fill=REC + (int(a),))
+        g.ellipse([x - 40, y - 50, x + 40, y + 50], fill=(110, 150, 255, int(a * 0.25)))
+
+def papeles_error(d, x, y, n, t, alpha=255, r=120, seed=2, col=(70, 64, 80), linea=(140, 130, 150), hunde=0.0):
+    """Papeles oscuros (los propios errores) que giran alrededor de una figura. hunde 0..1 los encoge hacia el centro (cubiertos)."""
+    if alpha <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        ang = 2 * math.pi * i / n + t * 0.45 + rnd.uniform(-0.2, 0.2)
+        rr = r * (1 - 0.7 * hunde); px, py = x + rr * math.cos(ang), y + 0.55 * rr * math.sin(ang) + 8 * math.sin(t * 2 + i)
+        rot = 0.3 * math.sin(t * 1.5 + i); a = int(alpha * (1 - hunde))
+        if a <= 0: continue
+        cr, sr = math.cos(rot), math.sin(rot)
+        def q(u, v): return ((px + u * cr - v * sr) * S, (py + u * sr + v * cr) * S)
+        d.polygon([q(-17, -22), q(17, -22), q(17, 22), q(-17, 22)], fill=col + (a,), outline=linea + (a,))
+        for v in (-10, 0, 10): d.line([q(-10, v), q(10, v)], fill=linea + (int(a * 0.8),), width=int(2 * S))
+
+def velo_luz(d, g, x, k, t, w=260, top=GY - 520, alpha=255, col=TEAL_L):
+    """Velo de luz que baja del cielo y cubre a una figura (k 0..1 cuánto ha bajado). Pliegues verticales y borde ondulado."""
+    if k <= 0 or alpha <= 0: return
+    bot = lerp(top + 40, GY + 6, k)
+    n = 24; edge = []
+    for i in range(n + 1):
+        u = i / n; xx = x - w / 2 + w * u
+        edge.append((xx, bot - 10 * math.sin(u * 12 + t * 3) * (1 - 0.6 * k)))
+    a = alpha
+    poly = [(x - w * 0.18, top), (x + w * 0.18, top)] + edge[::-1]
+    d.polygon([(px * S, py * S) for px, py in poly], fill=(90, 220, 215, int(a * 0.28)))
+    d.line([(px * S, py * S) for px, py in edge], fill=col + (int(a * 0.95),), width=int(4 * S), joint="curve")
+    for i in range(1, 6):                                   # pliegues
+        u = i / 6; xb = x - w / 2 + w * u; xt = lerp(x - w * 0.18, x + w * 0.18, u)
+        d.line([(xt * S, top * S), ((xb + 6 * math.sin(t * 2 + i)) * S, (bot - 12) * S)], fill=col + (int(a * 0.45),), width=int(2 * S))
+    d.line([((x - w * 0.18) * S, top * S), ((x + w * 0.18) * S, top * S)], fill=col + (int(a),), width=int(5 * S))
+    g.polygon(poly, fill=(90, 235, 228, int(a * 0.3)))
+
