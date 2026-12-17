@@ -1,0 +1,66 @@
+{
+ "seed": 202612181,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "sem_verde",
+  "r101_izq",
+  "amarilla_cont"
+ ],
+ "intro": "Cruce, giro y aparcar. ¿Aciertas las tres?",
+ "final": "¿Cuántas has acertado? Pon tu número abajo.",
+ "dur": 34.31,
+ "cruces": [
+  {
+   "tipo": "sem_verde",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "EL SEMÁFORO MANDA: PASAS TÚ",
+   "q": "Prueba uno. Viene uno por la derecha. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. El semáforo manda más que la regla de la derecha: pasas tú.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.758625,
+   "R": 8.758625,
+   "tr": 8.858625,
+   "E": 12.496625,
+   "L": 9.658625
+  },
+  {
+   "tipo": "r101_izq",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Prueba dos. Mira bien la calle de la izquierda. ¿Puedes girar?",
+   "escena": "giro",
+   "r": "No. Esa calle tiene entrada prohibida.",
+   "T0": 12.596625,
+   "tq": 12.796624999999999,
+   "C": 15.880125,
+   "R": 18.880125,
+   "tr": 18.980125,
+   "E": 21.51425,
+   "L": 20.080125
+  },
+  {
+   "tipo": "amarilla_cont",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Prueba tres. Mira el bordillo. ¿Aparcas aquí?",
+   "escena": "aparcar",
+   "r": "No. Con amarilla continua no puedes ni parar.",
+   "T0": 22.280125,
+   "tq": 22.480125,
+   "C": 24.970041666666667,
+   "R": 27.970041666666667,
+   "tr": 28.07004166666667,
+   "E": 30.908875000000002,
+   "L": 29.170041666666666
+  }
+ ]
+}
