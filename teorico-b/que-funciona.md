@@ -56,7 +56,17 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 16/12/2026 (22:40, Aprender + programar): 16/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 17/12 → 17/12: prioridad 10:00 (der_sin NO · izq_sin SÍ · stop_otro SÍ trampa; «mismo cruce sin señales, lado opuesto → respuesta opuesta», y por 1ª vez acaba en SÍ) + aparcar 18:00 (zigzag NO · amarilla_disc NO · plaza_blanca SÍ trampa; mismo orden NO · NO · SÍ que el aparcar de 1.027 del 5/12). Se deja el patrón «misma señal» NO · SÍ · NO por un día (ver pistas 16/12). Próxima ejecución: 18/12 mezcla + giro.
 
-## 3D: pistas (16/12/2026) — Metricool, TikTok 2/12-15/12 (28 vídeos; el 16/12 aún sin datos)
+- 17/12/2026 (22:40, Aprender + programar): 17/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Bajón general desde el 15/12 (4 vídeos en 237-355). Cola de Metricool vacía desde el 18/12 → 18/12: mezcla 10:00 (sem_verde SÍ · r101_izq NO · amarilla_cont NO; 1ª mezcla que abre con SÍ) + giro 18:00 (detalle en publicados.md). Próxima ejecución: 19/12 prioridad + aparcar.
+
+## 3D: pistas (17/12/2026) — Metricool, TikTok 3/12-16/12 (28 vídeos; el 17/12 aún sin datos)
+- Media 3D: **851**; mediana 733 (baja desde 1.003 porque sale de la ventana el viral del 2/12 y por el bajón de los últimos días). Por TEMA (7 cada uno): **giro 1.095** (mediana 1.106), mezcla 819 (mediana 723), aparcar 808 (mediana 741), **prioridad 683** (mediana 697). Ningún tema llega al doble de la media → rotación 1:1:1:1.
+- Mejor de la ventana: giro 10/12 18:00 (r303_izq NO · r303_der SÍ · r101_izq NO) = **2.186** / 104 likes / 3 compartidos. Le siguen mezcla 6/12 (1.580) y giro 4/12 (1.540).
+- **BAJÓN GENERAL confirmado**: los 4 últimos vídeos se han quedado en 237-355 (prioridad 15/12 = 237 tras 2 días, aparcar 15/12 = 355, mezcla 16/12 = 325, giro 16/12 = 336 a ~1,5 días). Antes del 15/12 ninguno bajaba de 620. Afecta a los 4 temas y a vídeos con y sin el patrón «misma señal» (la mezcla del 16/12 no lo usaba) → no es el tema ni el patrón: pista de cansancio del formato (5 semanas con la misma portada: coche azul de espaldas, cielo de día) o de menor reparto de TikTok. Ojo: la mezcla del 16/12 tiene buena tasa de likes (43 / 325 = 13 %).
+- Respuesta: el 18/12 se prueba variar la ENTRADA del vídeo: mezcla que abre con SÍ (SÍ · NO · NO) y, por 1ª vez, un vídeo al ATARDECER (giro 18:00, --hora tarde). Comparar con los del 15-17/12.
+- Hora: 10:00 = 746 (14) vs 18:00 = 957 (14), mezclada con el tema. Se mantiene prioridad/mezcla 10:00, giro/aparcar 18:00.
+- Duración 32-36 s, sin diferencia. Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+## (anterior) 3D: pistas (16/12/2026) — Metricool, TikTok 2/12-15/12 (28 vídeos; el 16/12 aún sin datos)
 - Media 3D: **1.003**; mediana 776. Por TEMA (7 cada uno): **giro 1.609** (mediana 1.161), mezcla 930 (mediana 762), aparcar 791 (mediana 741), **prioridad 681** (mediana 697). Ningún tema llega al doble de la media → rotación 1:1:1:1.
 - Mejor de la ventana: giro 2/12 18:00 (r303_izq NO · r101_izq NO · r302_izq SÍ) = **3.952** / 155 likes / 11 compartidos. Le siguen giro 10/12 (2.180) y mezcla 6/12 (1.579).
 - **Alerta suave**: los 2 del 15/12 van muy flojos a ~1,3 días: prioridad 10:00 (ceda_mio · ceda_otro · peaton) = **233** / 13 likes y aparcar 18:00 (amarilla_cont_parar · amarilla_disc_parar · paso_cebra) = **255** / 17 likes. A la misma edad los del 13-14/12 iban por 458-924. Los dos repetían el patrón «misma señal, respuesta opuesta» NO · SÍ · NO, que ya llevaba 5 vídeos seguidos. Pista: el patrón se ha gastado (o bajón general de la cuenta: vigilar los del 16/12). El giro del 14/12 se recuperó de 458 a **707**, así que pueden subir.
