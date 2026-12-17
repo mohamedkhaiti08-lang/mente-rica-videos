@@ -1,0 +1,80 @@
+{
+ "lines": [
+  "¿Sabes qué le dice Allah… a quien cree que ya es tarde?",
+  "Los dos han cometido muchos errores.",
+  "Uno piensa: para mí ya no hay perdón… y se rinde.",
+  "El otro levanta las manos… y vuelve.",
+  "Día diez.",
+  "¿Es demasiado tarde… para alguno de los dos?",
+  "Allah dice en el Corán: oh, siervos Míos que os habéis excedido… no desesperéis de la misericordia de Allah.",
+  "Allah perdona todos los pecados.",
+  "Día treinta. Y el que se rindió… también levanta las manos.",
+  "Nunca es tarde. Vuelve.",
+  "¿Qué le dirías tú a alguien que cree que ya es tarde?"
+ ],
+ "starts": [
+  0.3,
+  3.28,
+  5.7,
+  8.39,
+  10.96,
+  12.59,
+  16.4,
+  22.22,
+  24.54,
+  28.08,
+  29.8
+ ],
+ "ends": [
+  2.98,
+  5.39,
+  8.09,
+  10.36,
+  11.59,
+  14.81,
+  21.91,
+  24.05,
+  27.63,
+  29.39,
+  32.56
+ ],
+ "duration": 34.16,
+ "sfx": [
+  {
+   "t": 9.59,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 16.599999999999998,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 16.75,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 22.52,
+   "f": 1320,
+   "dur": 1.4,
+   "v": 0.05
+  },
+  {
+   "t": 26.34,
+   "f": 1480,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 28.279999999999998,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

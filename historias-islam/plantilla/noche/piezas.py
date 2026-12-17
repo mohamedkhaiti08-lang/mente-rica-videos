@@ -3427,3 +3427,75 @@ def velo_luz(d, g, x, k, t, w=260, top=GY - 520, alpha=255, col=TEAL_L):
     d.line([((x - w * 0.18) * S, top * S), ((x + w * 0.18) * S, top * S)], fill=col + (int(a),), width=int(5 * S))
     g.polygon(poly, fill=(90, 235, 228, int(a * 0.3)))
 
+# ---------------- piezas del 19 dic 2026 (jarra del wudu, manta de luz, palabras que suben, pose LAVA; montaña de piedras que se encienden y suben como estrellas) ----------------
+LAVA = dict(P["stand"]); LAVA.update(le=(20, -204), lh=(62, -192), re=(28, -208), rh=(70, -198), head=(6, -300))   # manos delante, juntas (lavándose)
+
+def jarra_wudu(d, g, x, y, inc, t, pour=0.0, alpha=255, col=CREAM):
+    """Jarra (ibrik) de líneas con el pico a la IZQUIERDA; inc<0 la inclina hacia el pico. pour 0..1 vierte gotas desde el pico."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,); ci, si = math.cos(inc), math.sin(inc)
+    def r(u, v): return (x + u * ci - v * si, y + u * si + v * ci)
+    def q(u, v): px, py = r(u, v); return (px * S, py * S)
+    body = [q(-30, -10), q(-34, 20), q(-24, 44), q(24, 44), q(34, 20), q(30, -10), q(16, -26), q(-16, -26)]
+    d.polygon(body, fill=(24, 30, 38, a), outline=c, width=int(4 * S))
+    d.line([q(-12, -26), q(-14, -44), q(14, -44), q(12, -26)], fill=c, width=int(4 * S))          # cuello
+    d.line([q(-30, 4), q(-56, -18), q(-70, -34)], fill=c, width=int(5 * S), joint="curve")         # pico
+    d.line([q(30, -4), q(52, 0), q(52, 22), q(32, 28)], fill=c, width=int(4 * S), joint="curve")    # asa
+    if pour > 0:
+        px, py = r(-70, -34)
+        for i in range(6):
+            ph = (t * 1.8 + i / 6) % 1
+            gota(d, g, px - 4 * ph, py + 8 + ph * 62, r=6, alpha=230 * pour * (1 - 0.5 * ph))
+
+def manta_luz(d, g, x0, x1, y_cama, k, t, col=(130, 240, 232), alpha=255):
+    """Manta de luz que cubre a la figura tumbada: se despliega de derecha (cabeza) a izquierda (k 0..1) y respira."""
+    if k <= 0 or alpha <= 0: return
+    xa = lerp(x1, x0, k); a = int(alpha)
+    br = 0.75 + 0.25 * math.sin(t * 2.2)
+    d.rounded_rectangle([xa * S, (y_cama - 30) * S, x1 * S, (y_cama + 6) * S], radius=int(14 * S), fill=(70, 180, 180, int(a * 0.55)),
+                        outline=col + (int(a * br),), width=int(4 * S))
+    for i in range(1, 5):                                     # pliegues
+        xx = lerp(xa, x1, i / 5)
+        d.line([(xx * S, (y_cama - 24) * S), ((xx - 8) * S, (y_cama + 2) * S)], fill=col + (int(a * 0.5),), width=int(2 * S))
+    g.rounded_rectangle([xa - 30, y_cama - 80, x1 + 30, y_cama + 30], radius=30, fill=(90, 235, 228, int(110 * k * br * alpha / 255)))
+
+def palabras_suben(d, g, txt, x, y0, k, t, size=30, alpha=255, col=(170, 245, 238)):
+    """Frase de luz que sale de la boca y sube despacio (k 0..1: 0 nace, 1 arriba), con halo."""
+    if k <= 0 or alpha <= 0: return
+    y = y0 - 110 * k; al = alpha * min(1, k * 4)
+    spaced(d, txt, x, y, size, al, bold=False, track=0.22, col=col)
+    g.ellipse([x - 200, y - 40, x + 200, y + 40], fill=(90, 235, 228, int(70 * al / 255)))
+
+def _pos_piedras(cx, filas=(6, 5, 4, 3, 2, 1, 1), r=22, seed=3):
+    rnd = random.Random(seed); out = []
+    for j, n in enumerate(filas):
+        for i in range(n):
+            out.append((cx + (i - (n - 1) / 2) * 44 + rnd.uniform(-5, 5), GY - r - 2 - j * 36 + rnd.uniform(-3, 3), rnd.uniform(0, 6.28), r + rnd.uniform(-3, 4)))
+    return out
+
+def montana_piedras(d, g, cx, n, t, luz=0.0, ida=0.0, t_caida=None, seed=3, alpha=255, gris=(92, 86, 96)):
+    """Montaña de piedras oscuras (errores) con n piedras (fraccionario: la última cae desde arriba).
+    luz: cuántas piedras (desde arriba) están encendidas; ida: cuántas (desde arriba) ya se han ido (subieron como estrellas)."""
+    pos = _pos_piedras(cx, seed=seed); N = len(pos)
+    n = max(0.0, min(N, n)); nf = int(math.ceil(n))
+    for i in range(nf):
+        k_top = nf - 1 - i                                     # 0 = la de más arriba
+        if k_top < ida: continue
+        x, y, rot, r = pos[i]
+        caida = min(1.0, n - i)
+        if caida < 1: y = lerp(y - 320, y, caida * caida)
+        if k_top < luz:
+            piedra_luz(d, g, x, y, r=r, alpha=alpha, rot=rot)
+        else:
+            piedra(d, x, y, r=r, alpha=alpha * min(1, caida * 3), rot=rot, col=gris)
+    return pos, nf
+
+SKY_PIEDRAS = [(560 + (i * 97) % 440, 640 + (i * 53) % 300) for i in range(22)]
+
+def estrellas_de(d, g, t, cx, n_ida, t_idas, seed=3, pos_cielo=SKY_PIEDRAS, off=0):
+    """Dibuja las estrellas que subieron desde la montaña (una por piedra ida)."""
+    pos = _pos_piedras(cx, seed=seed)
+    for k, t0 in enumerate(t_idas):
+        if t < t0: break
+        x0, y0 = pos[max(0, 14 - k)][:2]
+        estrella_sube(d, g, t, t0, x0, y0, *pos_cielo[(k + off) % len(pos_cielo)], dur=1.6, r=9)

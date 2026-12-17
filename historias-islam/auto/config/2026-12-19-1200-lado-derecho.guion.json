@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán duerme sobre el lado derecho?",
+  "Uno se tira en la cama… con el móvil.",
+  "El otro hace el wudu…",
+  "se tumba sobre su lado derecho…",
+  "y dice: Oh Allah, me entrego a Ti.",
+  "Día diez.",
+  "¿Y si esta noche… fuera la última?",
+  "El Profeta, la paz sea con él, dijo: si mueres esa noche, mueres en la fitra.",
+  "Día treinta. Uno se levanta agotado… el otro, en paz.",
+  "La última palabra del día… que sea para Allah.",
+  "¿Cuál es tu última palabra antes de dormir? Escríbela."
+ ],
+ "starts": [
+  0.3,
+  3.46,
+  5.75,
+  7.23,
+  9.33,
+  11.79,
+  13.42,
+  16.87,
+  21.53,
+  25.05,
+  27.96
+ ],
+ "ends": [
+  3.16,
+  5.4,
+  7.03,
+  9.13,
+  11.19,
+  12.42,
+  15.27,
+  21.03,
+  24.59,
+  27.56,
+  30.83
+ ],
+ "duration": 32.43,
+ "sfx": [
+  {
+   "t": 10.23,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 17.07,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 17.220000000000002,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 21.73,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 25.25,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
