@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "¿Sabes por qué Alá perdonó a un hombre… por un perro?",
+  "Mucho calor. Los dos beben agua de un pozo.",
+  "Fuera, un perro come barro… de la sed que tiene.",
+  "Uno lo ve… y sigue su camino.",
+  "El otro piensa: tiene la misma sed que tenía yo.",
+  "Baja otra vez al pozo. Llena su zapato de agua. Y sube con él entre los dientes.",
+  "Nadie le ve. ¿Cuánto vale eso?",
+  "Alá se lo agradeció… y le perdonó.",
+  "Le preguntaron al Profeta, la paz sea con él: ¿hay recompensa por los animales? Y dijo: sí, por todo ser vivo.",
+  "Nada bueno es pequeño para Alá.",
+  "¿Y tú? ¿A qué animal has ayudado?"
+ ],
+ "starts": [
+  0.3,
+  3.06,
+  5.68,
+  8.37,
+  10.22,
+  13.01,
+  17.74,
+  20.59,
+  22.89,
+  28.95,
+  31.02
+ ],
+ "ends": [
+  2.76,
+  5.42,
+  8.07,
+  9.92,
+  12.71,
+  17.24,
+  19.29,
+  22.29,
+  28.6,
+  30.67,
+  32.72
+ ],
+ "duration": 34.32,
+ "sfx": [
+  {
+   "t": 15.61,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 20.69,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 20.84,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 28.09,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 29.15,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

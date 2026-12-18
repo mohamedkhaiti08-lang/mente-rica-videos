@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán… se deja mojar por la lluvia?",
+  "Uno abre el paraguas: ¡qué asco de día!",
+  "El otro se remanga… y deja que la lluvia le toque.",
+  "Día diez. Vuelve a llover. Y la gente le mira raro.",
+  "¿Por qué lo hace?",
+  "Un día llovió, y el Profeta, la paz sea con él, se descubrió un poco para que el agua le mojara.",
+  "Le preguntaron por qué. Y dijo: porque acaba de venir de su Señor.",
+  "Y al ver la lluvia, pedía: oh Alá, que sea una lluvia beneficiosa.",
+  "Día treinta. El otro… cierra el paraguas.",
+  "No es solo agua. Es un regalo recién llegado.",
+  "¿Y tú? Cuando llueva… ¿sacarás la mano?"
+ ],
+ "starts": [
+  0.3,
+  3.49,
+  5.63,
+  8.54,
+  11.33,
+  13.38,
+  18.47,
+  22.28,
+  26.1,
+  28.63,
+  31.39
+ ],
+ "ends": [
+  3.19,
+  5.33,
+  8.19,
+  11.03,
+  12.28,
+  18.17,
+  21.88,
+  25.74,
+  28.23,
+  31.04,
+  33.28
+ ],
+ "duration": 34.88,
+ "sfx": [
+  {
+   "t": 7.33,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 20.169999999999998,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 20.32,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 27.6,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 28.83,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

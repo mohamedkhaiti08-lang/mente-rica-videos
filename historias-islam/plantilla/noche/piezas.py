@@ -72,13 +72,13 @@ def pregunta(d, t, a, b, txt):
         al = 255 * seg(t, a, a + 0.3) * (1 - seg(t, b - 0.3, b)); sc = 1 + 0.05 * math.sin((t - a) * 6)
         spaced(d, txt, W / 2, 560, int(fit(txt, 52, 760) * sc), al)
 
-def fuente(d, t, a, b, lineas, ref):
+def fuente(d, t, a, b, lineas, ref, ref_t=2.6):
     if a <= t < b:
         al = 255 * seg(t, a, a + 0.5) * (1 - seg(t, b - 0.4, b))
         s = min(fit(l, 50, 760) for l in lineas)
         for i, ln in enumerate(lineas):
             spaced(d, ln, W / 2, 330 + 70 * i, s, al * seg(t, a + 0.7 * i, a + 0.7 * i + 0.5))
-        spaced(d, ref, W / 2, 330 + 70 * len(lineas) + 20, 32, al * 0.85 * seg(t, a + 2.6, a + 3.1), bold=False, col=(190, 225, 222))
+        spaced(d, ref, W / 2, 330 + 70 * len(lineas) + 20, 32, al * 0.85 * seg(t, a + ref_t, a + ref_t + 0.5), bold=False, col=(190, 225, 222))
 
 def final(d, t, a, l1, l2, ask_t, ask1, ask2):
     if t >= a:
@@ -2351,9 +2351,9 @@ def cien_gotas(d, g, cx, cy, t, n=100, sep=24, alpha=255, fuera=(), col=(150, 24
     return pos
 
 # ---------------- piezas del 8 dic 2026 (perro que ladra, cascos, notas, farola; puerta del Paraíso, gateo, fuego bajo tierra) ----------------
-def perro(d, x, k=1.0, t=0.0, alpha=255, lado=1, ladra=0.0, col=CREAM, fondo=(24, 30, 38), tumbado=0.0):
+def perro(d, x, k=1.0, t=0.0, alpha=255, lado=1, ladra=0.0, col=CREAM, fondo=(24, 30, 38), tumbado=0.0, cabeza=0.0, lengua=0.0):
     """Perro de trazo con los pies en el suelo. lado=1 mira a la derecha. ladra 0..1 levanta el hocico y abre la boca;
-    tumbado 0..1 lo echa en el suelo (tranquilo). Devuelve (bx, by): punto de la boca."""
+    tumbado 0..1 lo echa en el suelo (tranquilo); cabeza 0..1 baja el hocico al suelo; lengua 0..1 la saca (jadea). Devuelve (bx, by): punto de la boca."""
     if alpha <= 0 or k <= 0: return (x, GY)
     a = int(alpha); c = col + (a,); w = max(3, 9 * k) * S
     X = lambda px: (x + lado * px * k) * S
@@ -2370,11 +2370,14 @@ def perro(d, x, k=1.0, t=0.0, alpha=255, lado=1, ladra=0.0, col=CREAM, fondo=(24
     tw = math.sin(t * (10 if ladra > 0.1 else 3)) * 10   # cola que se mueve
     d.line([(X(-66), Y(by0 + 8)), (X(-86), Y(by0 - 12 + tw * 0.3)), (X(-94 + tw * 0.4), Y(by0 - 30))], fill=c, width=int(w * 0.7), joint="curve")
     lift = 14 * ladra                                     # cuello corto y cabeza (sube al ladrar)
-    hx, hy = 78, by0 - 12 - lift
+    hx, hy = 78 + 8 * cabeza, by0 - 12 - lift + 88 * cabeza
     d.line([(X(50), Y(by0 + 10)), (X(hx - 10), Y(hy + 4))], fill=c, width=int(w * 2.2))
     x0, x1 = sorted([X(hx - 24), X(hx + 22)])
     d.ellipse([x0, Y(hy - 19), x1, Y(hy + 19)], fill=c)
     d.polygon([(X(hx - 20), Y(hy - 10)), (X(hx - 30), Y(hy + 22)), (X(hx - 8), Y(hy + 6))], fill=c)   # oreja caída
+    if lengua > 0:
+        ll = (22 + 5 * math.sin(t * 13)) * lengua
+        d.line([(X(hx + 34), Y(hy + 8)), (X(hx + 38), Y(hy + 10 + ll))], fill=(236, 130, 140, a), width=int(w * 1.1))
     ang = 0.12 + 0.6 * ladra                              # hocico y mandíbula
     d.rounded_rectangle(sorted([X(hx + 6), X(hx + 44)]) and [min(X(hx + 6), X(hx + 44)), Y(hy - 12 - 4 * ladra), max(X(hx + 6), X(hx + 44)), Y(hy + 4 - 4 * ladra)], radius=int(7 * k * S), fill=c)
     d.line([(X(hx + 8), Y(hy + 10)), (X(hx + 8 + 32 * math.cos(ang)), Y(hy + 10 + 32 * math.sin(ang)))], fill=c, width=int(w * 0.9))
@@ -3499,3 +3502,149 @@ def estrellas_de(d, g, t, cx, n_ida, t_idas, seed=3, pos_cielo=SKY_PIEDRAS, off=
         if t < t0: break
         x0, y0 = pos[max(0, 14 - k)][:2]
         estrella_sube(d, g, t, t0, x0, y0, *pos_cielo[(k + off) % len(pos_cielo)], dur=1.6, r=9)
+
+
+# ---------------- 20 dic 2026: lluvia, paraguas, manga que se remanga, agua que cala (Muslim 898) ----------------
+CON_PARAGUAS = dict(P["stand"]); CON_PARAGUAS.update(re=(40, -206), rh=(34, -256))                     # sujeta el mango (mano en x+34, GY-256)
+PALMA = dict(P["stand"]); PALMA.update(re=(46, -226), rh=(102, -246), head=(-4, -302))                 # palma extendida (mano en x+102, GY-246)
+GRIS_LLUVIA = (150, 168, 192)
+
+def paraguas(d, x, y, k=1.0, alpha=255, col=(86, 104, 128), borde=CREAM, r=135, largo=170):
+    """Paraguas: mano en (x, y). k 1 abierto, 0 cerrado. Cúpula de radio r centrada encima de la mano."""
+    if alpha <= 0: return
+    a = int(alpha); top = y - largo; rr = lerp(15, r, k); hh = lerp(150, 88, k); yb = top + hh
+    d.line([(x * S, (top - 12) * S), (x * S, (y + 26) * S)], fill=borde + (a,), width=int(6 * S))
+    d.arc([(x - 20) * S, (y + 14) * S, x * S, (y + 38) * S], 0, 180, fill=borde + (a,), width=int(6 * S))
+    pts = []
+    for i in range(25):
+        u = math.pi + math.pi * i / 24; pts.append((x + rr * math.cos(u), yb + hh * math.sin(u)))
+    n = 4
+    for j in range(n):                                  # borde ondulado
+        for i in range(1, 7):
+            u = i / 6; pts.append((x + rr - 2 * rr * (j + u) / n, yb - 13 * k * math.sin(math.pi * u)))
+    q = [(px * S, py * S) for px, py in pts]
+    d.polygon(q, fill=col + (a,)); d.line(q + [q[0]], fill=borde + (a,), width=int(4 * S), joint="curve")
+    for j in (1, 2, 3):
+        d.line([(x * S, top * S), ((x + rr - 2 * rr * j / n) * S, yb * S)], fill=borde + (int(a * 0.5),), width=int(2 * S))
+
+def banco_nubes(d, t, alpha=255, y=712, luz=0.0, abre=0.0, seed=8):
+    """Banco de nubes de lado a lado. luz 0..1 las aclara; abre 0..1 las separa del centro."""
+    if alpha <= 0: return
+    rnd = random.Random(seed); col = tuple(int(lerp(a, b, luz)) for a, b in zip((58, 66, 82), (150, 214, 214)))
+    for i in range(30):
+        x = -20 + i * 39; r = rnd.uniform(26, 42); yy = y + rnd.uniform(-9, 11) + 4 * math.sin(t * 0.7 + i)
+        x += (1 if x > W / 2 else -1) * 330 * abre * max(0, 1 - abs(x - W / 2) / 620)
+        d.ellipse([(x - r * 1.5) * S, (yy - r) * S, (x + r * 1.5) * S, (yy + r) * S], fill=col + (int(alpha),))
+
+_LLUVIA = [(random.Random(900 + i).uniform(-10, 1090), random.Random(1900 + i).random(), random.Random(2900 + i).uniform(0.85, 1.25)) for i in range(150)]
+def lluvia(d, g, t, k=1.0, luz=0.0, techo=None, y0=735, zona=None):
+    """Lluvia en toda la pantalla. k 0..1 densidad; luz 0..1 la vuelve turquesa. techo(x) -> y donde choca la gota (None = suelo).
+    zona=(x0, x1, k): franja donde las gotas brillan ya."""
+    for i, (x, ph0, sp) in enumerate(_LLUVIA[:int(len(_LLUVIA) * k)]):
+        ph = (t * 1.25 * sp + ph0) % 1.12
+        yt = (techo(x) if techo else None) or GY
+        y = lerp(y0, GY, ph); lz = luz
+        if zona and zona[0] < x < zona[1]: lz = max(lz, zona[2])
+        c = tuple(int(lerp(a, b, lz)) for a, b in zip(GRIS_LLUVIA, (150, 250, 242)))
+        al = int(lerp(195, 235, lz))
+        if y + 24 < yt:
+            d.line([(x * S, y * S), ((x - 4) * S, (y + 26) * S)], fill=c + (al,), width=int(lerp(2.6, 4, lz) * S))
+            if lz > 0.5: g.ellipse([x - 12, y - 4, x + 12, y + 30], fill=c + (int(80 * lz),))
+        elif (y - yt) < 60:                              # salpicadura
+            u = max(0, (y + 24 - yt) / 84)
+            for sg in (-1, 1):
+                px, py = x + sg * 16 * u, yt - 16 * math.sin(math.pi * u) - 2
+                d.ellipse([(px - 3) * S, (py - 3) * S, (px + 3) * S, (py + 3) * S], fill=c + (int(al * (1 - u)),))
+
+def manga(d, x, p, k, alpha=255, col=(70, 84, 98), borde=CREAM):
+    """Manga de la ropa en el brazo derecho: k 0 = hasta la muñeca, k 1 = remangada hasta el codo."""
+    nx, ny = p["neck"]; ex, ey = p["re"]; hx, hy = p["rh"]
+    qx, qy = lerp(hx, ex, 0.12 + 0.88 * k), lerp(hy, ey, 0.12 + 0.88 * k)
+    pts = [((x + a) * S, (GY + b) * S) for a, b in ((nx + 8, ny + 6), (ex, ey), (qx, qy))]
+    d.line(pts, fill=borde + (int(alpha),), width=int(29 * S), joint="curve"); d.line(pts, fill=col + (int(alpha),), width=int(23 * S), joint="curve")
+    d.ellipse([pts[-1][0] - (12 + 4 * k) * S, pts[-1][1] - (12 + 4 * k) * S, pts[-1][0] + (12 + 4 * k) * S, pts[-1][1] + (12 + 4 * k) * S], fill=col + (int(alpha),), outline=borde + (int(alpha),), width=int(3 * S))
+
+def agua_cala(d, g, k, t, luz=0.0, seed=6, n=15, prof=400, x0=50, x1=1030):
+    """El agua de la lluvia cala en la tierra: hilos que bajan (k 0..1) con gotas que los recorren. luz 0..1."""
+    if k <= 0: return
+    rnd = random.Random(seed); c = tuple(int(lerp(a, b, luz)) for a, b in zip((70, 88, 112), (120, 240, 232)))
+    for i in range(n):
+        bx = lerp(x0, x1, i / (n - 1)) + rnd.uniform(-16, 16); L = prof * rnd.uniform(0.45, 1.0); f = rnd.uniform(0, 6.28)
+        kk = min(1, k * rnd.uniform(1.0, 1.5)); m = 14
+        pt = lambda u: (bx + 12 * math.sin(u * 7 + f) * u + 5 * math.sin(u * 17 + f), GY + 6 + L * u)
+        d.line([(pt(kk * j / m)[0] * S, pt(kk * j / m)[1] * S) for j in range(m + 1)], fill=c + (int(lerp(150, 215, luz)),), width=int(3 * S), joint="curve")
+        u = (t * 0.35 + rnd.random()) % 1
+        if u < kk:
+            px, py = pt(u); r = 5
+            d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=c + (255,))
+            if luz > 0: g.ellipse([px - 20, py - 20, px + 20, py + 20], fill=c + (int(130 * luz),))
+
+# ---------------- 20 dic 2026: pozo en sección, zapato con agua, trepar (Bujari 2363) ----------------
+BEBE_POZO = dict(P["stand"]); BEBE_POZO.update(le=(24, -214), lh=(30, -268), re=(44, -212), rh=(40, -266), head=(2, -302))   # bebe con las manos juntas
+DA_AGUA = dict(head=(50, -226), neck=(36, -192), hip=(-14, -112), le=(62, -146), lh=(98, -104), re=(70, -142), rh=(106, -100),
+               lk=(10, -58), lf=(-26, 0), rk=(34, -62), rf=(22, 0))            # inclinado, ofrece algo con las dos manos (manos en x+102, GY-102)
+ZAPATO = (176, 130, 86)
+
+def trepa_pose(ph):
+    """Trepar por la pared del pozo (ph en radianes): brazos y piernas alternos."""
+    s = math.sin(ph); p = dict(P["stand"])
+    p.update(head=(0, -296), neck=(0, -258), le=(-44, -270 - 18 * s), lh=(-58, -322 - 34 * s), re=(44, -270 + 18 * s), rh=(58, -322 + 34 * s),
+             lk=(-38, -84 + 20 * s), lf=(-54, -22 + 26 * s), rk=(38, -84 - 20 * s), rf=(54, -22 - 26 * s))
+    return p
+
+def pozo_fondo(d, g, x, t, w=170, yb=1610, agua=0.12, luz=0.0, alpha=255, col=CREAM):
+    """Interior del pozo bajo el suelo (dibujar ANTES de la figura). agua 0..1 altura del agua; luz 0..1 la enciende. Devuelve y del agua."""
+    a = int(alpha); x0, x1 = x - w / 2, x + w / 2
+    d.rectangle([x0 * S, GY * S, x1 * S, yb * S], fill=(16, 24, 34, a))
+    for j in range(1, int((yb - GY) / 44) + 1):          # piedras de la pared
+        yy = GY + j * 44
+        for xa, sg in ((x0, -1), (x1, 1)):
+            o = 10 if j % 2 else 0
+            d.rounded_rectangle([min(xa, xa + sg * (26 + o)) * S, (yy - 40) * S, max(xa, xa + sg * (26 + o)) * S, (yy - 4) * S], radius=int(7 * S), fill=(34, 38, 46, a), outline=col + (int(a * 0.55),), width=int(2 * S))
+    ya = lerp(yb - 6, GY - 40, agua)
+    ca = tuple(int(lerp(p_, q_, luz)) for p_, q_ in zip((60, 130, 160), (130, 245, 236)))
+    pts = [(x0 + (x1 - x0) * i / 16, ya + 4 * math.sin(t * 3 + i * 0.9)) for i in range(17)]
+    d.polygon([(px * S, py * S) for px, py in pts] + [(x1 * S, yb * S), (x0 * S, yb * S)], fill=ca + (int(a * 0.85),))
+    d.line([(px * S, py * S) for px, py in pts], fill=(210, 250, 248, a), width=int(4 * S))
+    g.rectangle([x0, ya - 10, x1, yb], fill=ca + (int(lerp(60, 190, luz)),))
+    d.line([(x0 * S, GY * S), (x0 * S, yb * S), (x1 * S, yb * S), (x1 * S, GY * S)], fill=col + (a,), width=int(5 * S), joint="curve")
+    return ya
+
+def pozo_brocal(d, x, w=170, h=70, alpha=255, col=CREAM, fondo=(34, 38, 46)):
+    """Brocal de piedra del pozo sobre el suelo (dibujar DESPUÉS de la figura que está dentro)."""
+    a = int(alpha); x0, x1 = x - w / 2 - 14, x + w / 2 + 14
+    for j in range(2):
+        yy = GY - h + j * h / 2; n = 4; o = 0.5 if j else 0
+        d.rectangle([x0 * S, yy * S, x1 * S, (yy + h / 2) * S], fill=fondo + (a,), outline=col + (a,), width=int(4 * S))
+        for i in range(1, n + 1):
+            xx = x0 + (x1 - x0) * (i - o) / n
+            if x0 < xx < x1: d.line([(xx * S, yy * S), (xx * S, (yy + h / 2) * S)], fill=col + (a,), width=int(3 * S))
+    d.rounded_rectangle([(x0 - 8) * S, (GY - h - 12) * S, (x1 + 8) * S, (GY - h + 4) * S], radius=int(6 * S), fill=col + (a,))
+
+def zapato(d, g, x, y, k=1.0, agua=0.0, brillo=0.0, rot=0.0, alpha=255, lado=1, t=0.0, col=ZAPATO):
+    """Zapato de cuero de perfil, centro (x, y), puntera hacia lado. agua 0..1 lo llena; brillo 0..1."""
+    if alpha <= 0: return
+    a = int(alpha); cr, sr = math.cos(rot), math.sin(rot)
+    tr = lambda px, py: ((x + lado * (px * cr - py * sr) * k) * S, (y + (px * sr + py * cr) * k) * S)
+    if agua > 0:
+        d.polygon([tr(-32, -18), tr(-30, -18 - 10 * agua), tr(0, -20 - 10 * agua), tr(4, -16)], fill=(150, 240, 240, a))
+    cuerpo = [(-34, -20), (4, -18), (14, -4), (36, 2), (44, 12), (42, 20), (-36, 20), (-38, 0)]
+    q = [tr(*p_) for p_ in cuerpo]
+    d.polygon(q, fill=col + (a,)); d.line(q + [q[0]], fill=CREAM + (a,), width=int(3.5 * k * S), joint="curve")
+    d.line([tr(-38, 23), tr(44, 23)], fill=(90, 62, 44, a), width=int(7 * k * S))
+    for i in range(2): d.line([tr(8 + 8 * i, -8 + 4 * i), tr(0 + 8 * i, -2 + 4 * i)], fill=CREAM + (a,), width=int(3 * k * S))
+    if brillo > 0: g.ellipse([x - 75 * k, y - 65 * k, x + 75 * k, y + 60 * k], fill=(250, 220, 140, int(170 * brillo * a / 255)))
+
+def columna_luz(d, g, x, k, t, w=150, y0=GY - 70, y1=250, col=(140, 245, 238), seed=4):
+    """Columna de luz que sale del pozo hacia el cielo (k 0..1) con gotas que suben."""
+    if k <= 0: return
+    yt = lerp(y0, y1, k)
+    n = 40
+    for i in range(n):                                   # se va apagando hacia arriba
+        u0, u1 = i / n, (i + 1) / n; f = (1 - u0) ** 1.2; a0, a1 = w / 2 * (1 - 0.36 * u0), w / 2 * (1 - 0.36 * u1); ya_, yb_ = lerp(y0, yt, u0), lerp(y0, yt, u1)
+        d.rectangle([(x - a1) * S, yb_ * S, (x + a1) * S, max(yb_ * S, ya_ * S - 1)], fill=col + (int(60 * k * f),))
+        g.polygon([(x - a0, ya_), (x + a0, ya_), (x + a1, yb_), (x - a1, yb_)], fill=col + (int(120 * k * f),))
+    rnd = random.Random(seed)
+    for i in range(22):
+        ph = (t * rnd.uniform(0.25, 0.45) + rnd.random()) % 1; px = x + rnd.uniform(-0.4, 0.4) * w * (1 - 0.3 * ph); py = lerp(y0, yt, ph); r = rnd.uniform(3, 7)
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=(214, 255, 250, int(230 * k * math.sin(math.pi * ph))))

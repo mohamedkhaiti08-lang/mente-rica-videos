@@ -30,3 +30,4 @@ Variantes permitidas para no repetir siempre lo mismo: un solo personaje que cam
 - Voz: `audio.py` con un guion.json como `ejemplo_guion.json` (lines + starts + duration + sfx). Voz em_alex, frases cortas, pausas largas (estilo calmado). Sin música. Une con ffmpeg: `-c:v copy -c:a aac -b:a 128k -shortest`.
 - 1080x1920, 30 fps, 25-35 s (regla: 35 s como máximo).
 - Zona segura: nada de texto importante en los 300 px de abajo ni en los 150 px de la derecha (la tierra de abajo es decorativa).
+- Pronunciación: en las frases de la VOZ escribe "Alá" (Kokoro lo lee /alˈa/; "Allah" lo lee "aʎa"). En pantalla y en los textos de publicación, siempre "Allah".
