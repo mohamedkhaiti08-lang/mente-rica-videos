@@ -1,0 +1,80 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán… no se sienta entre el sol y la sombra?",
+  "Los dos descansan a la sombra. Pero el sol… se mueve.",
+  "Uno se queda: medio cuerpo al sol, medio a la sombra.",
+  "El otro se levanta… y se cambia de sitio.",
+  "Día diez. Otra vez igual.",
+  "¿Y qué más da?",
+  "El Profeta, la paz sea con él, dijo: si la sombra se te va, y quedas a medias… levántate.",
+  "Y prohibió sentarse ahí. ¿Por qué? Es el asiento del shaitán.",
+  "Día treinta. Ahora se levantan los dos.",
+  "Hasta el sitio donde te sientas… importa.",
+  "¿Lo sabías? Dime: sí o no."
+ ],
+ "starts": [
+  0.3,
+  3.84,
+  7.08,
+  10.14,
+  12.76,
+  14.53,
+  16.48,
+  21.85,
+  25.83,
+  28.6,
+  31.22
+ ],
+ "ends": [
+  3.49,
+  6.73,
+  9.74,
+  12.31,
+  14.18,
+  15.38,
+  21.34,
+  24.94,
+  28.0,
+  30.82,
+  32.6
+ ],
+ "duration": 34.2,
+ "sfx": [
+  {
+   "t": 11.74,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 23.950000000000003,
+   "f": 110,
+   "dur": 2.2,
+   "v": 0.16
+  },
+  {
+   "t": 23.950000000000003,
+   "f": 165,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 27.729999999999997,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 27.88,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 28.8,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  }
+ ]
+}

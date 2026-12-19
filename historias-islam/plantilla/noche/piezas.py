@@ -3648,3 +3648,129 @@ def columna_luz(d, g, x, k, t, w=150, y0=GY - 70, y1=250, col=(140, 245, 238), s
     for i in range(22):
         ph = (t * rnd.uniform(0.25, 0.45) + rnd.random()) % 1; px = x + rnd.uniform(-0.4, 0.4) * w * (1 - 0.3 * ph); py = lerp(y0, yt, ph); r = rnd.uniform(3, 7)
         d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=(214, 255, 250, int(230 * k * math.sin(math.pi * ph))))
+
+# ---------------- 21 dic 2026: sol y sombra que se mueve, figura partida, asiento de humo (Abu Dawud 4821 · Ahmad 15421) ----------------
+SENT_REPOSO = _sent(); SENT_REPOSO.update(re=(40, -108), rh=(66, -58))                            # sentado, manos en las rodillas
+SOL_COL, FRESCO = (255, 214, 140), (126, 158, 186)
+
+def aire_sol(du, k, sombras=(), top=780, col=(255, 190, 96)):
+    """Aire soleado (capa under): resplandor cálido sobre el suelo de lado a lado, MENOS las zonas de sombra.
+    sombras: lista de (xa0, xa1, ya, xs0, xs1): tramo bajo la copa (a la altura ya) y tramo en el suelo."""
+    if k <= 0: return
+    n = 60
+    for i in range(n):
+        y0, y1 = lerp(top, GY, i / n), lerp(top, GY, (i + 1) / n); a = int(118 * k * ((i + 1) / n) ** 1.3)
+        du.rectangle([0, y0 * S, W * S, y1 * S - 1], fill=col + (a,))
+    for xa0, xa1, ya, xs0, xs1 in sombras:
+        du.polygon([(xa0 * S, ya * S), (xa1 * S, ya * S), (xs1 * S, GY * S), (xs0 * S, GY * S)], fill=(12, 34, 50, int(235 * k)))
+
+def suelo_sol(d, g, k, sombras=(), col=SOL_COL):
+    """La línea del suelo dorada donde da el sol y azul donde hay sombra."""
+    if k <= 0: return
+    d.line([(0, GY * S), (W * S, GY * S)], fill=col + (int(255 * k),), width=int(7 * S))
+    for *_, xs0, xs1 in sombras:
+        d.line([(xs0 * S, GY * S), (xs1 * S, GY * S)], fill=(52, 92, 118, 255), width=int(9 * S))
+
+def figura_partida(fg, x, p, xb, col_izq=FRESCO, col_der=SOL_COL, k=1.0, alpha=255):
+    """Figura partida en dos por una línea vertical en xb: a la izquierda en sombra, a la derecha al sol."""
+    for lado, c in ((0, col_izq), (1, col_der)):
+        lay = Image.new("RGBA", fg.size, (0, 0, 0, 0)); N.figure(ImageDraw.Draw(lay), x, p, col=tuple(int(lerp(q, r, k)) for q, r in zip(CREAM, c)), alpha=int(alpha))
+        xc = int(max(0, min(W, xb)) * S)
+        box = (0, 0, xc, H * S) if lado == 0 else (xc, 0, W * S, H * S)
+        if box[2] > box[0]: fg.alpha_composite(lay.crop(box), (box[0], 0))
+
+def linea_limite(d, g, x, k, t, top=GY - 250):
+    """Línea de puntos que marca el límite entre sol y sombra."""
+    if k <= 0: return
+    y = GY - 4 - (t * 30) % 22
+    while y > top:
+        d.line([(x * S, y * S), (x * S, (y - 10) * S)], fill=(255, 240, 205, int(230 * k)), width=int(4 * S)); y -= 22
+
+def asiento_humo(d, x, k, t, alpha=235, col=(84, 74, 104), h=300, w=150):
+    """Trono de humo que sube del suelo detrás de alguien sentado (k 0..1): respaldo, brazos y volutas. Capa over/under."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha * min(1, k * 1.5)); hh = h * k
+    for i in range(26):                                  # respaldo
+        u = i / 25; yy = GY - hh * u; ww = w / 2 * (1 - 0.15 * u) + 7 * math.sin(t * 2 + i * 0.8); r = 17
+        d.ellipse([(x - ww - r) * S, (yy - r) * S, (x - ww + r) * S, (yy + r) * S], fill=col + (a,))
+        d.ellipse([(x + ww - r) * S, (yy - r) * S, (x + ww + r) * S, (yy + r) * S], fill=col + (a,))
+    d.rectangle([(x - w / 2) * S, (GY - hh) * S, (x + w / 2) * S, GY * S], fill=tuple(int(c * 0.62) for c in col) + (int(a * 0.72),))
+    for sg in (-1, 0, 1):                                # tres puntas arriba
+        px = x + sg * w * 0.42; L = (64 if sg == 0 else 46) * k
+        d.polygon([((px - 24) * S, (GY - hh + 8) * S), ((px + 24) * S, (GY - hh + 8) * S), ((px + 6 * math.sin(t * 2 + sg)) * S, (GY - hh - L) * S)], fill=col + (a,))
+
+# ---------------- 21 dic 2026: mar entre dos orillas, tronco con carta, barca de vela (Bujari 2291) ----------------
+MADERA, MADERA_O = (164, 116, 74), (96, 64, 40)
+LLEVA = dict(P["stand"]); LLEVA.update(le=(20, -206), lh=(62, -176), re=(34, -198), rh=(84, -180))   # sujeta algo delante con las dos manos (x+74, GY-180)
+
+def ola_y(x, t, amp=6.0):
+    """Altura de la superficie del mar (para que floten cosas)."""
+    return GY + 14 + amp * math.sin(x / 62 + t * 1.5) + amp * 0.5 * math.sin(x / 27 - t * 2.1)
+
+def mar_orillas(d, g, x0, x1, t, amp=6.0, prof=430, luz=0.0, col=(16, 58, 74)):
+    """Mar en sección entre dos orillas (x0, x1), con el fondo en cuenco bajo el suelo. amp = oleaje; luz 0..1 lo enciende."""
+    n = 60; xs = [x0 + (x1 - x0) * i / n for i in range(n + 1)]
+    def w_(x): return min(1.0, (x - x0) / 40, (x1 - x) / 40)
+    top = [(x, lerp(GY, ola_y(x, t, amp), max(0, w_(x)))) for x in xs]
+    fondo = [(x, GY + prof * (1 - abs(2 * (x - x0) / (x1 - x0) - 1) ** 2.6) + 8 * math.sin(x / 33)) for x in xs]
+    c = tuple(int(lerp(a, b, luz)) for a, b in zip(col, (26, 128, 138)))
+    d.polygon([(x * S, (GY - 4) * S) for x in (x0, x1)] + [(x * S, y * S) for x, y in fondo[::-1]], fill=(0, 0, 0, 0))
+    d.polygon([(x * S, y * S) for x, y in top + fondo[::-1]], fill=c + (255,))
+    for k in range(1, 8):
+        y = GY + 14 + k * 54; pts = [(x * S, (y + 6 * math.sin(x / 40 + t * 1.1 + k)) * S) for (x, yf) in fondo if yf > y + 16]
+        if len(pts) > 2: d.line(pts, fill=(96, 200, 205, 80 - 6 * k), width=int(2 * S))
+    d.line([(x * S, y * S) for x, y in fondo], fill=(120, 118, 112, 230), width=int(4 * S), joint="curve")
+    d.line([(x * S, y * S) for x, y in top], fill=(170, 240, 240, 255), width=int(5 * S), joint="curve")
+    if luz > 0: g.rectangle([x0 + 30, GY + 10, x1 - 30, GY + prof * 0.7], fill=(60, 220, 215, int(90 * luz)))
+
+def tronco(d, g, x, y, rot=0.0, k=1.0, brillo=0.0, abre=0.0, sello=1.0, alpha=255, L=128, r=21):
+    """Tronco corto (x, y centro). abre 0..1 separa la mitad de arriba y deja ver luz dentro; sello 0..1 = tapa puesta."""
+    if alpha <= 0: return
+    a = int(alpha); cr, sr = math.cos(rot), math.sin(rot)
+    q = lambda u, v: ((x + (u * cr - v * sr) * k) * S, (y + (u * sr + v * cr) * k) * S)
+    if brillo > 0: g.ellipse([x - 110 * k, y - 80 * k, x + 110 * k, y + 80 * k], fill=(250, 215, 130, int(190 * brillo * a / 255)))
+    def media(v0, v1, dy):
+        d.polygon([q(-L / 2, v0 + dy), q(L / 2, v0 + dy), q(L / 2, v1 + dy), q(-L / 2, v1 + dy)], fill=MADERA + (a,), outline=CREAM + (a,), width=int(3 * S))
+        for u, w in ((-38, 30), (4, 40), (-10, 22)): 
+            vv = lerp(v0, v1, 0.3 if w == 30 else 0.7) + dy
+            d.line([q(u, vv), q(u + w, vv)], fill=MADERA_O + (a,), width=int(3 * k * S))
+    if abre > 0:
+        media(0, r, 6 * abre); media(-r, 0, -46 * abre)
+        d.polygon([q(-L / 2 + 12, -2 + 4 * abre), q(L / 2 - 12, -2 + 4 * abre), q(L / 2 - 12, -2 - 40 * abre), q(-L / 2 + 12, -2 - 40 * abre)], fill=(255, 232, 165, int(a * 0.55 * abre)))
+    else:
+        media(-r, r, 0)
+        cx_, cy_ = q(L / 2, 0); rr = r * k * S
+        d.ellipse([cx_ - rr * 0.5, cy_ - rr, cx_ + rr * 0.5, cy_ + rr], fill=(206, 162, 112, a), outline=CREAM + (a,), width=int(3 * S))
+        d.ellipse([cx_ - rr * 0.22, cy_ - rr * 0.45, cx_ + rr * 0.22, cy_ + rr * 0.45], outline=MADERA_O + (a,), width=int(2 * S))
+        if sello > 0: d.polygon([q(-18, -r), q(18, -r), q(14, -r + 13), q(-14, -r + 13)], fill=GOLD + (int(a * sello),))
+
+def carta(d, g, x, y, k=1.0, rot=0.0, alpha=255):
+    """Carta doblada con líneas de texto."""
+    if alpha <= 0: return
+    a = int(alpha); cr, sr = math.cos(rot), math.sin(rot)
+    q = lambda u, v: ((x + (u * cr - v * sr) * k) * S, (y + (u * sr + v * cr) * k) * S)
+    d.polygon([q(-24, -17), q(24, -17), q(24, 17), q(-24, 17)], fill=PAPEL + (a,), outline=MADERA_O + (a,), width=int(2 * S))
+    for v in (-8, 0, 8): d.line([q(-16, v), q(16 if v < 8 else 4, v)], fill=MADERA_O + (a,), width=int(3 * k * S))
+    g.ellipse([x - 45 * k, y - 40 * k, x + 45 * k, y + 40 * k], fill=(250, 230, 170, int(90 * a / 255)))
+
+def barca(d, g, x, y, rot=0.0, k=1.0, alpha=255, lado=1, col=CREAM, t=0.0):
+    """Barca de vela vista de lado; (x, y) = línea de flotación."""
+    if alpha <= 0: return
+    a = int(alpha); cr, sr = math.cos(rot), math.sin(rot)
+    q = lambda u, v: ((x + (lado * u * cr - v * sr) * k) * S, (y + (lado * u * sr + v * cr) * k) * S)
+    casco = [q(-92, -26), q(96, -26), q(66, 22), q(-66, 22)]
+    d.polygon(casco, fill=MADERA + (a,)); d.line(casco + [casco[0]], fill=col + (a,), width=int(5 * S), joint="curve")
+    d.line([q(4, -26), q(4, -236)], fill=col + (a,), width=int(7 * S))
+    b = 16 + 6 * math.sin(t * 1.7)
+    d.polygon([q(12, -228), q(50 + b, -150), q(76, -56), q(12, -56)], fill=(214, 216, 210, a)); d.polygon([q(-4, -200), q(-50, -60), q(-4, -60)], fill=(176, 186, 188, a))
+
+def corriente_luz(d, g, x0, x1, t, k, y=GY + 120, col=(130, 245, 238)):
+    """Corriente de luz bajo el agua que lleva algo de x0 a x1 (k 0..1 intensidad)."""
+    if k <= 0: return
+    for j in range(3):
+        pts = [((lerp(x0, x1, i / 40)) * S, (y + j * 34 + 13 * math.sin(i / 4 - t * 3 + j)) * S) for i in range(41)]
+        d.line(pts, fill=col + (int((190 - 45 * j) * k),), width=int((7 - 2 * j) * S), joint="curve")
+        for m in range(5):
+            u = (t * 0.28 + m / 5 + j * 0.07) % 1; px = lerp(x0, x1, u); py = y + j * 34 + 13 * math.sin(u * 10 - t * 3 + j); r = 7
+            d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=(225, 255, 250, int(240 * k * math.sin(math.pi * u))))
+    g.rectangle([min(x0, x1), y - 20, max(x0, x1), y + 90], fill=col + (int(80 * k),))

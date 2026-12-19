@@ -1,0 +1,80 @@
+{
+ "lines": [
+  "¿Sabes por qué un hombre… lanzó un tronco al mar?",
+  "Le prestaron dinero. ¿El testigo? Solo Alá.",
+  "Y se fue lejos, al otro lado del mar.",
+  "Llega el día de devolverlo. Y no hay ni un barco.",
+  "Entonces abre un tronco, mete lo que debe y una carta… y lo lanza al mar.",
+  "¿Llegará?",
+  "En la otra orilla, el otro espera un barco. Solo ve un tronco.",
+  "Se lo lleva para leña. Lo abre… y ahí está todo.",
+  "Cuando por fin se ven, le dice: Alá ya lo hizo llegar por ti.",
+  "Cumple tu palabra. Y confía.",
+  "¿Y tú? ¿Lo habrías lanzado?"
+ ],
+ "starts": [
+  0.3,
+  3.01,
+  5.61,
+  8.1,
+  10.91,
+  15.19,
+  17.24,
+  20.83,
+  23.99,
+  27.91,
+  29.95
+ ],
+ "ends": [
+  2.71,
+  5.3,
+  7.75,
+  10.56,
+  14.79,
+  15.74,
+  20.48,
+  23.39,
+  27.3,
+  29.55,
+  31.37
+ ],
+ "duration": 32.97,
+ "sfx": [
+  {
+   "t": 14.91,
+   "f": 330,
+   "dur": 1.2,
+   "v": 0.08
+  },
+  {
+   "t": 16.09,
+   "f": 110,
+   "dur": 2.0,
+   "v": 0.12
+  },
+  {
+   "t": 22.729999999999997,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 22.88,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 25.79,
+   "f": 1320,
+   "dur": 1.4,
+   "v": 0.05
+  },
+  {
+   "t": 28.11,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
