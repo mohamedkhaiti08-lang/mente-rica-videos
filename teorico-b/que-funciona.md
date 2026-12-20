@@ -62,7 +62,17 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 19/12/2026 (22:40, Aprender + programar): 19/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 20/12 → 20/12: mezcla 10:00 (peaton NO · amarilla_disc NO · r302_izq SÍ trampa; de día) + giro 18:00 (r303_izq NO · r303_der SÍ trampa · r101_izq NO = trío del mejor giro de la ventana, 10/12 = 2.192, 10 días después, con otra ciudad y al ATARDECER). Próxima ejecución: 21/12 prioridad + aparcar.
 
-## 3D: pistas (19/12/2026) — Metricool, TikTok 5/12-18/12 (28 vídeos; el 19/12 aún sin datos)
+- 20/12/2026 (22:40, Aprender + programar): 20/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 21/12 → 21/12: prioridad 10:00 (ambulancia NO · sem_verde SÍ trampa · ceda_mio NO; ATARDECER otra vez, para ver si se repite el 1.003 del 19/12) + aparcar 18:00 (amarilla_cont NO · r308_parar SÍ trampa · zigzag NO; 1er aparcar al ATARDECER, orden NO · SÍ · NO del mejor aparcar de la ventana, 834). Próxima ejecución: 22/12 mezcla + giro.
+
+## 3D: pistas (20/12/2026) — Metricool, TikTok 6/12-19/12 (28 vídeos; el 20/12 aún sin datos)
+- Media 3D: **785**; mediana 723. Por TEMA (7 cada uno): **giro 1.004** (mediana 810), mezcla 803 (mediana 728), aparcar 676 (mediana 725), prioridad 655 (mediana 681). Ningún tema ni situación llega al doble de la media → rotación 1:1:1:1.
+- Mejor de la ventana: giro 10/12 18:00 (r303_izq NO · r303_der SÍ · r101_izq NO) = **2.193** / 106 likes / 3 compartidos. Le siguen mezcla 6/12 (1.580) y giro 8/12 (1.174).
+- **Pista ATARDECER**: la prioridad del 19/12 10:00 al atardecer (ambulancia NO · izq_sin SÍ · stop_mio NO) = **1.003 / 80 likes** en ~1,5 días → la MEJOR prioridad de todas (las otras 6: 242-957) y 8 % de likes. El 1er atardecer (giro 18/12) = 810, por encima de la mediana de giro. Los 2 atardeceres van por encima de su tema; el aparcar de día del 19/12 18:00 (paso_cebra · vado · r308_parar) = 651 / 12 likes en ~1 día, flojo. Son 2 vídeos: pista, no regla. 21/12: prioridad otra vez al atardecer y 1er aparcar al atardecer.
+- Ambulancia de apertura: 19/12 (1.003) y 11/12 18:00 (623, día del experimento de hora). Se repite de apertura el 21/12 con otro trío.
+- Hora: 10:00 = 724 (14) vs 18:00 = 845 (14), mezclada con el tema. Se mantiene prioridad/mezcla 10:00, giro/aparcar 18:00.
+- Duración 32-36 s, sin diferencia. Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+## (anterior) 3D: pistas (19/12/2026) — Metricool, TikTok 5/12-18/12 (28 vídeos; el 19/12 aún sin datos)
 - Media 3D: **788**; mediana 727. Por TEMA (7 cada uno): **giro 998** (mediana 772), mezcla 801 (mediana 728), aparcar 729 (mediana 742), **prioridad 624** (mediana 681). Ningún tema ni situación llega al doble de la media → rotación 1:1:1:1.
 - Mejor de la ventana: giro 10/12 18:00 (r303_izq NO · r303_der SÍ · r101_izq NO) = **2.192** / 105 likes / 2 com. / 3 compartidos. Le siguen mezcla 6/12 (1.580) y giro 8/12 (1.169).
 - **Recuperación tras el bajón del 15-17/12**: los 3 últimos vídeos con datos vuelven al nivel normal: aparcar 17/12 = 766, mezcla 18/12 = 774 y giro 18/12 = 772 (los 2 del 18/12 en ~1 día). Los 5 del bajón no remontan (242, 370, 350, 395, 376). El bajón afectó a vídeos seguidos de los 4 temas → pista de menor reparto de TikTok esos días, no de un tema o patrón concreto.
