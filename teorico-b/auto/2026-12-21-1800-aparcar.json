@@ -1,0 +1,66 @@
+{
+ "seed": 202612212,
+ "hora": "tarde",
+ "tema": "aparcar",
+ "tipos": [
+  "amarilla_cont",
+  "r308_parar",
+  "zigzag"
+ ],
+ "intro": "Tres sitios libres. ¿En cuáles puedes aparcar?",
+ "final": "¿Cuántas has acertado? Pon tu número abajo.",
+ "dur": 32.67,
+ "cruces": [
+  {
+   "tipo": "amarilla_cont",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Sitio uno. Hay un hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Con amarilla continua no puedes ni parar.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.414125,
+   "R": 8.414125,
+   "tr": 8.514125,
+   "E": 11.352958333333333,
+   "L": 9.614125
+  },
+  {
+   "tipo": "r308_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "R-308: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. Solo vas a parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "Sí. Una sola raya: prohibido estacionar, pero parar sí.",
+   "T0": 11.814124999999999,
+   "tq": 12.014124999999998,
+   "C": 14.127916666666666,
+   "R": 17.127916666666664,
+   "tr": 17.227916666666665,
+   "E": 20.71483333333333,
+   "L": 18.327916666666663
+  },
+  {
+   "tipo": "zigzag",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "ZIGZAG AMARILLO: PROHIBIDO ESTACIONAR",
+   "q": "Sitio tres. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Zigzag amarillo: prohibido aparcar.",
+   "T0": 20.814833333333333,
+   "tq": 21.014833333333332,
+   "C": 23.553291666666663,
+   "R": 26.553291666666663,
+   "tr": 26.653291666666664,
+   "E": 29.26745833333333,
+   "L": 27.753291666666662
+  }
+ ]
+}
