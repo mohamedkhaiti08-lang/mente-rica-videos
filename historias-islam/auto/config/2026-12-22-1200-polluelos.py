@@ -3,7 +3,7 @@
 # Metáfora: un HILO DE LUZ une a la madre con sus crías; si te las llevas, se estira y tiembla. Giro: el niño las devuelve y la etiqueta cambia a «LOS DEVUELVE».
 # Nunca se representa al Profeta (la paz sea con él): solo texto y el pájaro.
 # Objetos nuevos (piezas.py): ave_madre, polluelo, caja_carton.
-# Uso: python3 2026-12-22-1800-polluelos.py salida.mp4 [t1 t2 ...]   (NOVOZ=1 reutiliza el guion)
+# Uso: python3 2026-12-22-1200-polluelos.py salida.mp4 [t1 t2 ...]   (NOVOZ=1 reutiliza el guion)
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "plantilla", "noche"))
@@ -25,7 +25,7 @@ LINES = ["¿Sabes por qué un musulmán devuelve los polluelos al nido?",
 PAUSAS = [0.3, 0.3, 0.5, 0.5, 0.9, 1.2, 0.35, 0.6, 2.0, 0.5, 1.1]
 def SFX(s): return [dict(t=s[4] + 2.6, f=220, dur=1.8, v=0.1), dict(t=s[5] + 1.6, f=110, dur=1.8, v=0.12), dict(t=s[7] + 2.0, f=880, dur=1.4, v=0.05),
                     dict(t=s[8] + 2.2, f=660, dur=2.0, v=0.08), dict(t=s[8] + 2.35, f=990, dur=2.0, v=0.06), dict(t=s[9] + 0.2, f=1320, dur=1.2, v=0.05)]
-GUION = os.path.join(HERE, "2026-12-22-1800-polluelos.guion.json")
+GUION = os.path.join(HERE, "2026-12-22-1200-polluelos.guion.json")
 if os.environ.get("NOVOZ"):
     g_ = json.load(open(GUION)); starts, ends, DUR = g_["starts"], g_["ends"], g_["duration"]
 else:

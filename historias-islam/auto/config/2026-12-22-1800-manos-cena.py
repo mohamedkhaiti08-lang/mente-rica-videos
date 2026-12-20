@@ -2,7 +2,7 @@
 # Apuesta segura: casa + noche + lo que no se ve + gesto de la sunnah con algo cotidiano (línea de «la vela» y «las manos»).
 # Una LUPA enseña la mano manchada. Al dormir, el OLOR baja por la tierra y una columna de hormigas lo huele: día 10 se acercan, día 30 suben.
 # Objetos nuevos (piezas.py): mano_lupa, hormiguita, camino, olor, MUESTRA, CUELGA.
-# Uso: python3 2026-12-22-1200-manos-cena.py salida.mp4 [t1 t2 ...]   (NOVOZ=1 reutiliza el guion)
+# Uso: python3 2026-12-22-1800-manos-cena.py salida.mp4 [t1 t2 ...]   (NOVOZ=1 reutiliza el guion)
 import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "plantilla", "noche"))
@@ -11,25 +11,22 @@ from noche import S, W, GY, CREAM, GOLD, seg, lerp, P, figure, spaced
 
 OUT = sys.argv[1]; TMP = os.path.splitext(OUT)[0]
 LINES = ["¿Sabes por qué un musulmán se lava las manos antes de dormir?",
-         "Los dos acaban de cenar.",
-         "Uno se tira en la cama, con las manos sucias.",
-         "El otro se levanta… y se las lava.",
-         "Día diez. No pasa nada.",
-         "¿Seguro?",
-         "Día treinta. A oscuras… algo sigue el olor.",
+         "Uno se acuesta con las manos sucias.",
+         "El otro se las lava.",
+         "Día diez. No pasa nada… ¿seguro?",
+         "Día treinta. Algo sigue el olor.",
          "El Profeta, la paz sea con él, dijo: quien duerme con grasa en la mano, sin lavarla, y le pasa algo… que solo se culpe a sí mismo.",
-         "Lo dijo hace mil cuatrocientos años.",
          "Un poco de agua. Y una noche en paz.",
          "¿Y tú? ¿Te las lavas siempre?"]
-PAUSAS = [0.3, 0.3, 0.45, 0.9, 0.5, 1.3, 2.0, 0.4, 0.5, 0.45, 1.1]
-def SFX(s): return [dict(t=s[3] + 1.3, f=1320, dur=0.9, v=0.05), dict(t=s[5] + 0.5, f=110, dur=2.0, v=0.14), dict(t=s[7] - 1.15, f=98, dur=1.6, v=0.2), dict(t=s[7] - 1.15, f=147, dur=1.4, v=0.1),
-                    dict(t=s[8] + 0.1, f=660, dur=2.0, v=0.07), dict(t=s[8] + 0.25, f=990, dur=2.0, v=0.05), dict(t=s[9] + 0.2, f=1320, dur=1.2, v=0.05)]
-GUION = os.path.join(HERE, "2026-12-22-1200-manos-cena.guion.json")
+PAUSAS = [0.2, 0.35, 1.3, 0.5, 1.4, 0.45, 0.4, 0.8]      # versión corta (prueba 22-27 dic: 25-28 s, giro antes del segundo 15)
+def SFX(s): return [dict(t=s[2] + 1.4, f=1320, dur=0.9, v=0.05), dict(t=s[3] + 1.8, f=110, dur=1.8, v=0.14), dict(t=s[5] - 1.15, f=98, dur=1.6, v=0.2), dict(t=s[5] - 1.15, f=147, dur=1.4, v=0.1),
+                    dict(t=s[6] + 0.1, f=660, dur=2.0, v=0.07), dict(t=s[6] + 0.25, f=990, dur=2.0, v=0.05)]
+GUION = os.path.join(HERE, "2026-12-22-1800-manos-cena.guion.json")
 if os.environ.get("NOVOZ"):
     g_ = json.load(open(GUION)); starts, ends, DUR = g_["starts"], g_["ends"], g_["duration"]
 else:
     starts, ends, DUR = Z.voz(LINES, PAUSAS, TMP + ".wav", SFX, guion=GUION, speed=1.13)
-s0, s1, s2, s3, t10, tq, t30, thad, tmil, tfin, task = starts
+s0, s2, s3, t10, t30, thad, tfin, task = starts; s1 = s2; tq = t10 + 1.1; tmil = tfin - 1.5
 print("DUR", DUR, starts)
 
 LB0, LB1, RB0, RB1 = 60, 330, 750, 1020
@@ -42,6 +39,7 @@ SUP = TUN + [(BOCA - 40, GY - 6), (HAND[0] + 26, GY - 6), (HAND[0] + 4, HAND[1])
 OLOR = [(HAND[0], HAND[1] + 4), (HAND[0] + 60, GY - 16), (BOCA - 30, GY - 10), (BOCA, GY + 10), (520, 1320), (500, 1420), (560, 1520), (690, 1560), (760, 1640)]
 
 def frame(t):
+    tw = s3 + (t - s3) / 0.66 if t > s3 else t            # tiempo comprimido del que se lava
     luz = seg(t, tmil, tmil + 2.0)
     osc = seg(t, t30 - 0.2, t30 + 0.6) * (1 - seg(t, thad, thad + 0.8))
     bright = 0.16 - 0.1 * osc + 0.14 * seg(t, thad, thad + 1.5) + 0.6 * luz
@@ -66,10 +64,10 @@ def frame(t):
         if av <= 0.004: continue
         x, y, an = Z.camino(SUP, av)
         Z.hormiguita(d, x, y + 5 * math.sin(i * 2.3), an + (math.pi if vuelve > 0 else 0), 1.6, t + i, alpha=255 * seg(av, 0, 0.05))
-    Z.roots(d, 0.3 * seg(t, s3 + 1.5, s3 + 3) + 0.2 * seg(t, t10, t10 + 1.5) + 0.5 * seg(t, thad + 0.5, tmil + 1.5), x0=890, col=(170, 245, 238))
+    Z.roots(d, 0.3 * seg(tw, s3 + 1.5, s3 + 3) + 0.2 * seg(t, t10, t10 + 1.5) + 0.5 * seg(t, thad + 0.5, tmil + 1.5), x0=890, col=(170, 245, 238))
     # ---------- muebles ----------
     yl = Z.cama(d, LB0, LB1, almohada="l"); yr = Z.cama(d, RB0, RB1, almohada="r")
-    lava = seg(t, s3 + 0.6, s3 + 0.9) * (1 - seg(t, s3 + 2.3, s3 + 2.6))
+    lava = seg(tw, s3 + 0.6, s3 + 0.9) * (1 - seg(tw, s3 + 2.3, s3 + 2.6))
     Z.lavabo(d, g, LAV, t, agua=lava)
     # ---------- IZQUIERDA ----------
     lie = seg(t, s2 + 0.5, s2 + 1.3); up = seg(t, BITE + 0.05, BITE + 0.5)
@@ -102,29 +100,29 @@ def frame(t):
             d.line([((HAND[0] + math.cos(an) * r0) * S, (HAND[1] + math.sin(an) * r0) * S), ((HAND[0] + math.cos(an) * r1) * S, (HAND[1] + math.sin(an) * r1) * S)], fill=(240, 110, 90, int(255 * (1 - u))), width=int(7 * S))
         g.ellipse([HAND[0] - 130, HAND[1] - 130, HAND[0] + 130, HAND[1] + 130], fill=(250, 90, 70, int(200 * (1 - u))))
     # ---------- DERECHA ----------
-    va = seg(t, s3 + 2.5, s3 + 2.9); lr = seg(t, s3 + 2.9, s3 + 3.5)
+    va = seg(tw, s3 + 2.5, s3 + 2.9); lr = seg(tw, s3 + 2.9, s3 + 3.5)
     sale = seg(t, tmil + 0.2, tmil + 0.9)
     if lr <= 0:
-        xr = 775; po = Z.lerp_pose(Z.MUESTRA, Z.espejo(Z.LAVA), seg(t, s3 + 0.2, s3 + 0.7) * (1 - seg(t, s3 + 2.3, s3 + 2.6)))
-        if t >= s3 + 2.45: po = Z.lerp_pose(po, P["stand"], va)
+        xr = 775; po = Z.lerp_pose(Z.MUESTRA, Z.espejo(Z.LAVA), seg(tw, s3 + 0.2, s3 + 0.7) * (1 - seg(tw, s3 + 2.3, s3 + 2.6)))
+        if tw >= s3 + 2.45: po = Z.lerp_pose(po, P["stand"], va)
         figure(d, xr, po); hr = (xr - 62, GY - 232)
     else:
         Z.tumbar(d, 775, lr, yr, lado=1, escala=0.78)
         if lr > 0.8: Z.manta(d, RB0 + 18, RB1 - 120, yr, alpha=255 * seg(lr, 0.8, 1), col=(60, 110, 112)); Z.zzz(d, 960, yr - 70, t, alpha=200)
         g.ellipse([RB0 - 30, GY - 190, RB1 + 20, GY + 20], fill=(80, 230, 225, int((60 + 60 * luz) * lr)))
         hr = None
-    if t < s3 + 1.3:                                          # manchas en las manos
+    if tw < s3 + 1.3:                                          # manchas en las manos
         for sg in (-1, 1):
             if t < s2 + 0.5: hx = 285 + sg * 62; d.ellipse([(hx - 9) * S, (GY - 242) * S, (hx + 9) * S, (GY - 224) * S], fill=Z.GRASA + (255,)); g.ellipse([hx - 36, GY - 268, hx + 36, GY - 196], fill=Z.GRASA + (120,))
-            if t < s3 + 0.4: hx = 775 + sg * 62; d.ellipse([(hx - 9) * S, (GY - 242) * S, (hx + 9) * S, (GY - 224) * S], fill=Z.GRASA + (255,)); g.ellipse([hx - 36, GY - 268, hx + 36, GY - 196], fill=Z.GRASA + (120,))
+            if tw < s3 + 0.4: hx = 775 + sg * 62; d.ellipse([(hx - 9) * S, (GY - 242) * S, (hx + 9) * S, (GY - 224) * S], fill=Z.GRASA + (255,)); g.ellipse([hx - 36, GY - 268, hx + 36, GY - 196], fill=Z.GRASA + (120,))
     # ---------- LUPA ----------
     CY = 745; R = 118
     if t < s2 + 0.4: Z.mano_lupa(d, g, W / 2, CY, R * (1 + 0.04 * math.sin(t * 4)), t, grasa=1, alpha=255 * (1 - seg(t, s2 + 0.1, s2 + 0.4)), hacia=(347, GY - 232))
     elif s3 + 0.3 < t < t10 + 0.2:
-        Z.mano_lupa(d, g, 560, CY, R, t, grasa=1 - seg(t, s3 + 0.9, s3 + 2.1), agua=lava, limpia=seg(t, s3 + 1.9, s3 + 2.5), alpha=255 * seg(t, s3 + 0.3, s3 + 0.6) * (1 - seg(t, t10 - 0.2, t10 + 0.2)), hacia=(705, GY - 196) if t < s3 + 2.4 else None)
-        Z.chispas(d, 560, CY, t, s3 + 2.1, n=22)
-    elif t30 + 1.5 < t < thad + 0.2:
-        Z.mano_lupa(d, g, 530, CY, R, t, grasa=1, bichos=seg(t, BITE - 0.5, BITE + 0.5), alpha=255 * seg(t, t30 + 1.5, t30 + 1.9) * (1 - seg(t, thad - 0.2, thad + 0.2)), hacia=HAND if t < BITE else hand)
+        Z.mano_lupa(d, g, 560, CY, R, t, grasa=1 - seg(tw, s3 + 0.9, s3 + 2.1), agua=lava, limpia=seg(tw, s3 + 1.9, s3 + 2.5), alpha=255 * seg(tw, s3 + 0.3, s3 + 0.6) * (1 - seg(t, t10 - 0.2, t10 + 0.2)), hacia=(705, GY - 196) if tw < s3 + 2.4 else None)
+        Z.chispas(d, 560, CY, tw, s3 + 2.1, n=22)
+    elif t30 + 0.7 < t < thad + 0.2:
+        Z.mano_lupa(d, g, 530, CY, R, t, grasa=1, bichos=seg(t, BITE - 0.5, BITE + 0.5), alpha=255 * seg(t, t30 + 0.7, t30 + 1.1) * (1 - seg(t, thad - 0.2, thad + 0.2)), hacia=HAND if t < BITE else hand)
     elif t > thad + 2.2:
         Z.mano_lupa(d, g, 560, 850, 100, t, grasa=1 - seg(t, tmil + 1.2, tfin), agua=seg(t, tmil + 0.9, tmil + 1.2) * (1 - seg(t, tfin, tfin + 0.4)), limpia=seg(t, tfin - 0.3, tfin + 0.4), alpha=255 * seg(t, thad + 2.2, thad + 2.6), hacia=(385 + 17 * (1 - lava2), GY - 250 + 18 * (1 - lava2)))
         Z.chispas(d, 560, 850, t, tfin, n=22)
@@ -136,10 +134,7 @@ def frame(t):
     Z.subs(d, t, [(-0.4, s1 - 0.1, "¿POR QUÉ ANTES DE DORMIR?"), (s1, s2 - 0.1, "ACABAN DE CENAR"), (s2, s3 - 0.1, "MANOS SUCIAS… Y A DORMIR"), (s3, t10 - 0.1, "EL OTRO SE LAS LAVA"),
                   (t10, tq - 0.1, "NO PASA NADA…"), (t30, thad - 0.1, "ALGO SIGUE EL OLOR…")])
     Z.pregunta(d, t, tq, t30 - 0.05, "¿SEGURO?")
-    Z.fuente(d, t, thad + 0.3, tmil - 0.05, ["«QUIEN DUERME CON GRASA", "EN LA MANO, SIN LAVARLA,", "Y LE PASA ALGO… QUE SOLO", "SE CULPE A SÍ MISMO»"], "SUNAN ABI DAWUD 3852", ref_t=2.8)
-    if tmil <= t < tfin:
-        al = 255 * seg(t, tmil, tmil + 0.3) * (1 - seg(t, tfin - 0.3, tfin))
-        spaced(d, "HACE 1.400 AÑOS", W / 2, 400, Z.fit("HACE 1.400 AÑOS", 58, 760), al)
+    Z.fuente(d, t, thad + 0.3, tfin - 0.05, ["«QUIEN DUERME CON GRASA", "EN LA MANO, SIN LAVARLA,", "Y LE PASA ALGO… QUE SOLO", "SE CULPE A SÍ MISMO»"], "SUNAN ABI DAWUD 3852", ref_t=2.8)
     Z.final(d, t, tfin, "UN POCO DE AGUA.", "UNA NOCHE EN PAZ.", task, "¿TE LAS LAVAS", "SIEMPRE?")
     return Z.finish(base, fg, glow, bright)
 
