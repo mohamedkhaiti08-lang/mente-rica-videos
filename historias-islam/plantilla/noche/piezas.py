@@ -3774,3 +3774,127 @@ def corriente_luz(d, g, x0, x1, t, k, y=GY + 120, col=(130, 245, 238)):
             u = (t * 0.28 + m / 5 + j * 0.07) % 1; px = lerp(x0, x1, u); py = y + j * 34 + 13 * math.sin(u * 10 - t * 3 + j); r = 7
             d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=(225, 255, 250, int(240 * k * math.sin(math.pi * u))))
     g.rectangle([min(x0, x1), y - 20, max(x0, x1), y + 90], fill=col + (int(80 * k),))
+
+# ================= 22 dic 2026: manos antes de dormir · los polluelos =================
+MUESTRA = dict(P["stand"]); MUESTRA.update(le=(-30, -206), lh=(-62, -232), re=(30, -206), rh=(62, -232))   # enseña las dos manos, palmas arriba
+CUELGA = dict(P["stand"]); CUELGA.update(le=(-34, -214), lh=(-64, -196))                                  # para tumbar(): el brazo cuelga fuera de la cama
+GRASA = (240, 190, 92)
+
+def mano_lupa(d, g, cx, cy, r, t, grasa=1.0, agua=0.0, limpia=0.0, alpha=255, bichos=0.0, hacia=None):
+    """Lupa con una mano abierta en primer plano. grasa 0..1 manchas doradas que gotean; agua 0..1 chorro y espuma;
+    limpia 0..1 brillo turquesa; bichos 0..1 hormiguitas que suben por los dedos. hacia=(x, y): línea fina a la mano real."""
+    if alpha <= 0: return
+    a = int(alpha); k = r / 120
+    borde = tuple(int(lerp(p, q, limpia)) for p, q in zip(CREAM, TEAL_L))
+    if hacia:
+        ang = math.atan2(hacia[1] - cy, hacia[0] - cx)
+        d.line([((cx + r * math.cos(ang)) * S, (cy + r * math.sin(ang)) * S), (hacia[0] * S, hacia[1] * S)], fill=borde + (int(a * 0.55),), width=int(3 * S))
+    d.ellipse([(cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S], fill=(14, 22, 30, a), outline=borde + (a,), width=int(6 * S))
+    c = CREAM + (a,); q = lambda u, v: ((cx + u * k) * S, (cy + v * k) * S)
+    def dedo(u0, v0, u1, v1, w):
+        d.line([q(u0, v0), q(u1, v1)], fill=c, width=int(w * k * S))
+        for u, v in ((u0, v0), (u1, v1)): X, Y = q(u, v); R = w * k * S / 2; d.ellipse([X - R, Y - R, X + R, Y + R], fill=c)
+    d.rounded_rectangle([*q(-34, -8), *q(34, 66)], radius=int(20 * k * S), fill=c)
+    dedos = [(-25, 4, -34, -56), (-8, 0, -11, -74), (9, 0, 13, -70), (26, 6, 36, -50)]
+    for f in dedos: dedo(*f, 17)
+    dedo(-26, 46, -64, 8, 18)
+    if limpia > 0: g.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(90, 235, 228, int(110 * limpia * a / 255)))
+    if grasa > 0:
+        for i, (u, v, w) in enumerate([(-34, -56, 9), (-11, -72, 9), (13, -68, 9), (36, -48, 8), (-62, 10, 9), (-12, 30, 15), (14, 44, 11), (18, 14, 8)]):
+            X, Y = q(u, v); R = w * k * S * (0.4 + 0.6 * grasa)
+            d.ellipse([X - R, Y - R, X + R, Y + R], fill=GRASA + (int(a * min(1, grasa * 1.5)),))
+            d.ellipse([X - R * .5, Y - R * .6, X - R * .05, Y - R * .15], fill=(255, 240, 200, int(a * grasa)))
+            if i in (0, 3, 5, 6):                       # gotas que resbalan
+                ph = (t * 0.5 + i * 0.23) % 1; yy = Y + ph * 34 * k * S; rr = 4 * k * S
+                d.ellipse([X - rr, yy - rr, X + rr, yy + rr * 1.6], fill=GRASA + (int(a * grasa * (1 - ph)),))
+        g.ellipse([cx - r * .8, cy - r * .8, cx + r * .8, cy + r * .8], fill=GRASA + (int(70 * grasa * a / 255),))
+    if agua > 0:
+        rnd = random.Random(4)
+        for i in range(16):
+            u = rnd.uniform(-52, 52); ph = (t * 1.6 + rnd.random()) % 1; X, Y = q(u, -80 + 150 * ph)
+            d.line([(X, Y), (X, Y + 15 * k * S)], fill=(130, 215, 240, int(a * agua)), width=int(5 * k * S))
+        for i in range(9):
+            X, Y = q(rnd.uniform(-40, 40), rnd.uniform(-40, 58)); R = (7 + 3 * math.sin(t * 5 + i)) * k * S
+            d.ellipse([X - R, Y - R, X + R, Y + R], outline=(200, 240, 250, int(a * agua)), width=int(3 * S))
+    for i in range(7):
+        if bichos <= 0: break
+        u0, v0, u1, v1 = dedos[i % 4]; s_ = (bichos * 1.2 + i * 0.17 + t * 0.12) % 1
+        X, Y = lerp(u1, u0, s_), lerp(v1, v0 + 50, s_)
+        hormiguita(d, cx + X * k, cy + Y * k, math.pi / 2, 1.5 * k, t, alpha=a * min(1, bichos * 2), col=(40, 30, 30))
+
+def hormiguita(d, x, y, ang, k=1.0, t=0.0, alpha=255, col=CREAM):
+    """Hormiga mínima vista desde arriba, girada ang rad (para columnas que siguen un camino)."""
+    if alpha <= 0: return
+    c = col + (int(alpha),); ca, sa = math.cos(ang), math.sin(ang)
+    q = lambda u, v: ((x + (u * ca - v * sa) * k) * S, (y + (u * sa + v * ca) * k) * S)
+    for i, u in enumerate((-4, 0, 4)):
+        w = 2.5 * math.sin(t * 18 + i * 2)
+        for sg in (-1, 1): d.line([q(u, 0), q(u + sg * w + (u * .5), sg * 8)], fill=c, width=max(1, int(1.6 * k * S)))
+    for u, r in ((-8, 5), (0, 3.2), (7, 4)):
+        X, Y = q(u, 0); R = r * k * S; d.ellipse([X - R, Y - R, X + R, Y + R], fill=c)
+
+def camino(pts, u):
+    """Punto y ángulo a fracción u (0..1) de una polilínea suavizada."""
+    L = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]; s_ = max(0, min(1, u)) * sum(L)
+    for i, l in enumerate(L):
+        if s_ <= l or i == len(L) - 1:
+            f = min(1, s_ / l); a, b = pts[i], pts[i + 1]
+            return lerp(a[0], b[0], f), lerp(a[1], b[1], f), math.atan2(b[1] - a[1], b[0] - a[0])
+        s_ -= l
+
+def olor(d, g, pts, k, t, alpha=255, col=GRASA):
+    """Cinta de olor: hilos dorados ondulantes que se extienden por un camino (k 0..1)."""
+    if k <= 0 or alpha <= 0: return
+    for j in range(3):
+        ln = []
+        for i in range(61):
+            x, y, an = camino(pts, i / 60 * k); w = 9 * math.sin(i * 0.45 - t * 3 + j * 2.1)
+            ln.append(((x - math.sin(an) * w) * S, (y + math.cos(an) * w) * S))
+        d.line(ln, fill=col + (int(alpha * (0.6 - 0.15 * j)),), width=int((5 - j) * S), joint="curve")
+    for i in range(0, 13):
+        x, y, _ = camino(pts, i / 12 * k); g.ellipse([x - 26, y - 26, x + 26, y + 26], fill=col + (int(60 * alpha / 255),))
+
+def polluelo(d, x, y, t, k=1.0, alpha=255, triste=0.0, pia=0.0, col=(250, 224, 150)):
+    """Polluelo redondo con pico; (x, y) = base. triste encoge y baja la cabeza; pia abre el pico y da saltitos."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,); y -= 7 * pia * abs(math.sin(t * 8 + x)); h = lerp(34, 25, triste)
+    d.ellipse([(x - 15 * k) * S, (y - 24 * k) * S, (x + 15 * k) * S, y * S], fill=c)
+    hx = x + 5 * k; hy = y - h * k
+    d.ellipse([(hx - 11 * k) * S, (hy - 11 * k) * S, (hx + 11 * k) * S, (hy + 11 * k) * S], fill=c)
+    op = (3 + 5 * pia * (0.5 + 0.5 * math.sin(t * 14 + x))) * k; px = hx + 9 * k; py = hy + (4 * triste) * k
+    d.polygon([(px * S, (py - op) * S), ((px + 11 * k) * S, (py - op) * S), (px * S, py * S)], fill=(230, 150, 80, a))
+    d.polygon([(px * S, (py + op * .6) * S), ((px + 10 * k) * S, (py + op * .6) * S), (px * S, py * S)], fill=(230, 150, 80, a))
+    d.ellipse([(hx + 1 * k) * S, (hy - 5 * k) * S, (hx + 6 * k) * S, (hy + 0 * k) * S], fill=(30, 34, 40, a))
+
+def ave_madre(d, g, x, y, t, k=1.0, alpha=255, aleteo=1.0, lado=1, posada=0.0, lagrima=0.0, luz=0.0, col=CREAM):
+    """Pájaro madre de perfil, con alas grandes de plumas que baten. posada 0..1 pliega las alas; lagrima 0..1 gotas que caen."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,); L = lado
+    q = lambda u, v: ((x + L * u * k) * S, (y + v * k) * S)
+    b = math.sin(t * 13) * aleteo * (1 - posada)
+    if luz > 0: g.ellipse([x - 90 * k, y - 90 * k, x + 90 * k, y + 90 * k], fill=(120, 240, 232, int(110 * luz)))
+    def ala(u0, dv, esc, tono):
+        al = []
+        tip = (u0 - 34 * esc, -14 - 62 * esc * b + dv)
+        al = [(u0 + 14, -8), (u0 + 4, -20 - 44 * esc * b + dv), tip, (tip[0] - 8, tip[1] + 16), (u0 - 22 * esc, -4 - 30 * esc * b), (u0 - 26 * esc, 4 - 14 * esc * b), (u0 - 12, 2)]
+        d.polygon([q(*p) for p in al], fill=tono + (a,))
+    if posada < 0.9: ala(6, -6, 1.15, (150, 160, 162))
+    d.polygon([q(-22, -4), q(-58, -8), q(-54, 4), q(-60, 12), q(-20, 8)], fill=c)                # cola
+    X0, Y0 = q(-28, -16); X1, Y1 = q(26, 16); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=c)
+    X0, Y0 = q(14, -30); X1, Y1 = q(42, -3); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=c)
+    d.polygon([q(39, -21), q(56, -15), q(39, -11)], fill=GOLD + (a,))
+    ex, ey = q(31, -19); R = 3 * k * S; d.ellipse([ex - R, ey - R, ex + R, ey + R], fill=(24, 30, 38, a))
+    if posada < 0.9: ala(2, 0, 1.0, (205, 206, 198))
+    else: d.polygon([q(12, -8), q(-34, -4), q(-40, 4), q(-6, 8)], fill=(190, 192, 186, a))
+    for i in range(2):
+        if lagrima <= 0: break
+        ph = (t * 0.8 + i * 0.5) % 1; lx, ly = q(34, -10 + 90 * ph); R = 4.5 * k * S
+        d.ellipse([lx - R, ly - R, lx + R, ly + R * 1.5], fill=(130, 215, 240, int(a * lagrima * (1 - ph))))
+
+def caja_carton(d, x, y, w=112, h=56, alpha=255):
+    """Caja de cartón abierta (delante): dibujar los polluelos antes. (x, y) = centro de la base."""
+    a = int(alpha)
+    d.polygon([((x - w / 2) * S, (y - h) * S), ((x - w / 2 - 22) * S, (y - h - 16) * S), ((x - w / 2 - 14) * S, (y - h + 10) * S)], fill=(150, 118, 80, a))
+    d.polygon([((x + w / 2) * S, (y - h) * S), ((x + w / 2 + 22) * S, (y - h - 16) * S), ((x + w / 2 + 14) * S, (y - h + 10) * S)], fill=(150, 118, 80, a))
+    d.rectangle([(x - w / 2) * S, (y - h) * S, (x + w / 2) * S, y * S], fill=(184, 146, 100, a), outline=CREAM + (a,), width=int(3 * S))
+    d.line([(x * S, (y - h) * S), (x * S, y * S)], fill=(150, 118, 80, a), width=int(5 * S))

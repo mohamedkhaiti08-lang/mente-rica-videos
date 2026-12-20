@@ -1,0 +1,86 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán se lava las manos antes de dormir?",
+  "Los dos acaban de cenar.",
+  "Uno se tira en la cama, con las manos sucias.",
+  "El otro se levanta… y se las lava.",
+  "Día diez. No pasa nada.",
+  "¿Seguro?",
+  "Día treinta. A oscuras… algo sigue el olor.",
+  "El Profeta, la paz sea con él, dijo: quien duerme con grasa en la mano, sin lavarla, y le pasa algo… que solo se culpe a sí mismo.",
+  "Lo dijo hace mil cuatrocientos años.",
+  "Un poco de agua. Y una noche en paz.",
+  "¿Y tú? ¿Te las lavas siempre?"
+ ],
+ "starts": [
+  0.3,
+  3.78,
+  5.57,
+  8.36,
+  11.11,
+  13.03,
+  14.91,
+  19.35,
+  26.5,
+  29.09,
+  31.47
+ ],
+ "ends": [
+  3.48,
+  5.27,
+  7.91,
+  10.21,
+  12.54,
+  13.61,
+  17.35,
+  26.1,
+  28.59,
+  31.02,
+  32.91
+ ],
+ "duration": 34.6,
+ "sfx": [
+  {
+   "t": 9.66,
+   "f": 1320,
+   "dur": 0.9,
+   "v": 0.05
+  },
+  {
+   "t": 13.53,
+   "f": 110,
+   "dur": 2.0,
+   "v": 0.14
+  },
+  {
+   "t": 18.200000000000003,
+   "f": 98,
+   "dur": 1.6,
+   "v": 0.2
+  },
+  {
+   "t": 18.200000000000003,
+   "f": 147,
+   "dur": 1.4,
+   "v": 0.1
+  },
+  {
+   "t": 26.6,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 26.75,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 29.29,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  }
+ ]
+}

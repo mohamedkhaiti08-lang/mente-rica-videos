@@ -1,0 +1,80 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán devuelve los polluelos al nido?",
+  "Dos niños encuentran un nido.",
+  "Uno se lleva los polluelos en una caja.",
+  "El otro los mira… y los deja con su madre.",
+  "Cae la noche. La madre vuelve… y el nido está vacío.",
+  "¿A quién le importa un pájaro?",
+  "Unos compañeros del Profeta hicieron lo mismo.",
+  "Y él, la paz sea con él, preguntó: ¿quién ha hecho sufrir a esta madre? ¡Devolvedle sus crías!",
+  "Entonces, el niño vuelve.",
+  "Hasta el dolor de un pájaro… importa.",
+  "¿Tú los habrías devuelto?"
+ ],
+ "starts": [
+  0.3,
+  3.64,
+  5.56,
+  8.12,
+  10.84,
+  14.44,
+  17.11,
+  20.0,
+  25.29,
+  28.81,
+  31.26
+ ],
+ "ends": [
+  3.34,
+  5.26,
+  7.63,
+  10.33,
+  13.54,
+  15.92,
+  19.65,
+  24.68,
+  26.82,
+  30.76,
+  32.6
+ ],
+ "duration": 34.3,
+ "sfx": [
+  {
+   "t": 13.44,
+   "f": 220,
+   "dur": 1.8,
+   "v": 0.1
+  },
+  {
+   "t": 16.04,
+   "f": 110,
+   "dur": 1.8,
+   "v": 0.12
+  },
+  {
+   "t": 22.0,
+   "f": 880,
+   "dur": 1.4,
+   "v": 0.05
+  },
+  {
+   "t": 27.49,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.08
+  },
+  {
+   "t": 27.64,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 29.009999999999998,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  }
+ ]
+}
