@@ -1,0 +1,66 @@
+{
+ "seed": 202612221,
+ "hora": "tarde",
+ "tema": "mezcla",
+ "tipos": [
+  "r101_der",
+  "paso_cebra",
+  "stop_otro"
+ ],
+ "intro": "Examen relámpago: un cruce, un giro y un sitio para aparcar.",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 34.96,
+ "cruces": [
+  {
+   "tipo": "r101_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Prueba uno. Mira bien esa calle. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "No. Esa calle tiene entrada prohibida.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.039625000000001,
+   "R": 9.039625000000001,
+   "tr": 9.139625,
+   "E": 11.67375,
+   "L": 10.239625
+  },
+  {
+   "tipo": "paso_cebra",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "PASO DE PEATONES: NI PARAR NI APARCAR",
+   "q": "Prueba dos. Es solo un segundo. ¿Puedes parar aquí?",
+   "escena": "aparcar",
+   "r": "No. Parar en el paso de peatones está prohibido.",
+   "T0": 12.439625,
+   "tq": 12.639624999999999,
+   "C": 15.256708333333332,
+   "R": 18.256708333333332,
+   "tr": 18.356708333333334,
+   "E": 21.251875000000002,
+   "L": 19.45670833333333
+  },
+  {
+   "tipo": "stop_otro",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE STOP: TE CEDE EL PASO",
+   "q": "Prueba tres. Mira las señales. ¿Pasas tú?",
+   "escena": "cruce",
+   "r": "Sí. Él tiene un stop: debe parar y dejarte pasar.",
+   "T0": 22.656708333333334,
+   "tq": 22.856708333333334,
+   "C": 25.203041666666664,
+   "R": 28.203041666666664,
+   "tr": 28.303041666666665,
+   "E": 31.442124999999997,
+   "L": 29.103041666666662
+  }
+ ]
+}
