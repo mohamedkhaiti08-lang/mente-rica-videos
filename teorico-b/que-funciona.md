@@ -64,6 +64,8 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 20/12/2026 (22:40, Aprender + programar): 20/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 21/12 → 21/12: prioridad 10:00 (ambulancia NO · sem_verde SÍ trampa · ceda_mio NO; ATARDECER otra vez, para ver si se repite el 1.003 del 19/12) + aparcar 18:00 (amarilla_cont NO · r308_parar SÍ trampa · zigzag NO; 1er aparcar al ATARDECER, orden NO · SÍ · NO del mejor aparcar de la ventana, 834). Próxima ejecución: 22/12 mezcla + giro.
 
+- 21/12/2026 (22:40, Aprender + programar): 21/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras). Cola de Metricool vacía desde el 22/12 → 22/12: mezcla 10:00 (r101_der NO · paso_cebra NO · stop_otro SÍ trampa; 1ª MEZCLA al ATARDECER) + giro 18:00 (r303_izq NO · r302_izq SÍ trampa · r303_sentido NO; de día). Próxima ejecución: 23/12 prioridad + aparcar.
+
 ## 3D: pistas (21/12/2026) — Metricool, TikTok 7/12-20/12 (28 vídeos; el 21/12 aún sin datos)
 - Media 3D: **751**; mediana 727. Por TEMA (7 cada uno): **giro 959** (mediana 761), aparcar 701 (mediana 743), mezcla 687 (mediana 728), prioridad 657 (mediana 681). Ningún tema ni situación llega al doble de la media (1.502) salvo el giro del 10/12 suelto → rotación 1:1:1:1.
 - Mejor de la ventana: giro 10/12 18:00 (r303_izq NO · r303_der SÍ · r101_izq NO) = **2.198** / 106 likes / 3 compartidos. Le siguen giro 8/12 (1.179) y prioridad 19/12 (1.011 / 80 likes).
