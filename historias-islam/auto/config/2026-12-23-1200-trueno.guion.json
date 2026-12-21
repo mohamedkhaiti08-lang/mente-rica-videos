@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes qué está haciendo el trueno… cuando suena?",
+  "Uno se tapa la cabeza.",
+  "El otro mira arriba… y escucha.",
+  "Día diez. Truena más fuerte.",
+  "¿Solo es ruido?",
+  "Alá dice en el Corán: el trueno glorifica Su alabanza…",
+  "y los ángeles también, por temor a Él.",
+  "Día treinta. Truena… y los dos dicen: Subhanalá.",
+  "No es solo ruido.",
+  "¿Y tú? Cuando truene… ¿qué dirás?"
+ ],
+ "starts": [
+  0.3,
+  2.99,
+  4.86,
+  7.26,
+  9.39,
+  11.75,
+  15.17,
+  17.93,
+  21.11,
+  22.68
+ ],
+ "ends": [
+  2.59,
+  4.51,
+  6.66,
+  8.99,
+  10.36,
+  14.86,
+  17.33,
+  20.62,
+  22.27,
+  24.4
+ ],
+ "duration": 26.39,
+ "sfx": [
+  {
+   "t": 13.95,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 14.1,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 20.33,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 21.21,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

@@ -3898,3 +3898,131 @@ def caja_carton(d, x, y, w=112, h=56, alpha=255):
     d.polygon([((x + w / 2) * S, (y - h) * S), ((x + w / 2 + 22) * S, (y - h - 16) * S), ((x + w / 2 + 14) * S, (y - h + 10) * S)], fill=(150, 118, 80, a))
     d.rectangle([(x - w / 2) * S, (y - h) * S, (x + w / 2) * S, y * S], fill=(184, 146, 100, a), outline=CREAM + (a,), width=int(3 * S))
     d.line([(x * S, (y - h) * S), (x * S, y * S)], fill=(150, 118, 80, a), width=int(5 * S))
+
+# ---------------- 23 dic 2026: el trueno (relámpago, ondas de trueno que suben) y la mosca (mosca, torre, migas, gente que lo intenta) ----------------
+TAPA_CABEZA = dict(head=(22, -236), neck=(16, -200), hip=(-10, -100), le=(-22, -222), lh=(6, -262), re=(50, -218), rh=(34, -266),
+                   lk=(-46, -58), lf=(-30, 0), rk=(40, -60), rf=(34, 0))                      # agachado con las manos sobre la cabeza (miedo)
+MIRA_ARRIBA = dict(P["stand"]); MIRA_ARRIBA.update(head=(-6, -306), neck=(-2, -264))           # erguido, la cabeza un poco atrás (mira al cielo)
+MANOS_CIELO = dict(MIRA_ARRIBA); MANOS_CIELO.update(le=(-40, -240), lh=(-64, -292), re=(40, -240), rh=(64, -292))   # palmas hacia el cielo
+BRAZOS_ABIERTOS = dict(P["stand"]); BRAZOS_ABIERTOS.update(le=(-56, -232), lh=(-118, -250), re=(56, -232), rh=(118, -250), head=(0, -304))  # presume (mirad)
+INCLINADO = dict(P["stand"]); INCLINADO.update(head=(30, -284), neck=(20, -248), re=(46, -220), rh=(70, -190), le=(-10, -212), lh=(8, -160))  # se inclina a mirar algo cerca
+
+_RELAMPAGOS = {}
+def _rel_pts(seed, x, y0, y1):
+    key = (seed, int(x), int(y0), int(y1))
+    if key not in _RELAMPAGOS:
+        rnd = random.Random(seed); pts = [(x, y0)]; n = 9; xx = x
+        for i in range(1, n + 1):
+            xx += rnd.uniform(-46, 46); pts.append((xx, lerp(y0, y1, i / n)))
+        ramas = []
+        for j in (3, 5):
+            bx, by = pts[j]; br = [(bx, by)]
+            for i in range(1, 4): br.append((bx + rnd.choice((-1, 1)) * 30 * i + rnd.uniform(-10, 10), by + 46 * i))
+            ramas.append(br)
+        _RELAMPAGOS[key] = (pts, ramas)
+    return _RELAMPAGOS[key]
+
+def relampago(d, g, x, y0, y1, k, seed=1, col=(225, 240, 255), alpha=255):
+    """Relámpago en zigzag de (x, y0) a (x?, y1) con dos ramas. k 0..1 (destello que se apaga)."""
+    if k <= 0.01 or alpha <= 0: return
+    pts, ramas = _rel_pts(seed, x, y0, y1); a = int(alpha * k)
+    for br in ramas: d.line([(p * S, q * S) for p, q in br], fill=col + (int(a * 0.7),), width=int(3 * S), joint="curve")
+    d.line([(p * S, q * S) for p, q in pts], fill=col + (a,), width=int(7 * S), joint="curve")
+    for p, q in pts[::2]: g.ellipse([p - 50, q - 50, p + 50, q + 50], fill=(170, 210, 255, int(90 * k)))
+
+def destello(du, k, col=(150, 175, 215)):
+    """Fogonazo del relámpago en todo el cielo (dibujar en una capa under/over). k 0..1."""
+    if k <= 0.01: return
+    du.rectangle([0, 0, W * S, GY * S], fill=col + (int(70 * k),))
+
+def ondas_trueno(d, g, x, y, t, t0, dur=2.2, luz=0.0, sube=0.0, rmax=420, n=3, seed=0):
+    """Ondas del trueno que salen de la nube (x, y): arcos dentados grises (ruido). luz 0..1 los vuelve anillos turquesa lisos
+    con estrellitas; sube 0..1 hace que, ya de luz, se eleven hacia la estrella de arriba."""
+    if t < t0 or t > t0 + dur + 0.6: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        ph = (t - t0 - i * 0.22) / dur
+        if not 0 < ph < 1: continue
+        r = 60 + ph * rmax; cy = y - sube * ph * 420; a = int(220 * (1 - ph))
+        c = tuple(int(lerp(p, q, luz)) for p, q in zip((150, 152, 168), (150, 245, 238)))
+        pts = []
+        for j in range(29):
+            ang = math.radians(lerp(195, 345, j / 28) if sube > 0.5 else lerp(5, 175, j / 28))
+            jag = (1 - luz) * (9 if j % 2 else -9)
+            pts.append((x + (r + jag) * math.cos(ang), cy + (r + jag) * 0.62 * math.sin(ang)))
+        d.line([(p * S, q * S) for p, q in pts], fill=c + (a,), width=int(lerp(5, 4, luz) * S), joint="curve")
+        if luz > 0.5:
+            for j in (6, 14, 22): star8(d, pts[j][0], pts[j][1], 8, t + j, alpha=a)
+            g.ellipse([x - r * 0.7, cy, x + r * 0.7, cy + r * 0.5], fill=(90, 235, 228, int(45 * luz * (1 - ph))))
+
+def nubarron(d, g, cx, cy, t, k=1.0, luz=0.0, alpha=255, seed=2, ancho=1.0):
+    """Nubarrón de tormenta compacto (más alto que banco_nubes). luz 0..1 lo ilumina por dentro (relámpago o turquesa)."""
+    if alpha <= 0: return
+    rnd = random.Random(seed); col = tuple(int(lerp(a, b, luz)) for a, b in zip((52, 56, 72), (130, 200, 210)))
+    for i in range(11):
+        bx = rnd.uniform(-230, 230) * ancho; by = rnd.uniform(-46, 36); r = rnd.uniform(48, 82) * k
+        bx += 6 * math.sin(t * 0.6 + i)
+        d.ellipse([(cx + bx - r * 1.35) * S, (cy + by - r) * S, (cx + bx + r * 1.35) * S, (cy + by + r) * S], fill=col + (int(alpha),))
+    d.line([((cx - 250 * ancho) * S, (cy + 62) * S), ((cx + 250 * ancho) * S, (cy + 62) * S)], fill=col + (int(alpha * 0.6),), width=int(4 * S))
+
+def mosca(d, g, x, y, t, k=1.0, alpha=255, lado=1, vuela=0.0, col=(40, 44, 52), borde=CREAM, brillo=0.0, carga=False):
+    """Mosca vista de lado (x, y = centro del cuerpo). k escala (1 ≈ 30 px). vuela 0..1 agita las alas. carga: lleva una miga dorada."""
+    if alpha <= 0: return
+    a = int(alpha); L = lado; s = 15 * k
+    q = lambda u, v: ((x + L * u * s) * S, (y + v * s) * S)
+    if brillo > 0: g.ellipse([x - 60 * k, y - 60 * k, x + 60 * k, y + 60 * k], fill=(150, 245, 238, int(110 * brillo)))
+    bat = math.sin(t * 40) * vuela
+    for dv, tono in ((-0.6, 0.55), (0.0, 0.8)):          # alas translúcidas
+        tip = (-0.4, -2.2 + 1.0 * bat + dv)
+        pts = [q(0.2, -0.6), q(*tip), q(-1.6, -1.2 + 0.6 * bat + dv), q(-0.6, -0.4)]
+        d.polygon(pts, fill=(200, 225, 235, int(a * tono * 0.6)), outline=borde + (int(a * 0.8),))
+    for u in (-0.4, 0.3, 0.9):                             # patas
+        d.line([q(u, 0.5), q(u - 0.3, 1.3)], fill=borde + (int(a * 0.8),), width=max(2, int(2.2 * k * S)))
+    X0, Y0 = q(-1.4, -0.7); X1, Y1 = q(0.6, 0.75); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=col + (a,), outline=borde + (a,), width=max(2, int(2.5 * k * S)))
+    X0, Y0 = q(0.5, -0.6); X1, Y1 = q(1.5, 0.45); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=col + (a,), outline=borde + (a,), width=max(2, int(2.5 * k * S)))
+    X0, Y0 = q(0.95, -0.55); X1, Y1 = q(1.45, -0.05); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=(196, 86, 80, a))   # ojo
+    if carga:
+        mx, my = q(1.7, 0.6); R = 6 * k * S; d.ellipse([mx - R, my - R, mx + R, my + R], fill=GOLD + (a,))
+
+def ruta_mosca(t, cx, cy, rx=120, ry=60, vel=1.3, fase=0.0):
+    """Vuelo en bucle irregular alrededor de (cx, cy). Devuelve (x, y, lado)."""
+    u = t * vel + fase
+    x = cx + rx * math.sin(u) + 22 * math.sin(u * 3.1); y = cy + ry * math.sin(u * 2) + 12 * math.sin(u * 4.3)
+    return x, y, (1 if math.cos(u) >= 0 else -1)
+
+def torre(d, g, x, h, t, alpha=255, w=150, col=CREAM, fondo=(22, 28, 38), luces=1.0, grieta=0.0, seed=4):
+    """Rascacielos (base en el suelo, centro x, alto h) con ventanas y antena. grieta 0..1 (se ve frágil)."""
+    if alpha <= 0 or h <= 4: return
+    a = int(alpha); top = GY - h
+    d.rectangle([(x - w / 2) * S, top * S, (x + w / 2) * S, GY * S], fill=fondo + (a,), outline=col + (a,), width=int(4 * S))
+    rnd = random.Random(seed)
+    for row in range(int((h - 30) // 46)):
+        for c in range(3):
+            wx = x - w / 2 + 22 + c * ((w - 44) / 2) - 12; wy = GY - 40 - row * 46
+            on = rnd.random() < 0.7 * luces
+            d.rectangle([wx * S, (wy - 22) * S, (wx + 24) * S, wy * S], fill=((250, 215, 140) if on else (60, 66, 80)) + (a,))
+    if h > 200:
+        d.line([(x * S, top * S), (x * S, (top - 70) * S)], fill=col + (a,), width=int(4 * S))
+        bl = 0.5 + 0.5 * math.sin(t * 4); d.ellipse([(x - 7) * S, (top - 78) * S, (x + 7) * S, (top - 64) * S], fill=(235, 80, 80, int(a * bl)))
+    if grieta > 0:
+        pts = [(x - 20, top + 30), (x + 6, top + 90), (x - 12, top + 150), (x + 14, top + 230), (x - 4, top + 300)]
+        n = 1 + int(grieta * (len(pts) - 1))
+        d.line([(p * S, q * S) for p, q in pts[:n]], fill=(150, 150, 160, a), width=int(4 * S))
+
+def miga(d, g, x, y, alpha=255, r=7, brillo=0.0):
+    if alpha <= 0: return
+    d.ellipse([(x - r) * S, (y - r * 0.8) * S, (x + r) * S, (y + r * 0.8) * S], fill=PAN + (int(alpha),))
+    if brillo > 0: g.ellipse([x - 26, y - 26, x + 26, y + 26], fill=(250, 220, 140, int(120 * brillo)))
+
+def plano_mosca(d, g, cx, cy, k, t, alpha=255, col=(150, 152, 168), fallo=0.0):
+    """Contorno de mosca a trazos (el «plano» que nadie consigue llenar) con un «?» que late. fallo 0..1: las piezas se caen."""
+    if alpha <= 0: return
+    a = int(alpha * k); s = 70
+    for i in range(16):
+        u0, u1 = i / 16, (i + 0.55) / 16
+        ang0, ang1 = 2 * math.pi * u0, 2 * math.pi * u1
+        drop = fallo * (60 + 30 * (i % 3)) * (i % 2)
+        d.arc([(cx - 1.6 * s) * S, (cy - s + drop) * S, (cx + 1.6 * s) * S, (cy + s + drop) * S], math.degrees(ang0), math.degrees(ang1), fill=col + (a,), width=int(4 * S))
+    for sg in (-1, 1):
+        d.arc([(cx - 30 + sg * 70 - 70) * S, (cy - 2.2 * s) * S, (cx - 30 + sg * 70 + 70) * S, (cy - 0.4 * s) * S], 200, 340, fill=col + (int(a * 0.7),), width=int(3 * S))
+    spaced(d, "?", cx, cy + 4, int(70 * (1 + 0.08 * math.sin(t * 5))), a, col=(190, 200, 215))
