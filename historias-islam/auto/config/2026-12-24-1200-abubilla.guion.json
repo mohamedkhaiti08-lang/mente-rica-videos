@@ -1,0 +1,62 @@
+{
+ "lines": [
+  "¿Sabes qué pájaro le dijo a un rey… sé algo que tú no sabes?",
+  "El profeta Sulaimán, la paz sea con él, pasa revista a los pájaros.",
+  "Y falta uno.",
+  "¿Dónde está la abubilla?",
+  "Vuelve enseguida… pequeñita… y le dice al rey:",
+  "Sé algo que tú no sabes. Te traigo noticias seguras de Saba.",
+  "Y el rey… la escucha.",
+  "Un rey… escuchó a un pájaro.",
+  "¿Y tú? ¿Escuchas al que ves pequeño?"
+ ],
+ "starts": [
+  0.3,
+  3.88,
+  8.02,
+  9.33,
+  11.91,
+  14.76,
+  18.72,
+  20.52,
+  22.67
+ ],
+ "ends": [
+  3.53,
+  7.71,
+  8.98,
+  10.82,
+  14.46,
+  18.22,
+  20.07,
+  22.27,
+  24.69
+ ],
+ "duration": 26.69,
+ "sfx": [
+  {
+   "t": 13.61,
+   "f": 880,
+   "dur": 1.6,
+   "v": 0.06
+  },
+  {
+   "t": 14.959999999999999,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 19.22,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 20.62,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

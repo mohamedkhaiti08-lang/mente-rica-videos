@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán… nunca insulta al viento?",
+  "Noche de viento. Uno grita: ¡maldito viento!",
+  "El otro dice: oh Alá, te pido su bien… y me refugio en Ti de su mal.",
+  "Día diez. Sopla más fuerte.",
+  "¿De dónde viene el viento?",
+  "El Profeta, la paz sea con él, dijo: el viento viene de la misericordia de Alá.",
+  "Trae bendición… o castigo. Por eso, no lo insultes.",
+  "Día treinta. El mismo viento… le trae la lluvia.",
+  "Pide su bien.",
+  "¿Y tú? Cuando sople el viento… ¿qué dirás?"
+ ],
+ "starts": [
+  0.3,
+  3.41,
+  6.23,
+  10.15,
+  12.12,
+  14.96,
+  19.59,
+  22.95,
+  26.06,
+  27.27
+ ],
+ "ends": [
+  3.06,
+  5.92,
+  9.7,
+  11.83,
+  13.66,
+  19.29,
+  22.5,
+  25.62,
+  26.91,
+  29.41
+ ],
+ "duration": 31.41,
+ "sfx": [
+  {
+   "t": 15.56,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 15.71,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 24.55,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 26.11,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

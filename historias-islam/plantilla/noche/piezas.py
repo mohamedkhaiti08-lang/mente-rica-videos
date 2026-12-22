@@ -4026,3 +4026,128 @@ def plano_mosca(d, g, cx, cy, k, t, alpha=255, col=(150, 152, 168), fallo=0.0):
     for sg in (-1, 1):
         d.arc([(cx - 30 + sg * 70 - 70) * S, (cy - 2.2 * s) * S, (cx - 30 + sg * 70 + 70) * S, (cy - 0.4 * s) * S], 200, 340, fill=col + (int(a * 0.7),), width=int(3 * S))
     spaced(d, "?", cx, cy + 4, int(70 * (1 + 0.08 * math.sin(t * 5))), a, col=(190, 200, 215))
+
+# ---------------- 24 dic 2026: la abubilla de Sulaimán (27:20-22) y el viento (Abu Dawud 5097) ----------------
+ABUBILLA = (232, 168, 112)        # canela anaranjado
+def abubilla(d, g, x, y, t, k=1.0, alpha=255, lado=1, aleteo=0.0, cresta=0.0, luz=0.0, habla=0.0, col=ABUBILLA):
+    """Abubilla de perfil: cuerpo canela, pico largo y curvo, alas a rayas blancas y negras, cresta en abanico.
+    aleteo 0..1 bate las alas (en vuelo); cresta 0..1 abre el abanico; habla 0..1 abre un poco el pico; luz 0..1 halo turquesa."""
+    if alpha <= 0: return
+    a = int(alpha); L = lado
+    q = lambda u, v: ((x + L * u * k) * S, (y + v * k) * S)
+    if luz > 0: g.ellipse([x - 110 * k, y - 120 * k, x + 110 * k, y + 80 * k], fill=(120, 240, 232, int(120 * luz)))
+    b = math.sin(t * 12) * aleteo
+    # cola negra con banda blanca
+    d.polygon([q(-24, -2), q(-62, -10), q(-64, 6), q(-22, 10)], fill=(30, 30, 34, a))
+    d.line([q(-50, -7), q(-52, 7)], fill=(240, 236, 226, a), width=int(4 * k * S))
+    # ala trasera (en vuelo)
+    if aleteo > 0.05:
+        tip = (-20, -20 - 70 * b)
+        d.polygon([q(10, -6), q(-4, -16 - 40 * b), q(*tip), q(-34, -6 - 26 * b), q(-14, 2)], fill=(40, 38, 44, a))
+    # cuerpo y cabeza
+    X0, Y0 = q(-28, -18); X1, Y1 = q(24, 16); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=col + (a,))
+    X0, Y0 = q(12, -36); X1, Y1 = q(40, -8); d.ellipse([min(X0, X1), Y0, max(X0, X1), Y1], fill=col + (a,))
+    # cresta en abanico (plumas anaranjadas con punta negra)
+    ab = 0.25 + 0.75 * cresta
+    for i in range(7):
+        ang = math.radians(lerp(178, 178 - 150 * ab, i / 6))          # de atrás hacia delante
+        r = (34 + 6 * math.sin(i * 1.3)) * (0.75 + 0.25 * ab)
+        bx, by = 22, -32
+        ex, ey = bx + r * math.cos(ang) * 1.0, by - abs(r * math.sin(ang)) * (0.35 + 0.65 * ab)
+        d.line([q(bx, by), q(ex, ey)], fill=col + (a,), width=int(7 * k * S))
+        tx, ty = q(ex, ey); R = 3.6 * k * S
+        d.ellipse([tx - R, ty - R, tx + R, ty + R], fill=(28, 28, 32, a))
+    # pico largo, fino y algo curvo
+    ab_p = 6 * habla * (0.5 + 0.5 * math.sin(t * 16))
+    d.line([q(38, -24), q(58, -20), q(76, -12)], fill=(60, 56, 60, a), width=int(4 * k * S), joint="curve")
+    d.line([q(38, -18), q(58, -16 + ab_p), q(74, -10 + ab_p)], fill=(60, 56, 60, a), width=int(3 * k * S), joint="curve")
+    ex, ey = q(29, -24); R = 3 * k * S; d.ellipse([ex - R, ey - R, ex + R, ey + R], fill=(24, 30, 38, a))
+    # ala delantera a rayas
+    if aleteo > 0.05:
+        tip = (-26, -24 - 80 * b)
+        pts = [q(12, -4), q(0, -18 - 46 * b), q(*tip), q(-40, -4 - 30 * b), q(-16, 4)]
+    else:
+        pts = [q(14, -10), q(-10, -12), q(-40, -4), q(-36, 6), q(6, 8)]
+    d.polygon(pts, fill=(36, 34, 40, a))
+    for j in range(3):                                    # rayas blancas
+        u = 0.25 + 0.22 * j
+        if aleteo > 0.05:
+            p0 = (lerp(8, -14, u), lerp(-4, -10 - 40 * b, u)); p1 = (lerp(-10, -34, u), lerp(2, -2 - 26 * b, u))
+        else:
+            p0 = (lerp(10, -36, u), -10 + 2 * j); p1 = (lerp(6, -34, u), 6)
+        d.line([q(*p0), q(*p1)], fill=(240, 236, 226, a), width=int(3.5 * k * S))
+    # patas (posada)
+    if aleteo <= 0.05:
+        for u in (-6, 6):
+            d.line([q(u, 14), q(u + 2, 30)], fill=(60, 56, 60, a), width=int(3 * k * S))
+
+def palacio_lejano(d, g, x, yb, k=1.0, alpha=255, brillo=0.0, col=CREAM, fondo=(22, 26, 36), t=0.0):
+    """Palacio lejano (el reino de Saba) en el horizonte: muros, torres y cúpulas; brillo 0..1 enciende el trono dorado."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); c = col + (a,); f = fondo + (a,)
+    def rect(x0, y0, x1, y1): d.rectangle([(x + x0 * k) * S, (yb - y1 * k) * S, (x + x1 * k) * S, (yb - y0 * k) * S], fill=f, outline=c, width=int(3 * S))
+    rect(-120, 0, 120, 80)                               # muralla
+    for i in range(-5, 6):                               # almenas
+        d.rectangle([(x + (i * 22 - 7) * k) * S, (yb - 92 * k) * S, (x + (i * 22 + 7) * k) * S, (yb - 80 * k) * S], fill=c)
+    for tx in (-100, 100):                               # torres
+        rect(tx - 18, 0, tx + 18, 150)
+        d.polygon([((x + (tx - 24) * k) * S, (yb - 150 * k) * S), ((x + (tx + 24) * k) * S, (yb - 150 * k) * S), ((x + tx * k) * S, (yb - 190 * k) * S)], fill=c)
+    rect(-48, 80, 48, 130)                               # cuerpo central
+    d.pieslice([(x - 48 * k) * S, (yb - 178 * k) * S, (x + 48 * k) * S, (yb - 82 * k) * S], 180, 360, fill=c)
+    d.line([(x * S, (yb - 178 * k) * S), (x * S, (yb - 200 * k) * S)], fill=c, width=int(3 * S))
+    d.ellipse([(x - 5 * k) * S, (yb - 208 * k) * S, (x + 5 * k) * S, (yb - 198 * k) * S], fill=c)
+    # puerta con el trono dentro
+    d.rounded_rectangle([(x - 20 * k) * S, (yb - 64 * k) * S, (x + 20 * k) * S, yb * S], radius=int(16 * k * S), fill=(int(lerp(30, 235, brillo)), int(lerp(30, 200, brillo)), int(lerp(36, 120, brillo)), a))
+    if brillo > 0:
+        g.ellipse([x - 90 * k, yb - 120 * k, x + 90 * k, yb + 20 * k], fill=(250, 215, 140, int(130 * brillo * alpha / 255)))
+        for j in range(6):                               # destellos del trono
+            ang = t * 0.8 + j * 1.05; rr = 46 * k + 8 * math.sin(t * 3 + j)
+            px, py = x + rr * math.cos(ang), yb - 34 * k + rr * 0.6 * math.sin(ang)
+            star8(d, px, py, 5 * k + 2, t + j, alpha=int(alpha * brillo * 0.9))
+
+def arbol_viento(d, g, x, h, t, k_v=0.0, copa=1.0, alpha=255, col=CREAM, luz=0.0, seed=2):
+    """Árbol que se dobla con el viento (k_v 0..1 hacia la derecha) y deja escapar hojas; luz 0..1 lo vuelve turquesa."""
+    if alpha <= 0: return
+    a = int(alpha); cc = tuple(int(lerp(p, q_, luz)) for p, q_ in zip(col, (160, 245, 230)))
+    sway = (60 * k_v + 14 * k_v * math.sin(t * 6.5)) + 3 * math.sin(t * 1.3)
+    pts = [(x, GY), (x + sway * 0.15, GY - h * 0.35), (x + sway * 0.5, GY - h * 0.7), (x + sway, GY - h)]
+    d.line([(p * S, q_ * S) for p, q_ in pts], fill=cc + (a,), width=int(14 * S), joint="curve")
+    for fr, sg in ((0.55, -1), (0.72, 1)):
+        bx, by = x + sway * fr * fr, GY - h * fr
+        d.line([(bx * S, by * S), ((bx + sg * 50 + sway * 0.4) * S, (by - 48) * S)], fill=cc + (a,), width=int(7 * S))
+    cx, cy = x + sway, GY - h - 30
+    rnd = random.Random(seed)
+    for i in range(9):
+        ox, oy, r = rnd.uniform(-80, 80), rnd.uniform(-60, 40), rnd.uniform(38, 58) * copa
+        ox += 18 * k_v * math.sin(t * 7 + i)
+        if r > 2: d.ellipse([(cx + ox - r) * S, (cy + oy - r) * S, (cx + ox + r) * S, (cy + oy + r) * S], fill=cc + (int(a * 0.92),))
+    if luz > 0: g.ellipse([cx - 150, cy - 120, cx + 150, cy + 110], fill=(120, 240, 220, int(90 * luz)))
+    return cx, cy
+
+def hojas_viento(d, t, k, x0=-40, y0=700, y1=GY - 40, n=14, seed=4, col=CREAM, alpha=230, dir_=1):
+    """Hojas que vuelan girando con el viento (k 0..1 cuántas y qué rápido)."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(int(n * k + 0.999)):
+        sp = rnd.uniform(0.35, 0.6) * (0.6 + 0.8 * k); ph = (t * sp + rnd.random()) % 1
+        px = (x0 + ph * 1250) if dir_ > 0 else (1120 - ph * 1250)
+        py = rnd.uniform(y0, y1) + 40 * math.sin(ph * 9 + i) - 60 * ph
+        ang = t * rnd.uniform(4, 8) + i; L = rnd.uniform(14, 20)
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts = [(px + ca * L, py + sa * L), (px - sa * L * 0.4, py + ca * L * 0.4), (px - ca * L, py - sa * L), (px + sa * L * 0.4, py - ca * L * 0.4)]
+        al = int(alpha * math.sin(math.pi * ph))
+        if al > 3: d.polygon([(p * S, q_ * S) for p, q_ in pts], fill=col + (al,))
+
+def letras_vuelan(d, txt, x, y, u, t, size=30, seed=3, col=(150, 144, 160), alpha=230, hacia=(-1, 1)):
+    """Las letras de una frase (un insulto) se despegan y el viento se las lleva girando (u 0..1).
+    hacia=(dx, dy): dirección general (por defecto, de vuelta abajo-izquierda, hacia quien lo dijo)."""
+    if u <= 0 or alpha <= 0: return
+    rnd = random.Random(seed); n = len(txt); step = size * (0.602 + 0.22)
+    for i, ch in enumerate(txt):
+        if ch == " ": continue
+        lx = x + (i - (n - 1) / 2) * step
+        uu = max(0.0, min(1.0, u * 1.6 - rnd.random() * 0.6))
+        px = lx + hacia[0] * uu * rnd.uniform(160, 380) + 30 * math.sin(t * 3 + i) * uu
+        py = y + hacia[1] * uu * rnd.uniform(60, 260) - 80 * math.sin(math.pi * uu)
+        al = alpha * (1 - uu * 0.85)
+        spaced(d, ch, px, py, int(size * (1 - 0.3 * uu)), al, col=col)
