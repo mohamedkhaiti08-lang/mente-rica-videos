@@ -1,0 +1,66 @@
+{
+ "seed": 202612232,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "vado",
+  "amarilla_disc_parar",
+  "r308"
+ ],
+ "intro": "¿Te multarían? Tres sitios, tres segundos.",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 33.78,
+ "cruces": [
+  {
+   "tipo": "vado",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "VADO: PROHIBIDO APARCAR",
+   "q": "Sitio uno. Mira la pared. ¿Aparcas aquí?",
+   "escena": "aparcar",
+   "r": "No. Es un vado: no puedes aparcar delante.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.014458333333334,
+   "R": 8.014458333333334,
+   "tr": 8.114458333333333,
+   "E": 10.8555,
+   "L": 9.214458333333333
+  },
+  {
+   "tipo": "amarilla_disc_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA DISCONTINUA: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. Solo un momento, para dejar a alguien. ¿Puedes parar?",
+   "escena": "aparcar",
+   "r": "Sí. Con amarilla discontinua puedes parar, pero no aparcar.",
+   "T0": 11.414458333333332,
+   "tq": 11.614458333333332,
+   "C": 14.848874999999998,
+   "R": 17.848875,
+   "tr": 17.948875,
+   "E": 21.412458333333333,
+   "L": 19.048875
+  },
+  {
+   "tipo": "r308",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "R-308: ESTACIONAMIENTO PROHIBIDO",
+   "q": "Sitio tres. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Esa señal prohíbe estacionar en este lado.",
+   "T0": 21.512458333333335,
+   "tq": 21.712458333333334,
+   "C": 24.250916666666665,
+   "R": 27.250916666666665,
+   "tr": 27.350916666666667,
+   "E": 30.264666666666667,
+   "L": 28.450916666666664
+  }
+ ]
+}

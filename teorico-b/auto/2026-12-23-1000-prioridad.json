@@ -1,0 +1,66 @@
+{
+ "seed": 202612231,
+ "hora": "tarde",
+ "tema": "prioridad",
+ "tipos": [
+  "sem_rojo",
+  "ceda_otro",
+  "der_sin"
+ ],
+ "intro": "¿Aprobarías el práctico? Tres cruces, tres segundos.",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 32.31,
+ "cruces": [
+  {
+   "tipo": "sem_rojo",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes pasar?",
+   "rotulo": "SEMÁFORO EN ROJO: ESPERA",
+   "q": "Cruce uno. ¿Puedes pasar?",
+   "escena": "cruce",
+   "r": "No. Rojo es rojo: te quedas parado.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.355708333333334,
+   "R": 7.355708333333334,
+   "tr": 7.455708333333334,
+   "E": 9.831125,
+   "L": 9.955708333333334
+  },
+  {
+   "tipo": "ceda_otro",
+   "lado": "izq",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE CEDA EL PASO: PASAS TÚ",
+   "q": "Cruce dos. ¿Quién tiene que ceder?",
+   "escena": "cruce",
+   "r": "Sí. Él tiene un ceda el paso: pasas tú.",
+   "T0": 12.155708333333333,
+   "tq": 12.355708333333332,
+   "C": 14.289541666666667,
+   "R": 17.289541666666665,
+   "tr": 17.389541666666666,
+   "E": 19.919875,
+   "L": 18.189541666666663
+  },
+  {
+   "tipo": "der_sin",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "SIN SEÑALES: PASA EL DE LA DERECHA",
+   "q": "Cruce tres. ¿Pasas tú o pasa él?",
+   "escena": "cruce",
+   "r": "No. No hay señales, y viene por tu derecha: pasa él.",
+   "T0": 20.389541666666666,
+   "tq": 20.589541666666666,
+   "C": 22.607666666666663,
+   "R": 25.607666666666663,
+   "tr": 25.707666666666665,
+   "E": 28.796625,
+   "L": 28.207666666666665
+  }
+ ]
+}
