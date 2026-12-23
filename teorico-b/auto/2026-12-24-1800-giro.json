@@ -1,0 +1,66 @@
+{
+ "seed": 202612242,
+ "hora": "tarde",
+ "tema": "giro",
+ "tipos": [
+  "r302_der",
+  "r303_der",
+  "r101_izq"
+ ],
+ "intro": "¿Sabes dónde puedes girar? Tres calles, tres segundos.",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 33.45,
+ "cruces": [
+  {
+   "tipo": "r302_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "R-302: PROHIBIDO GIRAR A LA DERECHA",
+   "q": "Calle uno. Quieres girar a la derecha. ¿Puedes?",
+   "escena": "giro",
+   "r": "No. Flecha a la derecha tachada: giro prohibido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.295083333333334,
+   "R": 8.295083333333334,
+   "tr": 8.395083333333334,
+   "E": 11.336375,
+   "L": 9.495083333333334
+  },
+  {
+   "tipo": "r303_der",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "SOLO PROHÍBE LA IZQUIERDA: SÍ PUEDES",
+   "q": "Calle dos. Ojo, que es trampa. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "Sí. Esa señal solo prohíbe girar a la izquierda.",
+   "T0": 11.695083333333333,
+   "tq": 11.895083333333332,
+   "C": 14.985874999999998,
+   "R": 17.985875,
+   "tr": 18.085875,
+   "E": 21.078666666666667,
+   "L": 19.185875
+  },
+  {
+   "tipo": "r101_izq",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Calle tres. Quieres entrar en esa calle de la izquierda. ¿Puedes?",
+   "escena": "giro",
+   "r": "No. Esa calle tiene entrada prohibida.",
+   "T0": 21.385875000000002,
+   "tq": 21.585875,
+   "C": 24.842291666666668,
+   "R": 27.842291666666668,
+   "tr": 27.94229166666667,
+   "E": 30.47641666666667,
+   "L": 29.042291666666667
+  }
+ ]
+}
