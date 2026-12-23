@@ -1280,16 +1280,16 @@ MAYOR = dict(P["stand"]); MAYOR.update(head=(14, -286), neck=(10, -250), le=(-14
 CARGA = dict(P["stand"]); CARGA.update(head=(18, -272), neck=(14, -236), hip=(0, -126), le=(-4, -180), lh=(30, -150), re=(40, -184), rh=(62, -150), lk=(-10, -62), rk=(18, -62))  # carga peso delante, encorvada
 LLEVA = dict(P["stand"]); LLEVA.update(le=(-6, -196), lh=(30, -172), re=(44, -198), rh=(66, -172))   # lleva algo delante, erguido
 
-def velo(d, x, p, k=1.0, col=CREAM, alpha=255, y0=GY, linea=(24, 28, 36)):
+def velo(d, x, p, k=1.0, col=CREAM, alpha=255, y0=GY, linea=(24, 28, 36), ancho=58, cara=True, drape=30):
     """Pañuelo sobre la cabeza de una figura (madre). Dibujar DESPUÉS de mini_figure/figure con la misma pose y escala."""
     if alpha <= 0: return
     hx, hy = x + p["head"][0] * k, y0 + p["head"][1] * k
     nx, ny = x + p["neck"][0] * k, y0 + p["neck"][1] * k
     c = col + (int(alpha),); r = 40 * k
     d.ellipse([(hx - r) * S, (hy - r - 4 * k) * S, (hx + r) * S, (hy + r - 4 * k) * S], fill=c)
-    d.polygon([((hx - r) * S, hy * S), ((hx + r) * S, hy * S), ((nx + 58 * k) * S, (ny + 30 * k) * S), ((nx - 58 * k) * S, (ny + 30 * k) * S)], fill=c)
+    d.polygon([((hx - r) * S, hy * S), ((hx + r) * S, hy * S), ((nx + ancho * k) * S, (ny + drape * k) * S), ((nx - ancho * k) * S, (ny + drape * k) * S)], fill=c)
     ri = 25 * k
-    d.ellipse([(hx - ri) * S, (hy - ri + 4 * k) * S, (hx + ri) * S, (hy + ri + 4 * k) * S], outline=linea + (int(alpha * 0.8),), width=int(3 * S))
+    if cara: d.ellipse([(hx - ri) * S, (hy - ri + 4 * k) * S, (hx + ri) * S, (hy + ri + 4 * k) * S], outline=linea + (int(alpha * 0.8),), width=int(3 * S))
 
 def madre(d, x, p, k=0.9, col=CREAM, alpha=255, gris=0.0):
     """Madre: figura con pañuelo. gris 0..1 la apaga (sola, triste)."""
@@ -4151,3 +4151,124 @@ def letras_vuelan(d, txt, x, y, u, t, size=30, seed=3, col=(150, 144, 160), alph
         py = y + hacia[1] * uu * rnd.uniform(60, 260) - 80 * math.sin(math.pi * uu)
         al = alpha * (1 - uu * 0.85)
         spaced(d, ch, px, py, int(size * (1 - 0.3 * uu)), al, col=col)
+
+# ---------------- piezas del 25 dic 2026 (dua de protección para los hijos; María bajo la palmera) ----------------
+ARROPA = dict(P["stand"]); ARROPA.update(head=(-34, -262), neck=(-26, -226), hip=(0, -126), le=(-60, -170), lh=(-100, -120), re=(-46, -176), rh=(-92, -114))   # se inclina hacia la izquierda y arropa (manos en x-96, GY-116)
+MANO_ENCIMA = dict(ARROPA); MANO_ENCIMA.update(le=(-40, -196), lh=(-30, -150), re=(-66, -178), rh=(-110, -134))                  # una mano sobre la cabeza del niño (x-110, GY-134), la otra junto al pecho
+
+def ojo_mal(d, g, x, y, k, t, cierra=0.0, alpha=255, col=(200, 120, 130), r=30):
+    """Mal de ojo: ojo almendrado que se abre en una ventana y mira (k 0..1 aparece; cierra 0..1 lo cierra y se apaga)."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha * k * (1 - 0.7 * cierra)); ab = max(0.04, (1 - cierra) * (0.75 + 0.25 * math.sin(t * 3)))
+    pts_t = [(x + r * 1.5 * math.cos(math.pi - math.pi * i / 16), y - r * ab * math.sin(math.pi * i / 16)) for i in range(17)]
+    pts_b = [(x + r * 1.5 * math.cos(math.pi * i / 16), y + r * ab * math.sin(math.pi * i / 16)) for i in range(17)]
+    d.polygon([(p * S, q * S) for p, q in pts_t + pts_b], fill=(28, 20, 30, a), outline=col + (a,))
+    if ab > 0.2:
+        pr = r * 0.45 * min(1, ab * 1.4); dx = 8 * math.sin(t * 1.3)
+        d.ellipse([(x + dx - pr) * S, (y - pr) * S, (x + dx + pr) * S, (y + pr) * S], fill=col + (a,))
+        d.ellipse([(x + dx - pr * 0.4) * S, (y - pr * 0.4) * S, (x + dx + pr * 0.4) * S, (y + pr * 0.4) * S], fill=(20, 10, 16, a))
+    g.ellipse([x - r * 2.4, y - r * 1.6, x + r * 2.4, y + r * 1.6], fill=(220, 80, 90, int(70 * k * (1 - cierra) * alpha / 255)))
+
+def escorpion(d, x, y, k=1.0, t=0.0, alpha=255, lado=1, andar=1.0, col=(150, 132, 120)):
+    """Bicho venenoso (escorpión) de perfil en el suelo: cuerpo, pinzas y cola curvada con aguijón. lado=1 mira a la derecha."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); c = col + (a,); L = lado
+    def P_(px, py): return ((x + L * px * k) * S, (y + py * k) * S)
+    lw = max(2, int(3 * k * S))
+    for i in range(4):                                                       # patas
+        ph = math.sin(t * 14 + i * 1.7) * 4 * andar
+        bx = -14 + 9 * i
+        d.line([P_(bx, -8), P_(bx - 6 + ph, -14), P_(bx - 10 + ph, 0)], fill=c, width=lw, joint="curve")
+    d.ellipse([P_(-22, -18)[0], P_(-22, -18)[1], P_(14, -4)[0], P_(14, -4)[1]] if L > 0 else [P_(14, -18)[0], P_(14, -18)[1], P_(-22, -4)[0], P_(-22, -4)[1]], fill=c)
+    tail = [(-22, -11), (-34, -16), (-42, -28), (-40, -42), (-30, -50), (-20, -46)]
+    sw = 3 * math.sin(t * 5)
+    d.line([P_(px, py + (sw if j > 2 else 0)) for j, (px, py) in enumerate(tail)], fill=c, width=max(2, int(5 * k * S)), joint="curve")
+    d.polygon([P_(-20, -46 + sw), P_(-12, -40 + sw), P_(-18, -38 + sw)], fill=(210, 90, 90, a))     # aguijón
+    for s_ in (-1, 1):                                                       # pinzas
+        d.line([P_(12, -12), P_(24, -16 + 4 * s_), P_(32, -12 + 6 * s_)], fill=c, width=lw, joint="curve")
+        d.ellipse([P_(28, -16 + 6 * s_)[0] - 4 * k * S, P_(28, -16 + 6 * s_)[1] - 4 * k * S, P_(28, -16 + 6 * s_)[0] + 4 * k * S, P_(28, -16 + 6 * s_)[1] + 4 * k * S], fill=c)
+
+def anillos_dua(d, g, x, y0, ks, textos, t, rs=(150, 205, 260), ry=0.9, col=(130, 240, 232), size=22):
+    """Tres cúpulas de luz concéntricas sobre una cama (centro x, base y0), cada una con su palabra en la cima.
+    ks: lista 0..1 por anillo (aparece). textos: lo que protege cada anillo («SHAITÁN», «BICHOS», «MAL DE OJO»)."""
+    for i, (k, r, txt) in enumerate(zip(ks, rs, textos)):
+        if k <= 0: continue
+        a = int(220 * k); rr = r * (0.7 + 0.3 * k) + 3 * math.sin(t * 2.5 + i)
+        d.arc([(x - rr) * S, (y0 - rr * ry) * S, (x + rr) * S, (y0 + rr * ry) * S], 180, 360, fill=col + (a,), width=int((5 - i) * S))
+        g.ellipse([x - rr, y0 - rr * ry, x + rr, y0 + 20], fill=col + (int(26 * k),))
+        for j in range(6):
+            ang = math.pi + ((t * (0.35 + 0.12 * i) + j / 6 + i * 0.3) % 1) * math.pi
+            px, py = x + rr * math.cos(ang), y0 + rr * ry * math.sin(ang)
+            d.ellipse([(px - 3.5) * S, (py - 3.5) * S, (px + 3.5) * S, (py + 3.5) * S], fill=(220, 255, 250, int(a * 0.9)))
+        if txt:
+            ty = y0 - rr * ry - 2
+            tw = len(txt) * size * 0.82 + 22
+            d.rounded_rectangle([(x - tw / 2) * S, (ty - size * 0.75) * S, (x + tw / 2) * S, (ty + size * 0.75) * S], radius=int(size * 0.75 * S), fill=(14, 30, 36, a))
+            spaced(d, txt, x, ty, size, a, track=0.22, col=(190, 250, 245))
+
+def palmera(d, g, x, h, t, sway=0.0, datiles=1.0, luz=0.0, col=CREAM, alpha=255, curva=46):
+    """Palmera de trazo: tronco anillado y algo curvo, copa de hojas largas que cuelgan y racimos de dátiles.
+    sway = balanceo (−1..1, p. ej. al sacudirla); datiles 0..1 los racimos que quedan; luz 0..1 la vuelve turquesa.
+    Devuelve (cx, cy) de la copa."""
+    if alpha <= 0: return x, GY - h
+    a = int(alpha); c = tuple(int(lerp(p, q_, luz)) for p, q_ in zip(col, (170, 248, 238))) + (a,)
+    n = 16; pts = []
+    for i in range(n + 1):
+        u = i / n
+        pts.append((x + curva * math.sin(u * 1.4) + sway * 26 * u * u, GY - h * u))
+    for i in range(n):                                                        # tronco que se estrecha, con anillos
+        w0 = lerp(30, 16, i / n)
+        d.line([(pts[i][0] * S, pts[i][1] * S), (pts[i + 1][0] * S, pts[i + 1][1] * S)], fill=c, width=int(w0 * S))
+        if i % 1 == 0 and i > 0:
+            px, py = pts[i]; ww = w0 * 0.55
+            d.line([((px - ww) * S, (py - 3) * S), ((px + ww) * S, (py + 3) * S)], fill=(24, 30, 38, int(a * 0.8)), width=int(2.5 * S))
+    cx, cy = pts[-1]
+    for j, ang in enumerate((-170, -140, -110, -70, -40, -10, 200, 160)):     # hojas
+        an = math.radians(ang) + 0.06 * math.sin(t * 1.6 + j) + 0.18 * sway
+        L = 230 if j < 6 else 190
+        lp = []
+        for k_ in range(13):
+            u = k_ / 12
+            lp.append((cx + math.cos(an) * L * u, cy + math.sin(an) * L * u + 120 * u * u * (1 if abs(math.cos(an)) > 0.3 else 0.6)))
+        d.line([(p * S, q * S) for p, q in lp], fill=c, width=int(6 * S), joint="curve")
+        for k_ in range(2, 12):                                               # foliolos
+            px, py = lp[k_]; u = k_ / 12; ll = 46 * (1 - u * 0.6)
+            for s_ in (-1, 1):
+                pa = an + s_ * 1.0
+                d.line([(px * S, py * S), ((px + math.cos(pa + 0.9 * s_) * ll * 0.3) * S, (py + ll * (0.55 + 0.2 * s_)) * S)], fill=c[:3] + (int(a * 0.85),), width=int(3 * S))
+    if datiles > 0:                                                           # racimos de dátiles
+        for bx in (-34, 30):
+            for i, (ox, oy) in enumerate(((-12, 0), (0, 0), (12, 0), (-6, 14), (6, 14), (-12, 14), (12, 14), (0, 28), (-6, 40), (6, 28))):
+                dx = bx + ox + sway * 10; dy = 30 + oy
+                r = 6
+                d.ellipse([(cx + dx - r) * S, (cy + dy - r * 1.3) * S, (cx + dx + r) * S, (cy + dy + r * 1.3) * S], fill=(222, 170, 92, int(a * datiles)))
+            g.ellipse([cx + bx - 40, cy + 10, cx + bx + 40, cy + 90], fill=(250, 210, 120, int(70 * datiles * alpha / 255)))
+    if luz > 0: g.ellipse([cx - 260, cy - 140, cx + 260, cy + 180], fill=(90, 235, 228, int(70 * luz)))
+    return cx, cy
+
+def datil(d, g, x, y, ang=0.0, alpha=255, r=8, brillo=1.0):
+    """Dátil fresco (dorado), girado ang rad, con un brillo cálido."""
+    if alpha <= 0: return
+    pts = [(x + math.cos(ang) * r * 1.35 * math.cos(u) - math.sin(ang) * r * math.sin(u), y + math.sin(ang) * r * 1.35 * math.cos(u) + math.cos(ang) * r * math.sin(u)) for u in [i * math.pi / 8 for i in range(16)]]
+    d.polygon([(p * S, q * S) for p, q in pts], fill=(226, 172, 92, int(alpha)), outline=(255, 230, 170, int(alpha * 0.8)))
+    g.ellipse([x - 24, y - 24, x + 24, y + 24], fill=(250, 215, 130, int(80 * brillo * alpha / 255)))
+
+def arroyo_luz(d, g, x0, x1, y, k, t, ancho=26, alpha=255, col=(130, 245, 238), seed=4):
+    """Arroyo de luz que corre de x0 a x1 a la altura y (bajo tierra o sobre el suelo). k 0..1: cuánto ha avanzado la cabeza."""
+    if k <= 0 or alpha <= 0: return
+    xe = lerp(x0, x1, k); n = max(2, int(abs(xe - x0) / 14)); a = int(alpha)
+    top, bot = [], []
+    for i in range(n + 1):
+        u = i / n; xx = lerp(x0, xe, u)
+        ww = ancho * (0.55 + 0.45 * math.sin(math.pi * min(1, u * 1.3))) * (0.3 + 0.7 * min(1, (1 - u) * 6 + 0.2))
+        yy = y + 8 * math.sin(xx * 0.018 + t * 2.2)
+        top.append((xx * S, (yy - ww / 2) * S)); bot.append((xx * S, (yy + ww / 2) * S))
+    d.polygon(top + bot[::-1], fill=col + (int(a * 0.55),))
+    d.line(top, fill=(225, 255, 250, int(a * 0.9)), width=int(2.5 * S), joint="curve")
+    rnd = random.Random(seed)
+    for i in range(int(n * 0.6)):                                             # brillos que corren con el agua
+        ph = rnd.random(); u = (ph + t * 0.35 * (1 if x1 > x0 else 1)) % 1
+        xx = lerp(x0, xe, u); yy = y + 8 * math.sin(xx * 0.018 + t * 2.2) + rnd.uniform(-ancho * 0.25, ancho * 0.25)
+        rr = rnd.uniform(2, 4)
+        d.ellipse([(xx - rr * 2) * S, (yy - rr) * S, (xx + rr * 2) * S, (yy + rr) * S], fill=(235, 255, 252, int(a * 0.9)))
+    g.line([(lerp(x0, xe, i / 8), y) for i in range(9)], fill=(90, 235, 228, int(110 * alpha / 255)), width=int(ancho * 2.4))

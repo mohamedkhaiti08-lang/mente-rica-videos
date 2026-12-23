@@ -1,0 +1,62 @@
+{
+ "lines": [
+  "¿Sabes qué oyó María… sola, bajo una palmera?",
+  "Noche. Dolor. Nadie a su lado.",
+  "Dijo: ojalá… me hubieran olvidado.",
+  "¿Quién la va a ayudar?",
+  "Una voz le dijo: no estés triste. Tu Señor ha puesto un arroyo a tus pies.",
+  "Sacude la palmera… y caerán dátiles frescos.",
+  "Come, bebe… y alegra tus ojos.",
+  "Cuando crees que estás solo… Alá ya lo tiene preparado.",
+  "¿Sabías que María tiene una sura con su nombre?"
+ ],
+ "starts": [
+  0.3,
+  3.03,
+  5.04,
+  7.25,
+  9.6,
+  13.84,
+  16.7,
+  18.94,
+  22.28
+ ],
+ "ends": [
+  2.73,
+  4.74,
+  6.95,
+  8.5,
+  13.54,
+  16.4,
+  18.58,
+  21.93,
+  24.73
+ ],
+ "duration": 26.53,
+ "sfx": [
+  {
+   "t": 9.7,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 9.85,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 15.44,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 18.990000000000002,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

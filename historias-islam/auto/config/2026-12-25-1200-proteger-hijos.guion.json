@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "¿Sabes qué palabras decía el Profeta… para proteger a sus nietos?",
+  "De noche. Uno arropa a su hijo… y apaga la luz.",
+  "El otro le pone la mano encima… y dice unas palabras.",
+  "Día diez. Algo se acerca a la ventana.",
+  "¿Qué palabras son?",
+  "Os pongo bajo las palabras perfectas de Alá… de todo shaitán, de todo bicho… y de todo mal de ojo.",
+  "Así protegía el Profeta, la paz sea con él, a Hasan y a Husain… como Ibrahim a sus hijos.",
+  "Día treinta. El otro también las aprende.",
+  "Guárdalas… y dilas cada noche.",
+  "¿Y tú? ¿Se las dices a los tuyos?"
+ ],
+ "starts": [
+  0.3,
+  4.01,
+  6.75,
+  10.06,
+  12.44,
+  14.68,
+  20.19,
+  25.47,
+  28.04,
+  30.2
+ ],
+ "ends": [
+  3.71,
+  6.45,
+  9.61,
+  12.14,
+  13.48,
+  19.84,
+  25.07,
+  27.69,
+  29.84,
+  31.99
+ ],
+ "duration": 33.89,
+ "sfx": [
+  {
+   "t": 18.210204081632654,
+   "f": 660,
+   "dur": 1.6,
+   "v": 0.06
+  },
+  {
+   "t": 19.235102040816326,
+   "f": 880,
+   "dur": 1.6,
+   "v": 0.055
+  },
+  {
+   "t": 20.437142857142856,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 26.669999999999998,
+   "f": 1320,
+   "dur": 1.4,
+   "v": 0.05
+  },
+  {
+   "t": 28.09,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
