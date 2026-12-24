@@ -1,0 +1,66 @@
+{
+ "seed": 202612252,
+ "hora": "tarde",
+ "tema": "aparcar",
+ "tipos": [
+  "amarilla_cont_parar",
+  "r308_parar",
+  "paso_cebra"
+ ],
+ "intro": "Parar o aparcar. ¿Sabes la diferencia?",
+ "final": "¿Cuántas has acertado? Dímelo en comentarios.",
+ "dur": 34.12,
+ "cruces": [
+  {
+   "tipo": "amarilla_cont_parar",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "AMARILLA CONTINUA: NI PARAR NI APARCAR",
+   "q": "Sitio uno. No vas a aparcar, solo parar. ¿Puedes?",
+   "escena": "aparcar",
+   "r": "No. Con línea amarilla continua no puedes ni parar.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.513625000000001,
+   "R": 8.513625000000001,
+   "tr": 8.613625,
+   "E": 11.777458333333334,
+   "L": 9.713625
+  },
+  {
+   "tipo": "r308_parar",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "R-308: PARAR SÍ, APARCAR NO",
+   "q": "Sitio dos. Ojo, que es trampa. ¿Puedes parar aquí un momento?",
+   "escena": "aparcar",
+   "r": "Sí. Esa señal prohíbe aparcar, pero puedes parar.",
+   "T0": 11.913625,
+   "tq": 12.113624999999999,
+   "C": 15.35375,
+   "R": 18.353749999999998,
+   "tr": 18.45375,
+   "E": 21.567333333333334,
+   "L": 19.553749999999997
+  },
+  {
+   "tipo": "paso_cebra",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes parar un momento?",
+   "rotulo": "PASO DE PEATONES: NI PARAR NI APARCAR",
+   "q": "Sitio tres. Es solo un segundo. ¿Puedes parar aquí?",
+   "escena": "aparcar",
+   "r": "No. En un paso de peatones no puedes ni parar.",
+   "T0": 21.75375,
+   "tq": 21.95375,
+   "C": 24.592041666666663,
+   "R": 27.592041666666663,
+   "tr": 27.692041666666665,
+   "E": 30.606499999999997,
+   "L": 28.792041666666663
+  }
+ ]
+}
