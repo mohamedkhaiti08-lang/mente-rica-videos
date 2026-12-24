@@ -4272,3 +4272,84 @@ def arroyo_luz(d, g, x0, x1, y, k, t, ancho=26, alpha=255, col=(130, 245, 238), 
         rr = rnd.uniform(2, 4)
         d.ellipse([(xx - rr * 2) * S, (yy - rr) * S, (xx + rr * 2) * S, (yy + rr) * S], fill=(235, 255, 252, int(a * 0.9)))
     g.line([(lerp(x0, xe, i / 8), y) for i in range(9)], fill=(90, 235, 228, int(110 * alpha / 255)), width=int(ancho * 2.4))
+
+# ---------------- 26 dic 2026: tres suras ×3 · perro de la cueva ----------------
+def tres_veces(d, g, x, y, n, t, size=30, col=(150, 245, 238)):
+    """Contador de tres puntos «×1 ×2 ×3»: n 0..3 (fraccionario) enciende cada punto con un pulso de luz."""
+    if n <= 0: return
+    for i in range(3):
+        k = max(0.0, min(1.0, n - i)); px = x + (i - 1) * 74
+        d.ellipse([(px - 13) * S, (y - 13) * S, (px + 13) * S, (y + 13) * S], outline=col + (int(120 + 120 * min(1, n)),), width=int(3 * S))
+        if k > 0:
+            r = 9 + 5 * max(0, 1 - abs(n - i - 0.5) * 2)
+            d.ellipse([(px - r) * S, (y - r) * S, (px + r) * S, (y + r) * S], fill=col + (int(255 * k),))
+            g.ellipse([px - 34, y - 34, px + 34, y + 34], fill=col + (int(70 * k),))
+    if n >= 0.2: spaced(d, "×" + str(min(3, max(1, int(math.ceil(n - 0.001))))), x, y - 46, size, 230 * min(1, n * 2), track=0.2, col=col)
+
+def montana_cueva(d, g, x0, x1, pico, t, luz=0.0, boca=(560, 640), camara=(640, 1010, 230), alpha=255, col=CREAM):
+    """Montaña de líneas (de x0 a x1, cima en pico=(x, y)) cortada por dentro: se ve una cueva (camara=(xa, xb, alto)) con
+    la boca abierta a la izquierda (boca=(xa, xb)). luz 0..1 llena la cueva de una calma turquesa (misericordia)."""
+    a = int(alpha); c = col + (a,); px, py = pico
+    pts = [(x0, GY)]
+    for i in range(1, 30):
+        u = i / 30; xx = lerp(x0, x1, u)
+        if xx < px: yy = lerp(GY, py, ((xx - x0) / (px - x0)) ** 0.8)
+        else: yy = lerp(py, GY - 330, ((xx - px) / (x1 - px)) ** 1.2)
+        yy += 9 * math.sin(xx / 37) + 5 * math.sin(xx / 13)
+        pts.append((xx, yy))
+    pts.append((x1, GY - 330)); pts.append((x1, GY))
+    d.polygon([(p[0] * S, p[1] * S) for p in pts], fill=(20, 24, 33, a))
+    d.line([(p[0] * S, p[1] * S) for p in pts[:-1]], fill=c, width=int(6 * S), joint="curve")
+    xa, xb, h = camara; ba, bb = boca
+    # la cueva: bóveda irregular cortada en la roca
+    cv = [(ba, GY)]
+    for i in range(0, 25):
+        u = i / 24; xx = lerp(ba + 10, xb, u)
+        yy = GY - (h * 0.62 if xx < xa else h) * math.sin(math.pi * min(1, (xx - ba) / (xb - ba)) ** 0.85) ** 0.6 + 6 * math.sin(xx / 21)
+        cv.append((xx, yy))
+    cv.append((xb, GY))
+    d.polygon([(p[0] * S, p[1] * S) for p in cv], fill=(10, 13, 19, a))
+    d.line([(p[0] * S, p[1] * S) for p in cv], fill=(150, 150, 150, int(a * 0.75)), width=int(4 * S), joint="curve")
+    if luz > 0:
+        g.ellipse([xa - 40, GY - h - 20, xb + 10, GY + 40], fill=(90, 235, 228, int(80 * luz)))
+        for i in range(14):                                       # motas de calma que flotan en la cueva
+            ph = (t * 0.12 + i / 14) % 1; mx = lerp(xa + 20, xb - 30, (i * 0.618) % 1) + 8 * math.sin(t + i)
+            my = GY - 20 - ph * (h - 40); r = 3 + 2 * math.sin(t * 2 + i)
+            d.ellipse([(mx - r) * S, (my - r) * S, (mx + r) * S, (my + r) * S], fill=(190, 255, 250, int(200 * luz * math.sin(math.pi * ph))))
+
+def ciudad_epoca(d, g, x0, x1, era, t, alpha=255, col=CREAM):
+    """Ciudad que cambia con los siglos (timelapse). era 0: casitas con ventanas encendidas; 1: ruinas; 2: ciudad nueva con
+    cúpulas y torres. Valores intermedios funden una época en la siguiente (las paredes bajan y suben)."""
+    def peso(e): return max(0.0, 1 - abs(era - e))
+    w = x1 - x0
+    k0, k1, k2 = peso(0), peso(1), peso(2)
+    if k0 > 0:                                                    # casitas
+        for i, (u, ww, hh) in enumerate(((0.02, 0.26, 150), (0.34, 0.3, 200), (0.70, 0.27, 130))):
+            a = int(alpha * k0); xa = x0 + u * w; xb = xa + ww * w; top = GY - hh * (0.4 + 0.6 * k0)
+            c = col + (a,)
+            d.line([(xa * S, GY * S), (xa * S, top * S), (xb * S, top * S), (xb * S, GY * S)], fill=c, width=int(5 * S), joint="curve")
+            d.line([((xa - 12) * S, top * S), (((xa + xb) / 2) * S, (top - 55 * k0) * S), ((xb + 12) * S, top * S)], fill=c, width=int(5 * S), joint="curve")
+            wx = (xa + xb) / 2; wy = top + 45
+            d.rectangle([(wx - 18) * S, (wy - 18) * S, (wx + 18) * S, (wy + 18) * S], fill=(250, 215, 140, int(a * 0.85)))
+            g.ellipse([wx - 50, wy - 50, wx + 50, wy + 50], fill=(250, 210, 130, int(60 * k0)))
+    if k1 > 0:                                                    # ruinas: muros rotos y piedras
+        a = int(alpha * k1); c = (170, 168, 172, a)
+        for i, (u, hh) in enumerate(((0.05, 90), (0.2, 50), (0.4, 120), (0.55, 40), (0.75, 80), (0.9, 30))):
+            xx = x0 + u * w; top = GY - hh * k1
+            d.line([(xx * S, GY * S), (xx * S, top * S), ((xx + 28) * S, (top + 18) * S)], fill=c, width=int(5 * S), joint="curve")
+        for i in range(7):
+            xx = x0 + (i * 0.137 + 0.03) * w; piedra(d, xx, GY - 10, r=12 + 4 * (i % 3), alpha=a, rot=i)
+    if k2 > 0:                                                    # ciudad nueva: torres y cúpulas
+        a = int(alpha * k2); c = col + (a,)
+        for i, (u, ww, hh, cup) in enumerate(((0.0, 0.18, 260, False), (0.22, 0.30, 170, True), (0.56, 0.14, 330, False), (0.74, 0.24, 200, True))):
+            xa = x0 + u * w; xb = xa + ww * w; top = GY - hh * (0.3 + 0.7 * k2)
+            d.line([(xa * S, GY * S), (xa * S, top * S), (xb * S, top * S), (xb * S, GY * S)], fill=c, width=int(5 * S), joint="curve")
+            if cup:
+                r = (xb - xa) / 2
+                d.arc([xa * S, (top - r) * S, xb * S, (top + r) * S], 180, 360, fill=c, width=int(5 * S))
+            for j in range(int(hh / 70)):
+                wy = top + 30 + j * 60
+                if wy > GY - 30: break
+                on = (math.sin(t * 1.7 + i * 3 + j * 1.3) > -0.2)
+                d.rectangle([((xa + xb) / 2 - 12) * S, (wy - 12) * S, ((xa + xb) / 2 + 12) * S, (wy + 12) * S],
+                            fill=(250, 215, 140, int(a * (0.85 if on else 0.15))))

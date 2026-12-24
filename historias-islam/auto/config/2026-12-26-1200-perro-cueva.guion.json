@@ -1,0 +1,62 @@
+{
+ "lines": [
+  "¿Sabes qué perro sale en el Corán… guardando una cueva?",
+  "Unos jóvenes se refugian en una cueva, por su fe.",
+  "Alá les hace dormir… y su perro se tumba en la entrada.",
+  "Fuera pasan los años. Cien… doscientos…",
+  "¿Cuánto tiempo crees que durmieron?",
+  "Trescientos años… y nueve más.",
+  "Y el Corán no se olvidó… ni de su perro.",
+  "Quien se refugia en Alá… Alá lo guarda.",
+  "¿Cuántos años habrías dicho tú? Comenta."
+ ],
+ "starts": [
+  0.3,
+  3.34,
+  6.25,
+  9.26,
+  11.68,
+  14.72,
+  17.22,
+  19.63,
+  22.04
+ ],
+ "ends": [
+  3.04,
+  6.0,
+  9.01,
+  11.47,
+  13.62,
+  16.62,
+  19.33,
+  21.68,
+  24.14
+ ],
+ "duration": 26.04,
+ "sfx": [
+  {
+   "t": 14.770000000000001,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 14.92,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 18.82,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 19.68,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

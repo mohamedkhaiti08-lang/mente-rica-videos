@@ -1,0 +1,83 @@
+{
+ "lines": [
+  "¿Sabes qué tres suras… le bastan a un musulmán para todo?",
+  "Noche de lluvia. Uno sale sin decir nada.",
+  "El otro, antes de salir, recita tres suras… tres veces.",
+  "Día diez. La noche es más oscura.",
+  "¿Qué tiene él… que el otro no tiene?",
+  "En una noche así, el Profeta, la paz sea con él, dijo:",
+  "Recita las tres últimas suras, tres veces, tarde y mañana. Te bastarán para todo.",
+  "Día treinta. El otro también las recita.",
+  "Tres suras. Tres veces.",
+  "¿Y tú? ¿Las dices cada mañana… y cada noche?"
+ ],
+ "starts": [
+  0.3,
+  3.64,
+  6.25,
+  10.59,
+  12.75,
+  15.84,
+  18.98,
+  23.9,
+  26.67,
+  28.45
+ ],
+ "ends": [
+  3.34,
+  5.96,
+  9.38,
+  12.5,
+  14.54,
+  18.68,
+  23.44,
+  26.07,
+  28.11,
+  30.94
+ ],
+ "duration": 32.84,
+ "sfx": [
+  {
+   "t": 8.65,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 9.35,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 10.0,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.05
+  },
+  {
+   "t": 19.080000000000002,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 19.23,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 25.299999999999997,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 26.720000000000002,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
