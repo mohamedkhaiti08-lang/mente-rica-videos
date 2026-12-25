@@ -1,0 +1,66 @@
+{
+ "seed": 202612261,
+ "hora": "tarde",
+ "tema": "mezcla",
+ "tipos": [
+  "r303_izq",
+  "zigzag",
+  "sem_verde"
+ ],
+ "intro": "Tres pruebas distintas. ¿Las pasas todas?",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 34.09,
+ "cruces": [
+  {
+   "tipo": "r303_izq",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "R-303: PROHIBIDO GIRAR A LA IZQUIERDA",
+   "q": "Prueba uno. ¿Giras a la izquierda?",
+   "escena": "giro",
+   "r": "No. Flecha a la izquierda tachada: prohibido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 4.683041666666667,
+   "R": 7.683041666666667,
+   "tr": 7.783041666666667,
+   "E": 10.359708333333334,
+   "L": 8.883041666666667
+  },
+  {
+   "tipo": "zigzag",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "ZIGZAG AMARILLO: PROHIBIDO ESTACIONAR",
+   "q": "Prueba dos. Hueco libre. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. El zigzag amarillo prohíbe estacionar: está reservado.",
+   "T0": 11.083041666666666,
+   "tq": 11.283041666666666,
+   "C": 13.799249999999999,
+   "R": 16.79925,
+   "tr": 16.899250000000002,
+   "E": 20.513708333333334,
+   "L": 17.99925
+  },
+  {
+   "tipo": "sem_verde",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "EL SEMÁFORO MANDA: PASAS TÚ",
+   "q": "Prueba tres. Viene uno por la derecha. ¿Tienes prioridad?",
+   "escena": "cruce",
+   "r": "Sí. El semáforo manda más que la regla de la derecha: pasas tú.",
+   "T0": 21.19925,
+   "tq": 21.39925,
+   "C": 24.379999999999995,
+   "R": 27.379999999999995,
+   "tr": 27.479999999999997,
+   "E": 31.117999999999995,
+   "L": 28.279999999999994
+  }
+ ]
+}
