@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes qué es una estrella fugaz… según el islam?",
+  "Pasa una. Uno pide un deseo… y mira su horóscopo.",
+  "El otro dice: Subjanalá.",
+  "Día diez. Se cree todo lo que le dice.",
+  "¿Y si esa estrella… persiguiera a alguien?",
+  "El Profeta, la paz sea con él, dijo: no caen por la vida ni por la muerte de nadie.",
+  "Los demonios intentan escuchar el cielo… y les lanzan estrellas.",
+  "Lo poco que roban… lo mezclan con mentiras.",
+  "Día treinta. El futuro solo lo sabe Alá.",
+  "¿Y tú? ¿Has pedido alguna vez un deseo a una estrella?"
+ ],
+ "starts": [
+  0.3,
+  3.09,
+  6.08,
+  8.06,
+  10.48,
+  14.01,
+  18.75,
+  22.58,
+  25.52,
+  28.23
+ ],
+ "ends": [
+  2.79,
+  5.73,
+  7.67,
+  10.18,
+  12.71,
+  18.45,
+  22.28,
+  25.07,
+  27.83,
+  31.07
+ ],
+ "duration": 32.97,
+ "sfx": [
+  {
+   "t": 14.11,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 14.26,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 20.75,
+   "f": 1320,
+   "dur": 1.0,
+   "v": 0.045
+  },
+  {
+   "t": 25.82,
+   "f": 990,
+   "dur": 1.6,
+   "v": 0.05
+  }
+ ]
+}

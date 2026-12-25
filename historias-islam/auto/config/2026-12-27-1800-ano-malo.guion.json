@@ -1,0 +1,62 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán nunca dice: qué año más malo?",
+  "Día uno. A los dos les sale todo mal.",
+  "Uno grita: ¡qué año más malo! El otro dice: oh Alá, tráeme lo mejor.",
+  "¿A quién está insultando de verdad?",
+  "Alá dice: el hijo de Adán insulta al tiempo… y Yo soy el tiempo.",
+  "Yo hago girar la noche y el día.",
+  "Día trescientos sesenta y cinco. Lo que pidió… le llega.",
+  "No insultes al tiempo.",
+  "¿Y tú? ¿Qué le pides a Alá para el año nuevo?"
+ ],
+ "starts": [
+  0.3,
+  3.54,
+  5.93,
+  10.02,
+  13.1,
+  16.81,
+  19.0,
+  22.42,
+  24.14
+ ],
+ "ends": [
+  3.24,
+  5.63,
+  9.67,
+  11.8,
+  16.56,
+  18.65,
+  22.07,
+  23.84,
+  26.4
+ ],
+ "duration": 28.2,
+ "sfx": [
+  {
+   "t": 13.2,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 13.35,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 19.2,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 22.470000000000002,
+   "f": 990,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

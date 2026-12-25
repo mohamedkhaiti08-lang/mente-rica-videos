@@ -4353,3 +4353,90 @@ def ciudad_epoca(d, g, x0, x1, era, t, alpha=255, col=CREAM):
                 on = (math.sin(t * 1.7 + i * 3 + j * 1.3) > -0.2)
                 d.rectangle([((xa + xb) / 2 - 12) * S, (wy - 12) * S, ((xa + xb) / 2 + 12) * S, (wy + 12) * S],
                             fill=(250, 215, 140, int(a * (0.85 if on else 0.15))))
+
+# ---------------- piezas del 27 dic 2026 (estrella fugaz, sombras que suben a escuchar el cielo, mentiras que caen; calendario y rueda del tiempo) ----------------
+SOMBRA_C = (104, 94, 128)
+GRIS_M = (150, 144, 160)
+def estrella_fugaz(d, g, x0, y0, x1, y1, u, cola=0.38, r=9, col=(225, 255, 250), alpha=255):
+    """Estrella fugaz que cruza de (x0, y0) a (x1, y1) (u 0..1) con estela que se apaga."""
+    if u <= 0 or u >= 1.08 or alpha <= 0: return
+    uh = min(u, 1.0); hx, hy = lerp(x0, x1, uh), lerp(y0, y1, uh)
+    ut = max(0.0, u - cola); tx, ty = lerp(x0, x1, ut), lerp(y0, y1, ut)
+    fade = alpha * (1 - seg(u, 0.92, 1.08))
+    for j in range(12):
+        a0, a1 = j / 12, (j + 1) / 12
+        p0 = (lerp(tx, hx, a0), lerp(ty, hy, a0)); p1 = (lerp(tx, hx, a1), lerp(ty, hy, a1))
+        d.line([(p0[0] * S, p0[1] * S), (p1[0] * S, p1[1] * S)], fill=col + (int(fade * a1 * 0.9),), width=int((1 + 5 * a1) * S))
+    d.ellipse([(hx - r) * S, (hy - r) * S, (hx + r) * S, (hy + r) * S], fill=col + (int(fade),))
+    g.ellipse([hx - 40, hy - 40, hx + 40, hy + 40], fill=(120, 245, 238, int(170 * fade / 255)))
+
+def sombra_cielo(d, x, y, k, alpha, t, estira=0.0, seed=0, col=SOMBRA_C):
+    """Sombra pequeña que sube por el cielo para escuchar (pies en y). estira 0..1 alarga el cuello hacia arriba (escucha)."""
+    if alpha <= 0 or k <= 0: return
+    a = int(alpha); rnd = random.Random(seed)
+    for bx, by, rx, ry in [(0, -50, 46, 52), (-4, -120, 38, 50), (-6, -180 - 40 * estira, 28, 30 + 12 * estira)]:
+        jx = 3 * math.sin(t * 3 + by + seed); jy = 3 * math.cos(t * 2.3 + bx + seed)
+        d.ellipse([(x + (bx + jx - rx) * k) * S, (y + (by + jy - ry) * k) * S, (x + (bx + jx + rx) * k) * S, (y + (by + jy + ry) * k) * S], fill=col + (a,))
+    for i in range(5):                                       # jirones de humo que cuelgan
+        ph = (t * 0.6 + i / 5 + seed * 0.13) % 1
+        px = x + (rnd.uniform(-30, 30) + 8 * math.sin(t * 2 + i)) * k; py = y + (10 + ph * 70) * k
+        r = (12 - 6 * ph) * k
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=col + (int(a * 0.6 * (1 - ph)),))
+
+def mentiras_caen(d, g, x0, y0, x1, y1, u, t, n=14, seed=5, col=GRIS_M, verdad=(150, 245, 238)):
+    """Un punto de luz (lo que se robó) cae rodeado de muchos puntos grises (mentiras) hasta (x1, y1). u 0..1."""
+    if u <= 0 or u >= 1.15: return
+    rnd = random.Random(seed); uu = min(1.0, u); fade = 1 - seg(u, 1.0, 1.15)
+    cx, cy = lerp(x0, x1, uu), lerp(y0, y1, uu) - 60 * math.sin(math.pi * uu)
+    spread = 70 * (0.3 + 0.7 * min(1, uu * 2)) * (1 - 0.6 * seg(uu, 0.7, 1.0))
+    for i in range(n):
+        ang = rnd.uniform(0, 6.28) + t * 0.8; rr = rnd.uniform(0.35, 1.0) * spread
+        px, py = cx + math.cos(ang) * rr, cy + math.sin(ang) * rr * 0.8; r = rnd.uniform(6, 10)
+        d.ellipse([(px - r) * S, (py - r) * S, (px + r) * S, (py + r) * S], fill=col + (int(230 * fade),))
+    d.ellipse([(cx - 7) * S, (cy - 7) * S, (cx + 7) * S, (cy + 7) * S], fill=verdad + (int(255 * fade),))
+    g.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=verdad + (int(110 * fade),))
+
+def calendario(d, g, x, y, txt, alpha=255, w=176, h=146, col=CREAM, fondo=(20, 26, 36), brillo=0.0, flip=0.0, txt2=None, size=46):
+    """Hoja de calendario de pared con anillas y un año grande. flip 0..1: la hoja se levanta y aparece txt2 debajo."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    x0, y0, x1, y1 = x - w / 2, y - h / 2, x + w / 2, y + h / 2
+    if brillo > 0: g.rounded_rectangle([x0 - 30, y0 - 30, x1 + 30, y1 + 30], radius=30, fill=(120, 245, 238, int(150 * brillo * alpha / 255)))
+    d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=int(12 * S), fill=fondo + (a,), outline=c, width=int(4 * S))
+    d.rectangle([(x0 + 3) * S, (y0 + 3) * S, (x1 - 3) * S, (y0 + 34) * S], fill=(70, 84, 98, a))
+    for rx in (x0 + 40, x1 - 40):
+        d.rounded_rectangle([(rx - 6) * S, (y0 - 20) * S, (rx + 6) * S, (y0 + 12) * S], radius=int(6 * S), fill=c)
+    top = txt2 if (txt2 and flip > 0.5) else txt
+    col_t = tuple(int(lerp(p, q, brillo)) for p, q in zip(CREAM, (170, 250, 242)))
+    if flip <= 0 or flip >= 1:
+        spaced(d, top, x, y + 18, size, a, track=0.12, col=col_t)
+    else:                                                  # la hoja sube y se dobla
+        k = abs(math.cos(math.pi * flip))
+        hh = (h - 40) * k
+        if flip < 0.5:
+            d.rectangle([(x0 + 6) * S, (y1 - 6 - hh) * S, (x1 - 6) * S, (y1 - 6) * S], fill=(40, 48, 60, a))
+        else:
+            spaced(d, txt2, x, y + 18, size, a * (flip - 0.5) * 2, track=0.12, col=col_t)
+
+def rueda_tiempo(d, g, x, y, r, ang, k, t, alpha=255, col=(130, 240, 232)):
+    """Rueda del tiempo: un anillo de luz con el sol y la luna en lados opuestos que giran (ang en radianes; 0 = sol arriba)."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha * k); rr = r * (0.6 + 0.4 * k)
+    d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], outline=col + (a,), width=int(4 * S))
+    for i in range(12):                                     # marcas de las horas
+        q = i / 12 * 2 * math.pi + ang * 0.0
+        r0, r1 = rr - 12, rr + 2
+        d.line([((x + r0 * math.sin(q)) * S, (y - r0 * math.cos(q)) * S), ((x + r1 * math.sin(q)) * S, (y - r1 * math.cos(q)) * S)], fill=col + (int(a * 0.7),), width=int(3 * S))
+    for j in range(3):                                      # flechas que giran
+        q0 = ang + j * 2 * math.pi / 3 + 0.4
+        pts = [((x + (rr + 26) * math.sin(q0 + u * 0.7)) * S, (y - (rr + 26) * math.cos(q0 + u * 0.7)) * S) for u in [i / 8 for i in range(9)]]
+        d.line(pts, fill=col + (int(a * 0.55),), width=int(3 * S))
+        q1 = q0 + 0.7; hx, hy = x + (rr + 26) * math.sin(q1), y - (rr + 26) * math.cos(q1)
+        tx, ty = math.cos(q1), math.sin(q1)
+        d.polygon([((hx + 12 * tx) * S, (hy + 12 * ty) * S), ((hx - 8 * math.sin(q1) - 6 * tx) * S, (hy + 8 * math.cos(q1) - 6 * ty) * S),
+                   ((hx + 8 * math.sin(q1) - 6 * tx) * S, (hy - 8 * math.cos(q1) - 6 * ty) * S)], fill=col + (int(a * 0.55),))
+    sx, sy = x + rr * math.sin(ang), y - rr * math.cos(ang)
+    mx, my = x - rr * math.sin(ang), y + rr * math.cos(ang)
+    sol_cielo(d, g, sx, sy, 34 * k, k * alpha / 255)
+    luna(d, g, mx, my, r=30 * k, alpha=alpha * k)
+    g.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(90, 235, 228, int(40 * k * alpha / 255)))
