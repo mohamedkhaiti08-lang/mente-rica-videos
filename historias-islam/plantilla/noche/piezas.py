@@ -4440,3 +4440,81 @@ def rueda_tiempo(d, g, x, y, r, ang, k, t, alpha=255, col=(130, 240, 232)):
     sol_cielo(d, g, sx, sy, 34 * k, k * alpha / 255)
     luna(d, g, mx, my, r=30 * k, alpha=alpha * k)
     g.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(90, 235, 228, int(40 * k * alpha / 255)))
+
+# ---------------- piezas del 28 dic 2026 (nube con lámparas de Usaid, caballo inquieto, anillos de alabanza, burbuja de ruido) ----------------
+LEE_MIRA = dict(LEE); LEE_MIRA.update(head=(10, -214), neck=(8, -168))   # sentado ante el atril, levanta la vista
+ESCUCHA = dict(P["stand"]); ESCUCHA.update(re=(38, -246), rh=(40, -296), head=(-6, -300))         # de pie, mano en la oreja
+QUITA_CASCOS = dict(P["stand"]); QUITA_CASCOS.update(le=(-48, -270), lh=(-40, -330), re=(48, -270), rh=(40, -330))   # se quita los cascos
+
+def lamparita(d, g, x, y, k, t, seed=0, col=GOLD):
+    """Lamparita colgante pequeña (farol de 8 lados) que titila; k 0..1."""
+    if k <= 0: return
+    a = int(255 * k); fl = 0.75 + 0.25 * math.sin(t * 5 + seed * 1.7)
+    body = [(x - 11, y - 14), (x + 11, y - 14), (x + 15, y), (x + 11, y + 14), (x - 11, y + 14), (x - 15, y)]
+    d.polygon([(p * S, q * S) for p, q in body], fill=col + (int(a * fl),), outline=CREAM + (a,), width=int(2 * S))
+    d.polygon([((x - 8) * S, (y - 14) * S), ((x + 8) * S, (y - 14) * S), (x * S, (y - 24) * S)], fill=CREAM + (a,))
+    d.polygon([((x - 7) * S, (y + 14) * S), ((x + 7) * S, (y + 14) * S), (x * S, (y + 22) * S)], fill=CREAM + (a,))
+    g.ellipse([x - 46, y - 46, x + 46, y + 46], fill=(250, 225, 160, int(150 * k * fl)))
+
+def nube_lamparas(d, g, cx, cy, alpha, t, n=7, ancho=1.0, hilos=1.0, suben=0.0, seed=4):
+    """Nube clara con lamparitas colgando de hilos (como la vio Usaid). suben 0..1: las lámparas se sueltan y suben como estrellas."""
+    if alpha <= 0 and suben <= 0: return
+    rnd = random.Random(seed); k = alpha / 255
+    for bx, by, r in [(-110, 14, 46), (-56, -20, 60), (8, -32, 70), (74, -14, 58), (126, 14, 44), (10, 16, 60)]:
+        bx *= ancho; yy = cy + by + 4 * math.sin(t * 0.8 + bx)
+        d.ellipse([(cx + bx - r) * S, (yy - r) * S, (cx + bx + r) * S, (yy + r) * S], fill=(228, 236, 234, int(alpha * 0.92)))
+    g.ellipse([cx - 210 * ancho, cy - 120, cx + 210 * ancho, cy + 120], fill=(190, 250, 245, int(110 * k)))
+    for i in range(n):
+        lx = cx + (-130 + 260 * i / (n - 1)) * ancho + rnd.uniform(-8, 8)
+        largo = rnd.uniform(60, 130); sw = 6 * math.sin(t * 1.3 + i)
+        ly = cy + 40 + largo
+        if suben > 0:                                   # se sueltan y suben (siguen en el cielo aunque la nube se vaya)
+            u = seg(suben, i / (n + 3), i / (n + 3) + 0.5)
+            tx = rnd.choice([rnd.uniform(70, 420), rnd.uniform(660, 1000)]); ly = lerp(ly, rnd.uniform(235, 295), u); lx = lerp(lx + sw, tx, u)
+            if u > 0.85: star8(d, lx, ly, 9, t + i, alpha=int(230 * seg(u, 0.85, 1.0))); g.ellipse([lx - 30, ly - 30, lx + 30, ly + 30], fill=(150, 245, 238, int(90 * seg(u, 0.85, 1.0)))); continue
+            lamparita(d, g, lx, ly, max(k, 0.5) * (1 - 0.6 * u), t, seed=i); continue
+        d.line([((cx + (-130 + 260 * i / (n - 1)) * ancho) * S, (cy + 40) * S), ((lx + sw) * S, (ly - 22) * S)],
+               fill=CREAM + (int(alpha * 0.55 * hilos),), width=int(2 * S))
+        lamparita(d, g, lx + sw, ly, k, t, seed=i)
+
+def caballo_inquieto(d, x, t, agit, lado=1, k=0.74, calma=0.0):
+    """Caballo que salta y patea cuando agit sube (0..1); calma 0..1 baja la cabeza tranquilo."""
+    hop = 18 * agit * abs(math.sin(t * 5.2))
+    pata = agit * (0.5 + 0.5 * math.sin(t * 7.0))
+    cab = calma * 0.55 - agit * 0.1 * (0.5 + 0.5 * math.sin(t * 6))
+    caballo(d, x + lado * 4 * agit * math.sin(t * 9), k=k, t=t, lado=lado, pata=pata, cabeza=max(0, cab), y0=GY - hop)
+    if agit > 0.3:                                                 # polvo bajo los cascos
+        polvo(d, x - 80, x + 80, agit * 0.3, t, seed=3 + lado)
+
+def anillo_tasbih(d, g, x, y, t, k, rmax=120, n=2, periodo=1.8, fase=0.0, col=(150, 245, 238), ry=1.0, bloqueo=None):
+    """Anillos de alabanza que salen de una cosa (piedra, árbol, pájaro, estrella) y se apagan al crecer.
+    bloqueo=(bx, by, br): los anillos no se dibujan dentro de esa burbuja (rebotan en el ruido)."""
+    if k <= 0: return
+    for i in range(n):
+        ph = ((t + fase) / periodo + i / n) % 1
+        r = 10 + ph * rmax; a = int(230 * k * (1 - ph))
+        if a <= 3: continue
+        if bloqueo is not None:
+            bx, by, br = bloqueo
+            if math.hypot(x - bx, y - by) < br + r * 0.6:              # el anillo toca la burbuja: se queda en chispas
+                a = int(a * 0.35)
+        d.ellipse([(x - r) * S, (y - r * ry) * S, (x + r) * S, (y + r * ry) * S], outline=col + (a,), width=int(3 * S))
+        if i == 0:
+            for j in range(4):
+                ang = j * math.pi / 2 + t * 0.6 + fase
+                star8(d, x + r * math.cos(ang), y + r * ry * math.sin(ang), 5, t + j, alpha=a)
+    g.ellipse([x - 40, y - 40, x + 40, y + 40], fill=(110, 240, 232, int(90 * k)))
+
+def burbuja_ruido(d, g, x, y, r, k, t, col=(120, 116, 132)):
+    """Burbuja gris de ruido alrededor de la cabeza (los cascos a tope): no deja pasar nada."""
+    if k <= 0: return
+    a = int(200 * k)
+    for i in range(3):
+        rr = r + 6 * i + 4 * math.sin(t * 6 + i * 2)
+        d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], outline=col + (int(a * (1 - 0.28 * i)),), width=int(4 * S))
+    rnd = random.Random(7)
+    for i in range(10):                                         # garabatos de ruido dentro
+        ang = rnd.uniform(0, 6.28) + t * 1.5; rr = rnd.uniform(0.75, 0.95) * r
+        px, py = x + rr * math.cos(ang), y + rr * math.sin(ang)
+        d.line([((px - 6) * S, (py - 4) * S), ((px + 6) * S, (py + 4) * S)], fill=col + (int(a * 0.8),), width=int(3 * S))
+

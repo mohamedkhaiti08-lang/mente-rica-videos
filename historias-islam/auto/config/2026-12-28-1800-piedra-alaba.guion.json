@@ -1,0 +1,68 @@
+{
+ "lines": [
+  "¿Sabes qué está haciendo ahora mismo… la piedra que tienes al lado?",
+  "Dos caminan de noche. Uno, con los cascos a tope.",
+  "El otro se para… y escucha.",
+  "Día diez. Más volumen. No oye nada.",
+  "¿Qué hay que oír?",
+  "Dice Alá en el Corán: no hay nada que no le glorifique… pero no entendéis su glorificación.",
+  "La piedra, el árbol, el pájaro… las estrellas.",
+  "Día treinta. Se quita los cascos… y dice: Subjanalá.",
+  "¿Y tú? ¿Cuándo dijiste Subjanalá por última vez?"
+ ],
+ "starts": [
+  0.3,
+  4.01,
+  6.98,
+  8.93,
+  11.26,
+  13.38,
+  18.45,
+  21.44,
+  24.75
+ ],
+ "ends": [
+  3.71,
+  6.68,
+  8.58,
+  10.86,
+  12.18,
+  18.15,
+  21.04,
+  24.35,
+  27.31
+ ],
+ "duration": 29.01,
+ "sfx": [
+  {
+   "t": 13.48,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 13.63,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 18.55,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 19.65,
+   "f": 1320,
+   "dur": 0.8,
+   "v": 0.04
+  },
+  {
+   "t": 23.240000000000002,
+   "f": 990,
+   "dur": 1.6,
+   "v": 0.05
+  }
+ ]
+}

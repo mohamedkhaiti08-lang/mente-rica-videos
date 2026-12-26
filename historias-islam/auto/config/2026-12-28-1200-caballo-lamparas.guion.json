@@ -1,0 +1,65 @@
+{
+ "lines": [
+  "¿Sabes por qué su caballo se asustaba… cuando leía el Corán de noche?",
+  "De noche, un compañero del Profeta recita en su patio. Su hijo duerme al lado.",
+  "Cuando recita… el caballo salta.",
+  "Cuando calla… se calma.",
+  "¿Qué está viendo el caballo?",
+  "Teme por su hijo. Mira arriba… y ve algo como una nube llena de lámparas.",
+  "El Profeta, la paz sea con él, le dijo: eran ángeles. Se acercaban por tu voz.",
+  "Si hubieras seguido, la gente los habría visto al amanecer.",
+  "Cuando lees el Corán… no lees solo.",
+  "¿Y tú? ¿Qué sura lees antes de dormir?"
+ ],
+ "starts": [
+  0.3,
+  4.06,
+  8.68,
+  10.79,
+  12.53,
+  15.35,
+  19.64,
+  24.25,
+  27.66,
+  30.02
+ ],
+ "ends": [
+  3.76,
+  8.37,
+  10.49,
+  12.13,
+  14.0,
+  19.34,
+  23.9,
+  27.26,
+  29.68,
+  31.96
+ ],
+ "duration": 33.66,
+ "sfx": [
+  {
+   "t": 17.75,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 17.9,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 22.84,
+   "f": 1320,
+   "dur": 1.0,
+   "v": 0.045
+  },
+  {
+   "t": 27.86,
+   "f": 990,
+   "dur": 1.6,
+   "v": 0.05
+  }
+ ]
+}
