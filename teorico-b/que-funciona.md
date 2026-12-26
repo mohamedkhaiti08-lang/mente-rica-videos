@@ -74,7 +74,18 @@ Horarios: 10:00 y 18:00 (Europe/Madrid) — valor por defecto (picos de audienci
 
 - 25/12/2026 (22:40, Aprender + programar): 25/12 prioridad 10:00 y aparcar 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía desde el 26/12 → 26/12: mezcla 10:00 (r303_izq NO · zigzag NO · sem_verde SÍ trampa; ATARDECER, orden NO · NO · SÍ) + giro 18:00 (r101_der NO · r302_izq SÍ trampa · r303_sentido NO; de día). Ambos PROGRAMADOS y comprobados. Cola llena hasta el 26/12 → próxima ejecución: 27/12 prioridad + aparcar.
 
-## 3D: pistas (25/12/2026) — Metricool, TikTok 11/12-24/12 (28 vídeos; el 25/12 aún sin datos)
+- 26/12/2026 (22:40, Aprender + programar): 26/12 mezcla 10:00 y giro 18:00 publicados (aún sin cifras en Metricool). Cola de Metricool vacía del 27/12 al 31/12 → 27/12: prioridad 10:00 (ambulancia NO · stop_otro SÍ trampa · stop_mio NO; ATARDECER; «el mismo STOP, pero ¿de quién es?») + aparcar 18:00 (amarilla_disc NO · plaza_blanca SÍ trampa · vado NO; de día; las 3 «¿Puedes aparcar aquí?»). Próxima ejecución: 28/12 mezcla + giro.
+
+## 3D: pistas (26/12/2026) — Metricool, TikTok 12/12-25/12 (28 vídeos; el 26/12 aún sin datos)
+- Media 3D: **703**; mediana 775. Por TEMA (7 cada uno), empatados: prioridad 714 (mediana 784), giro 706 (761), mezcla 700 (764), aparcar 693 (779). Ningún tema ni situación llega al doble de la media (1.406) → rotación 1:1:1:1.
+- Mejor de la ventana: prioridad 19/12 10:00 al ATARDECER (ambulancia NO · izq_sin SÍ · stop_mio NO) = **1.017** / 80 likes. Le siguen prioridad 13/12 (962 / 99 likes) y giro 18/12 al atardecer (847).
+- 25/12 (Navidad, ~1-1,5 días): prioridad 10:00 al ATARDECER (peaton · izq_sin · ceda_mio) = 777 / 17 likes, en la mediana; aparcar 18:00 al ATARDECER con las 3 «¿parar?» (amarilla_cont_parar · r308_parar · paso_cebra) = **481** / 16 likes, el más bajo desde el bajón del 15-17/12 (más de 24 h, lo bastante para salir del suelo de ~750 → pista: el trío de solo «¿parar?» y/o aparcar al atardecer no funcionan; 15/12, también 3 «¿parar?», hizo 391).
+- **ATARDECER** (10 vídeos): media **782** vs 659 de día (18; ~750 sin los del bajón). Sigue en prioridad (1.017, 784, 813, 777) pero NO en aparcar (753 y 481 vs 841/818/788 de día) → 27/12 prioridad al atardecer, aparcar de día.
+- Hora: 10:00 = 701 vs 18:00 = 705: igual. Se mantiene prioridad/mezcla 10:00, giro/aparcar 18:00.
+- «¿Parar un momento?» en aparcar: los dos tríos con 3 «¿parar?» (15/12 = 391, 25/12 = 481) son los peores de aparcar; los que mezclan aparcar/parar o solo aparcar dan 779-841 → 27/12 aparcar con las 3 «¿aparcar?».
+- Estancamiento: 19 de los últimos 20 vídeos entre 753 y 1.017. Duración 31-35 s, sin diferencia. Ningún vídeo con más de 24 h y 0 vistas. Instagram sin conectar.
+
+## (anterior) 3D: pistas (25/12/2026) — Metricool, TikTok 11/12-24/12 (28 vídeos; el 25/12 aún sin datos)
 - Media 3D: **701**; mediana 761 (la media baja porque el giro viral del 10/12, 2.203, ya sale de la ventana y quedan dentro los 5 del bajón del 15-17/12). Por TEMA (7 cada uno), prácticamente empatados: aparcar 715 (mediana 779), giro 699 (753), mezcla 699 (760), prioridad 691 (783). Ningún tema ni situación llega al doble de la media (1.402) → rotación 1:1:1:1.
 - Mejor de la ventana: prioridad 19/12 10:00 al ATARDECER (ambulancia NO · izq_sin SÍ · stop_mio NO) = **1.016** / 80 likes. Le siguen prioridad 13/12 (960 / 99 likes) y giro 18/12 al atardecer (845).
 - 24/12 (~1-1,5 días): mezcla 10:00 de día (r303_sentido · stop_mio · plaza_blanca) = 760 / 20 likes; giro 18:00 al ATARDECER (r302_der · r303_der · r101_izq) = 753 / 12 likes. Ambos en la mediana, ninguno despega (Nochebuena).
