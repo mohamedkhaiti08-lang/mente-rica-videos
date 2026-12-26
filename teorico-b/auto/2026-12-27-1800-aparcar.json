@@ -1,0 +1,66 @@
+{
+ "seed": 202612272,
+ "hora": "dia",
+ "tema": "aparcar",
+ "tipos": [
+  "amarilla_disc",
+  "plaza_blanca",
+  "vado"
+ ],
+ "intro": "¿Aparcarías aquí? Tres huecos, tres segundos.",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 34.37,
+ "cruces": [
+  {
+   "tipo": "amarilla_disc",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "AMARILLA DISCONTINUA: PARAR SÍ, APARCAR NO",
+   "q": "Sitio uno. Hay sitio. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Con amarilla discontinua está prohibido estacionar.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.163541666666667,
+   "R": 8.163541666666667,
+   "tr": 8.263541666666667,
+   "E": 11.652375,
+   "L": 9.363541666666666
+  },
+  {
+   "tipo": "plaza_blanca",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "PLAZA EN BLANCO: SÍ PUEDES APARCAR",
+   "q": "Sitio dos. Por fin, un hueco. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "Sí. Plaza marcada en blanco y sin prohibiciones: puedes aparcar.",
+   "T0": 11.752374999999999,
+   "tq": 11.952374999999998,
+   "C": 14.615874999999999,
+   "R": 17.615875,
+   "tr": 17.715875,
+   "E": 21.551166666666667,
+   "L": 18.815875
+  },
+  {
+   "tipo": "vado",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "VADO: PROHIBIDO APARCAR",
+   "q": "Sitio tres. Sitio perfecto. ¿Puedes aparcar aquí?",
+   "escena": "aparcar",
+   "r": "No. Delante de un vado señalizado está prohibido aparcar.",
+   "T0": 21.65116666666667,
+   "tq": 21.851166666666668,
+   "C": 24.689,
+   "R": 27.689,
+   "tr": 27.789,
+   "E": 31.3975,
+   "L": 28.889
+  }
+ ]
+}
