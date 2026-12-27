@@ -1,0 +1,66 @@
+{
+ "seed": 202612282,
+ "hora": "tarde",
+ "tema": "giro",
+ "tipos": [
+  "r303_sentido",
+  "r303_der",
+  "r302_der"
+ ],
+ "intro": "¿Sabes dónde puedes girar? Tres calles, tres segundos.",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 33.9,
+ "cruces": [
+  {
+   "tipo": "r303_sentido",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes cambiar de sentido?",
+   "rotulo": "TAMBIÉN PROHÍBE CAMBIAR DE SENTIDO",
+   "q": "Calle uno. Quieres dar la vuelta. ¿Puedes cambiar de sentido aquí?",
+   "escena": "giro",
+   "r": "No. Prohibido girar a la izquierda incluye el cambio de sentido.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 6.183750000000001,
+   "R": 9.18375,
+   "tr": 9.28375,
+   "E": 12.972416666666666,
+   "L": 10.38375
+  },
+  {
+   "tipo": "r303_der",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "SOLO PROHÍBE LA IZQUIERDA: SÍ PUEDES",
+   "q": "Calle dos. Quieres ir a la derecha. ¿Puedes?",
+   "escena": "giro",
+   "r": "Sí. Esa señal solo prohíbe girar a la izquierda.",
+   "T0": 13.072416666666665,
+   "tq": 13.272416666666665,
+   "C": 15.596541666666665,
+   "R": 18.596541666666667,
+   "tr": 18.69654166666667,
+   "E": 21.689333333333334,
+   "L": 19.796541666666666
+  },
+  {
+   "tipo": "r302_der",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la derecha?",
+   "rotulo": "R-302: PROHIBIDO GIRAR A LA DERECHA",
+   "q": "Calle tres. Mira la señal. ¿Puedes girar a la derecha?",
+   "escena": "giro",
+   "r": "No. Esa señal prohíbe girar a la derecha.",
+   "T0": 21.99654166666667,
+   "tq": 22.19654166666667,
+   "C": 25.087,
+   "R": 28.087,
+   "tr": 28.187,
+   "E": 30.927208333333333,
+   "L": 29.287
+  }
+ ]
+}
