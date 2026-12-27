@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "¿Sabes qué hace un musulmán… cuando el sol se apaga en pleno día?",
+  "Eclipse. Uno lo graba: ¡es una señal, algo malo va a pasar!",
+  "El otro guarda el móvil… y se pone a rezar.",
+  "Minuto diez. De noche… a mediodía.",
+  "¿Es un aviso?",
+  "El día que murió Ibrahim, el hijo del Profeta, la paz sea con él, el sol se apagó. Y la gente dijo: es por su muerte.",
+  "Él acababa de perder a su hijo… y dijo: el sol y la luna no se apagan por la muerte ni por la vida de nadie.",
+  "Cuando lo veáis, rezad y pedid a Alá.",
+  "Minuto treinta. Vuelve la luz.",
+  "¿Y tú? ¿Sabías que hay una oración del eclipse?"
+ ],
+ "starts": [
+  0.3,
+  3.76,
+  7.06,
+  9.62,
+  11.88,
+  13.68,
+  19.85,
+  25.58,
+  27.9,
+  29.97
+ ],
+ "ends": [
+  3.46,
+  6.76,
+  9.27,
+  11.53,
+  12.68,
+  19.55,
+  25.23,
+  27.49,
+  29.63,
+  32.22
+ ],
+ "duration": 33.72,
+ "sfx": [
+  {
+   "t": 9.819999999999999,
+   "f": 440,
+   "dur": 2.2,
+   "v": 0.05
+  },
+  {
+   "t": 19.950000000000003,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 25.68,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.07
+  },
+  {
+   "t": 25.83,
+   "f": 990,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 28.799999999999997,
+   "f": 1320,
+   "dur": 1.2,
+   "v": 0.05
+  }
+ ]
+}

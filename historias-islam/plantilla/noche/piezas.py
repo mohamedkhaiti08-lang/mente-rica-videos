@@ -4518,3 +4518,88 @@ def burbuja_ruido(d, g, x, y, r, k, t, col=(120, 116, 132)):
         px, py = x + rr * math.cos(ang), y + rr * math.sin(ang)
         d.line([((px - 6) * S, (py - 4) * S), ((px + 6) * S, (py + 4) * S)], fill=col + (int(a * 0.8),), width=int(3 * S))
 
+
+# ---------------- piezas del 29 dic 2026 (gato y agua · eclipse) ----------------
+
+def huella_gato(d, g, x, y, a, k=1.0, col=TEAL_L):
+    """Huella de gato (almohadilla + 4 dedos) de luz, vista un poco de frente, justo bajo la línea del suelo."""
+    if a <= 0: return
+    A = int(a)
+    d.ellipse([(x - 11 * k) * S, (y - 6 * k) * S, (x + 11 * k) * S, (y + 8 * k) * S], fill=col + (A,))
+    for dx, dy in ((-13, -10), (-5, -14), (5, -14), (13, -10)):
+        d.ellipse([(x + dx * k - 4 * k) * S, (y + dy * k - 4 * k) * S, (x + dx * k + 4 * k) * S, (y + dy * k + 4 * k) * S], fill=col + (A,))
+    g.ellipse([x - 26, y - 22, x + 26, y + 16], fill=(110, 240, 232, int(0.5 * a)))
+
+def ojos_noche(d, g, x, y, a, t, col=(200, 245, 170)):
+    """Dos ojos de gato que brillan en la oscuridad y parpadean."""
+    if a <= 0: return
+    blink = 1.0 - 0.9 * max(0.0, 1 - abs(((t * 0.45) % 1) - 0.5) * 30)
+    for sx in (-20, 20):
+        ry = 9 * blink
+        d.ellipse([(x + sx - 10) * S, (y - ry) * S, (x + sx + 10) * S, (y + ry) * S], fill=col + (int(a),))
+        d.line([((x + sx) * S, (y - ry) * S), ((x + sx) * S, (y + ry) * S)], fill=(20, 24, 20, int(a)), width=int(3 * S))
+    g.ellipse([x - 40, y - 22, x + 40, y + 22], fill=(180, 240, 160, int(0.35 * a)))
+
+def gato_trota(d, x, k, t, alpha=255, lado=1, col=CREAM, fondo=(24, 30, 38)):
+    """Gato andando a paso suave (cuerpo horizontal, patas que alternan, cola alta)."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,); w = max(3, 8 * k) * S
+    X = lambda px: (x + lado * px * k) * S
+    Y = lambda py: (GY + py * k) * S
+    L = lambda pts, ww=w: d.line([(X(p), Y(q)) for p, q in pts], fill=c, width=int(ww), joint="curve")
+    f = math.sin(t * 9)
+    box = sorted([X(-44), X(40)]); d.rounded_rectangle([box[0], Y(-74), box[1], Y(-40)], radius=int(17 * k * S), fill=fondo + (a,), outline=c, width=int(w * 0.7))
+    for lx, s_ in ((-32, 1), (-22, -1), (24, -1), (34, 1)): L([(lx, -44), (lx + 12 * f * s_, -2)])
+    L(spline([(-42, -64), (-64, -86), (-70, -116), (-58, -132)], 6), w * 0.9)
+    hx, hy = 52, -92 + 3 * math.sin(t * 9)
+    for sx in (-1, 1):
+        d.polygon([(X(hx + sx * 19), Y(hy - 8)), (X(hx + sx * 15), Y(hy - 38)), (X(hx + sx * 2), Y(hy - 20))], fill=c)
+    x0, x1 = sorted([X(hx - 22), X(hx + 22)]); d.ellipse([x0, Y(hy - 19), x1, Y(hy + 19)], fill=c)
+
+SOL_ECL = (252, 206, 130)
+
+def sol_eclipse(d, g, x, y, r, cov, t, alpha=255, col=SOL_ECL, luna_col=(10, 14, 20), corona_col=(205, 250, 245)):
+    """Sol con la luna delante. cov 0..1: 0 la luna fuera (a la derecha), 1 eclipse total (corona + anillo de diamante),
+    y de 1 a 2 la luna sigue hacia la izquierda y el sol vuelve."""
+    a = int(alpha)
+    tot = max(0.0, 1 - abs(cov - 1) / 0.08)                       # cerca del total
+    dx = (1 - cov) * 2.15 * r                                      # centro de la luna respecto al sol
+    vis = min(1.0, abs(dx) / (2 * r))                              # fracción visible aprox.
+    g.ellipse([x - 3.2 * r, y - 3.2 * r, x + 3.2 * r, y + 3.2 * r], fill=(250, 190, 110, int(150 * vis * alpha / 255)))
+    if tot > 0:                                                    # corona
+        for i in range(14):
+            ang = i / 14 * 2 * math.pi + 0.15 * math.sin(t * 0.7 + i)
+            L = r * (1.35 + 0.25 * math.sin(i * 2.3 + t))
+            d.line([((x + r * 0.95 * math.cos(ang)) * S, (y + r * 0.95 * math.sin(ang)) * S),
+                    ((x + L * math.cos(ang)) * S, (y + L * math.sin(ang)) * S)], fill=corona_col + (int(150 * tot),), width=int(5 * S))
+        d.ellipse([(x - r * 1.08) * S, (y - r * 1.08) * S, (x + r * 1.08) * S, (y + r * 1.08) * S], outline=corona_col + (int(230 * tot),), width=int(6 * S))
+        g.ellipse([x - 2.2 * r, y - 2.2 * r, x + 2.2 * r, y + 2.2 * r], fill=(140, 240, 235, int(160 * tot)))
+    mx = x + dx
+    # el sol MENOS la luna (la luna solo se ve como silueta negra cuando tapa casi todo)
+    from PIL import Image, ImageDraw
+    pad = int(r * 1.1 * S); cx0, cy0 = int((x - r) * S) - pad, int((y - r) * S) - pad
+    sz = int(2 * r * S) + 2 * pad
+    m = Image.new("L", (sz, sz), 0); md = ImageDraw.Draw(m)
+    md.ellipse([(x - r) * S - cx0, (y - r) * S - cy0, (x + r) * S - cx0, (y + r) * S - cy0], fill=a)
+    md.ellipse([(mx - r * 1.01) * S - cx0, (y - r * 1.01) * S - cy0, (mx + r * 1.01) * S - cx0, (y + r * 1.01) * S - cy0], fill=0)
+    lay = Image.new("RGBA", (sz, sz), col + (0,)); lay.putalpha(m)
+    d._image.alpha_composite(lay, (cx0, cy0))
+    sil = seg(cov, 0.72, 0.95) * (1 - seg(cov, 1.05, 1.3))
+    if sil > 0:
+        d.ellipse([(mx - r * 1.01) * S, (y - r * 1.01) * S, (mx + r * 1.01) * S, (y + r * 1.01) * S], fill=luna_col + (int(a * sil),))
+    if 0.04 < tot < 0.85:                                          # anillo de diamante (un punto de luz al borde)
+        ax = x - r * 0.95 * (1 if cov < 1 else -1)
+        d.ellipse([(ax - 9) * S, (y - 9) * S, (ax + 9) * S, (y + 9) * S], fill=(255, 255, 245, int(255 * (1 - tot))))
+        g.ellipse([ax - 50, y - 50, ax + 50, y + 50], fill=(255, 250, 230, int(200 * (1 - tot))))
+
+INCLINA_RUKU = dict(P["stand"]); INCLINA_RUKU.update(head=(-92, -214), neck=(-70, -206), hip=(0, -130), le=(-50, -150), lh=(-34, -82),
+                                           re=(-40, -150), rh=(-22, -84))   # ruku: inclinado, manos en las rodillas (mira a la izquierda)
+
+def ciclo_oracion(u):
+    """Pose de oración a lo largo de u (segundos desde que empieza): de pie → ruku → de pie → sujud → sentado... en bucle de 6 s."""
+    ph = u % 6.0
+    if ph < 1.6: return lerp_pose(P["stand"], REZA, seg(ph, 0, 0.5))
+    if ph < 2.8: return lerp_pose(REZA, INCLINA_RUKU, seg(ph, 1.6, 2.1))
+    if ph < 3.6: return lerp_pose(INCLINA_RUKU, REZA, seg(ph, 2.8, 3.2))
+    if ph < 5.4: return lerp_pose(REZA, a_sujud(1.0, izquierda=True), seg(ph, 3.6, 4.2))
+    return lerp_pose(a_sujud(1.0, izquierda=True), P["stand"], seg(ph, 5.4, 6.0))
