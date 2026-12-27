@@ -1,0 +1,66 @@
+{
+ "seed": 202612281,
+ "hora": "dia",
+ "tema": "mezcla",
+ "tipos": [
+  "r101_izq",
+  "r308",
+  "ceda_otro"
+ ],
+ "intro": "Tres pruebas distintas. ¿Las pasas todas?",
+ "final": "Comenta cuántas has acertado.",
+ "dur": 33.07,
+ "cruces": [
+  {
+   "tipo": "r101_izq",
+   "lado": "izq",
+   "resp": "NO",
+   "pregunta": "¿Puedes girar a la izquierda?",
+   "rotulo": "ENTRADA PROHIBIDA: NO PUEDES ENTRAR",
+   "q": "Prueba uno. Mira bien la calle de la izquierda. ¿Puedes girar?",
+   "escena": "giro",
+   "r": "No. Esa calle tiene entrada prohibida.",
+   "T0": 2.6,
+   "tq": 2.8000000000000003,
+   "C": 5.9085,
+   "R": 8.9085,
+   "tr": 9.0085,
+   "E": 11.542625,
+   "L": 10.1085
+  },
+  {
+   "tipo": "r308",
+   "lado": "der",
+   "resp": "NO",
+   "pregunta": "¿Puedes aparcar aquí?",
+   "rotulo": "R-308: ESTACIONAMIENTO PROHIBIDO",
+   "q": "Prueba dos. Mira la señal. ¿Aparcas?",
+   "escena": "aparcar",
+   "r": "No. Esa señal prohíbe estacionar en este lado.",
+   "T0": 12.308499999999999,
+   "tq": 12.508499999999998,
+   "C": 14.62808333333333,
+   "R": 17.62808333333333,
+   "tr": 17.72808333333333,
+   "E": 20.64183333333333,
+   "L": 18.82808333333333
+  },
+  {
+   "tipo": "ceda_otro",
+   "lado": "der",
+   "resp": "SÍ",
+   "pregunta": "¿Tienes prioridad?",
+   "rotulo": "ÉL TIENE CEDA EL PASO: PASAS TÚ",
+   "q": "Prueba tres. ¿Quién tiene que ceder?",
+   "escena": "cruce",
+   "r": "Sí. El ceda el paso es suyo: te deja pasar.",
+   "T0": 22.028083333333328,
+   "tq": 22.228083333333327,
+   "C": 24.159124999999992,
+   "R": 27.159124999999992,
+   "tr": 27.259124999999994,
+   "E": 30.09754166666666,
+   "L": 28.05912499999999
+  }
+ ]
+}
