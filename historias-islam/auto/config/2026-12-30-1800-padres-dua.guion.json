@@ -1,0 +1,71 @@
+{
+ "lines": [
+  "¿Sabes qué frase te pide el Corán… decir por tus padres?",
+  "Hoy. Dos padres cargan a sus hijos en brazos.",
+  "Sin pedir nada a cambio.",
+  "Veinte años después. Uno ya ni llama.",
+  "El otro le coge de la mano.",
+  "Cuarenta años. Ya casi no pueden andar.",
+  "¿Quién les carga ahora?",
+  "El Corán dice: di: Señor mío, ten misericordia de ellos… como ellos me criaron cuando era pequeño.",
+  "Te cargaron en brazos… cárgalos tú en tu dua.",
+  "¿Y tú? ¿Hoy has pedido por tus padres? Guárdalo."
+ ],
+ "starts": [
+  0.3,
+  3.61,
+  6.25,
+  8.14,
+  10.53,
+  12.41,
+  14.98,
+  17.43,
+  23.31,
+  26.26
+ ],
+ "ends": [
+  3.31,
+  5.95,
+  7.79,
+  10.23,
+  12.01,
+  14.68,
+  16.18,
+  22.71,
+  25.76,
+  28.63
+ ],
+ "duration": 30.63,
+ "sfx": [
+  {
+   "t": 8.24,
+   "f": 440,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 12.51,
+   "f": 440,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 17.73,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 20.63,
+   "f": 990,
+   "dur": 1.8,
+   "v": 0.05
+  },
+  {
+   "t": 23.41,
+   "f": 1320,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}

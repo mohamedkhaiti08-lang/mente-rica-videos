@@ -4603,3 +4603,129 @@ def ciclo_oracion(u):
     if ph < 3.6: return lerp_pose(INCLINA_RUKU, REZA, seg(ph, 2.8, 3.2))
     if ph < 5.4: return lerp_pose(REZA, a_sujud(1.0, izquierda=True), seg(ph, 3.6, 4.2))
     return lerp_pose(a_sujud(1.0, izquierda=True), P["stand"], seg(ph, 5.4, 6.0))
+
+
+# ---------------- 30 dic 2026: wudu con agua helada (Muslim 251) y dua por los padres (Corán 17:24) ----------------
+HIELO = (200, 232, 245)
+MANCHA = (40, 36, 50)
+def termometro(d, g, x, y_bot, temp, alpha=255, col=CREAM, h=250):
+    """Termómetro de líneas apoyado en el suelo (bulbo en y_bot). temp en °C (-5..10): sube/baja la columna y escribe la cifra."""
+    if alpha <= 0: return
+    a = int(alpha); c = col + (a,)
+    top = y_bot - h; r = 26
+    d.rounded_rectangle([(x - 14) * S, top * S, (x + 14) * S, (y_bot - r + 6) * S], radius=14 * S, fill=(22, 28, 36, a), outline=c, width=int(4 * S))
+    d.ellipse([(x - r) * S, (y_bot - 2 * r) * S, (x + r) * S, y_bot * S], fill=(22, 28, 36, a), outline=c, width=int(4 * S))
+    k = max(0.04, min(1.0, (temp + 5) / 15))
+    lvl = (y_bot - r) - k * (h - r - 18)
+    fc = (110, 200, 240, a)
+    d.ellipse([(x - r + 9) * S, (y_bot - 2 * r + 9) * S, (x + r - 9) * S, (y_bot - 9) * S], fill=fc)
+    d.rectangle([(x - 6) * S, lvl * S, (x + 6) * S, (y_bot - r) * S], fill=fc)
+    for i in range(6):                                            # marcas
+        yy = top + 24 + i * (h - 70) / 5
+        d.line([((x + 14) * S, yy * S), ((x + 26) * S, yy * S)], fill=c, width=int(3 * S))
+    g.ellipse([x - 40, y_bot - 60, x + 40, y_bot + 10], fill=(110, 200, 240, int(70 * alpha / 255)))
+    txt = f"{temp:+.0f} °C".replace("+", "") if temp != 0 else "0 °C"
+    spaced(d, txt, x, top - 34, 34, alpha, track=0.18, col=HIELO)
+def carambanos(d, x0, x1, y, alpha=255, n=6, largo=34, t=0.0, seed=2, col=HIELO):
+    """Carámbanos colgando de un borde horizontal (x0..x1, y), con un brillo que recorre las puntas."""
+    if alpha <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        xx = lerp(x0, x1, (i + 0.5) / n) + rnd.uniform(-4, 4); L = largo * rnd.uniform(0.5, 1.1)
+        d.polygon([((xx - 6) * S, y * S), ((xx + 6) * S, y * S), (xx * S, (y + L) * S)], fill=col + (int(alpha * 0.9),))
+        b = max(0.0, math.sin(t * 2.2 - i * 0.9))
+        if b > 0.8: d.ellipse([(xx - 3) * S, (y + L - 5) * S, (xx + 3) * S, (y + L + 1) * S], fill=(255, 255, 255, int(alpha * (b - 0.8) * 5)))
+def escarcha(d, t, alpha=255, n=16, seed=9, col=HIELO, x0=40, x1=1040):
+    """Cristalitos de hielo (estrellas de 6 brazos) sobre la línea del suelo, que destellan despacio."""
+    if alpha <= 0: return
+    rnd = random.Random(seed)
+    for i in range(n):
+        x = rnd.uniform(x0, x1); y = GY - rnd.uniform(4, 16); r = rnd.uniform(6, 12)
+        a = alpha * (0.45 + 0.55 * (0.5 + 0.5 * math.sin(t * 1.6 + i * 1.7)))
+        for k in range(3):
+            ang = k * math.pi / 3
+            d.line([((x - r * math.cos(ang)) * S, (y - r * math.sin(ang)) * S), ((x + r * math.cos(ang)) * S, (y + r * math.sin(ang)) * S)],
+                   fill=col + (int(a),), width=int(2.5 * S))
+def vaho(d, x, y, t, k, lado=1, periodo=2.2, fase=0.0, col=(225, 232, 240)):
+    """Vaho de la respiración: nubecilla que sale de la boca (x, y) hacia el lado y se deshace. k 0..1 intensidad."""
+    if k <= 0: return
+    ph = ((t + fase) % periodo) / periodo
+    if ph > 0.6: return
+    u = ph / 0.6
+    for j in range(3):
+        rr = (8 + 10 * u) * (1 - 0.2 * j); xx = x + lado * (14 + 46 * u + 12 * j); yy = y - 8 * u - 5 * j
+        d.ellipse([(xx - rr) * S, (yy - rr) * S, (xx + rr) * S, (yy + rr) * S], fill=col + (int(110 * k * (1 - u)),))
+MANCHAS = [("neck", "hip", 0.35, 6), ("neck", "hip", 0.7, -5), ("le", "lh", 0.5, 4), ("re", "rh", 0.45, -4),
+           ("hip", "lk", 0.5, 5), ("hip", "rk", 0.55, -5), ("neck", "le", 0.6, 0), ("lk", "lf", 0.5, 3)]
+def manchas_cuerpo(d, x, p, quedan, y0=GY, col=MANCHA, alpha=255, r=7):
+    """Manchas oscuras pegadas al cuerpo de una figura (las faltas). quedan: lista de 0..1 por mancha (1 = entera)."""
+    for (a, b, u, off), q in zip(MANCHAS, quedan):
+        if q <= 0: continue
+        px = x + lerp(p[a][0], p[b][0], u) + off * 0.4; py = y0 + lerp(p[a][1], p[b][1], u)
+        rr = r * (0.4 + 0.6 * q)
+        d.ellipse([(px - rr) * S, (py - rr) * S, (px + rr) * S, (py + rr) * S], fill=col + (int(alpha * q),))
+def mancha_cae(d, x, y, u, col=MANCHA, r=8):
+    """Una mancha que se suelta en (x, y), cae al suelo y se hunde en la tierra hasta desaparecer (u 0..1)."""
+    if u <= 0 or u >= 1: return
+    yy = y + (GY + 140 - y) * (u ** 1.6); a = 255 * (1 - seg(u, 0.7, 1.0))
+    rr = r * (1 - 0.5 * u)
+    d.ellipse([(x - rr) * S, (yy - rr) * S, (x + rr) * S, (yy + rr) * S], fill=col + (int(a),))
+def pedestal_grados(d, g, x, n, k, ancho=190, alto=42, col=(130, 240, 232)):
+    """Escalones de luz apilados bajo una figura (los grados que le elevan). k 0..1 cuántos (de n). Devuelve la altura actual."""
+    h = 0.0
+    for i in range(n):
+        q = max(0.0, min(1.0, k * n - i))
+        if q <= 0: break
+        hh = alto * q; y1 = GY - h; y0 = y1 - hh
+        if hh < 8: break
+        w = ancho * (1 - 0.08 * i)
+        d.rounded_rectangle([(x - w / 2) * S, y0 * S, (x + w / 2) * S, (y1 - 3) * S], radius=6 * S, fill=(20, 60, 66, int(235 * q)), outline=col + (int(255 * q),), width=int(4 * S))
+        g.rectangle([x - w / 2, y0 - 10, x + w / 2, y1 + 6], fill=col + (int(90 * q),))
+        h += hh
+    return h
+FROTA = dict(P["stand"]); FROTA.update(head=(30, -282), neck=(20, -248), hip=(-6, -128), le=(40, -196), lh=(96, -196), re=(30, -206), rh=(78, -214))  # se frota el antebrazo sobre el lavabo
+MOJA = dict(P["stand"]); MOJA.update(head=(22, -290), neck=(14, -254), re=(52, -214), rh=(104, -206))   # alarga una mano y moja la punta de los dedos
+ACUNA = dict(P["stand"]); ACUNA.update(head=(8, -296), le=(-6, -204), lh=(40, -190), re=(30, -206), rh=(70, -214))   # acuna un bebé delante (en x+52, GY-205)
+ANCIANO = dict(P["stand"]); ANCIANO.update(head=(30, -258), neck=(22, -224), hip=(0, -120), le=(10, -176), lh=(24, -126), re=(44, -178), rh=(60, -132),
+                                           lk=(-6, -58), rk=(16, -58))                                         # muy encorvado (mano derecha en el bastón)
+DA_MANO = dict(P["stand"]); DA_MANO.update(re=(36, -200), rh=(70, -160))                                     # hijo: alarga la mano derecha hacia abajo
+TOMA_MANO = dict(MAYOR); TOMA_MANO.update(le=(-30, -196), lh=(-64, -160))                                   # padre (mira a la izquierda en espejo)
+SOSTIENE = dict(P["stand"]); SOSTIENE.update(head=(10, -294), re=(44, -212), rh=(96, -226), le=(30, -196), lh=(70, -170))  # sostiene al mayor (brazo por la espalda)
+def bebe_brazos(d, g, x, y, t, alpha=255, lado=1, col=CREAM):
+    """Bebé envuelto en una mantita, tumbado en brazos (centro x, y). lado 1: cabeza a la derecha. Respira y se mece."""
+    if alpha <= 0: return
+    a = int(alpha); yy = y + 2 * math.sin(t * 2.2)
+    d.rounded_rectangle([(x - 40) * S, (yy - 17) * S, (x + 26) * S, (yy + 17) * S], radius=17 * S, fill=(70, 84, 98, a), outline=col + (a,), width=int(4 * S))
+    hx = x + 30 * lado if lado > 0 else x - 44
+    if lado < 0:
+        d.rounded_rectangle([(x - 26) * S, (yy - 17) * S, (x + 40) * S, (yy + 17) * S], radius=17 * S, fill=(70, 84, 98, a), outline=col + (a,), width=int(4 * S))
+        hx = x - 34
+    d.ellipse([(hx - 20) * S, (yy - 24) * S, (hx + 20) * S, (yy + 16) * S], fill=col + (a,))
+    g.ellipse([x - 70, yy - 60, x + 70, yy + 60], fill=(250, 220, 170, int(60 * alpha / 255)))
+def brazos_luz(d, g, x, k, t, alpha=255, col=(140, 245, 238), y_top=GY - 330):
+    """Dos brazos de luz que bajan del cielo y acunan a una figura en x (como se acuna a un bebé). k 0..1."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha * min(1, k * 2)); res = 0.9 + 0.1 * math.sin(t * 2)
+    for lado in (-1, 1):
+        pts = []
+        for i in range(19):
+            u = i / 18 * k                                     # de arriba (hombro de luz) hacia abajo, rodeándole
+            th_ = math.radians(-35 + 125 * u)                  # cuna: bajan por los lados y se cierran por debajo
+            px = x + lado * 105 * res * math.cos(th_); py = GY - 150 + 150 * math.sin(th_)
+            pts.append((px, py))
+        d.line([(p[0] * S, p[1] * S) for p in pts], fill=col + (a,), width=int(10 * S), joint="curve")
+        if len(pts) > 1:
+            ex, ey = pts[-1]; d.ellipse([(ex - 10) * S, (ey - 10) * S, (ex + 10) * S, (ey + 10) * S], fill=col + (a,))
+        for p in pts[::3]: g.ellipse([p[0] - 34, p[1] - 34, p[0] + 34, p[1] + 34], fill=col + (int(80 * a / 255),))
+    g.ellipse([x - 170, GY - 360, x + 170, GY + 20], fill=(80, 230, 225, int(70 * k * alpha / 255)))
+def recuerdo_acuna(d, g, x, y, k, t, r=78, alpha=255, col=(150, 245, 238)):
+    """Recuerdo en una burbuja de luz: un padre pequeñito acunando a su bebé. k 0..1 aparece."""
+    if k <= 0 or alpha <= 0: return
+    a = int(alpha * k); rr = r * (0.5 + 0.5 * k)
+    d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=(16, 46, 54, a), outline=col + (a,), width=int(5 * S))
+    g.ellipse([x - rr - 30, y - rr - 30, x + rr + 30, y + rr + 30], fill=col + (int(70 * a / 255),))
+    kk = 0.36 * rr / r; base_y = y + rr * 0.72
+    mini_figure(d, x - 10, ACUNA, k=kk, col=col, alpha=a, y0=base_y)
+    bx, by = x - 10 + 52 * kk, base_y - 205 * kk
+    d.rounded_rectangle([(bx - 20) * S, (by - 9) * S, (bx + 12) * S, (by + 9) * S], radius=9 * S, fill=col + (a,))
+    d.ellipse([(bx + 10) * S, (by - 12) * S, (bx + 26) * S, (by + 4) * S], fill=col + (a,))

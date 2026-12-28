@@ -1,0 +1,77 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán hace el wudu… con agua helada?",
+  "Dos grados. Uno se moja la punta de los dedos… y se aparta.",
+  "El otro tirita… pero se lava bien. Cada parte.",
+  "Día diez. Bajo cero.",
+  "¿Para qué sufrir?",
+  "El Profeta, la paz sea con él, dijo: hacer bien el wudu cuando cuesta…",
+  "borra las faltas… y eleva los grados.",
+  "Día treinta. Cada gota fría… le ha subido un escalón.",
+  "Cuanto más cuesta… más sube.",
+  "¿Y tú? ¿Te lavas bien… aunque el agua esté helada?"
+ ],
+ "starts": [
+  0.3,
+  3.51,
+  7.07,
+  10.04,
+  11.69,
+  13.99,
+  18.05,
+  20.47,
+  23.88,
+  26.01
+ ],
+ "ends": [
+  3.21,
+  6.72,
+  9.63,
+  11.34,
+  12.69,
+  17.81,
+  20.02,
+  23.49,
+  25.61,
+  28.47
+ ],
+ "duration": 30.37,
+ "sfx": [
+  {
+   "t": 14.290000000000001,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 18.150000000000002,
+   "f": 990,
+   "dur": 1.6,
+   "v": 0.05
+  },
+  {
+   "t": 21.369999999999997,
+   "f": 660,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 22.07,
+   "f": 880,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 22.77,
+   "f": 1100,
+   "dur": 1.2,
+   "v": 0.05
+  },
+  {
+   "t": 23.47,
+   "f": 1320,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
