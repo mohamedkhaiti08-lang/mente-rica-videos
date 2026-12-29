@@ -4729,3 +4729,87 @@ def recuerdo_acuna(d, g, x, y, k, t, r=78, alpha=255, col=(150, 245, 238)):
     bx, by = x - 10 + 52 * kk, base_y - 205 * kk
     d.rounded_rectangle([(bx - 20) * S, (by - 9) * S, (bx + 12) * S, (by + 9) * S], radius=9 * S, fill=col + (a,))
     d.ellipse([(bx + 10) * S, (by - 12) * S, (bx + 26) * S, (by + 4) * S], fill=col + (a,))
+
+
+# ---------------- 31 dic 2026: gallo y Fajr (Abu Dawud 5101) y cielo de noche (Bujari 4569, Corán 3:190) ----------------
+TEAL_L2 = (150, 245, 238)
+GRIS_C = (118, 116, 128)
+
+def amaneceres(d, g, cx, cy, n_on, lit=1.0, t=0.0, gris=False, cols=6, filas=5, sep=44, r=13, alpha=255, col=TEAL_L2):
+    """Calendario de amaneceres bajo el suelo: filas x cols soles pequeños (uno por día). n_on (float) = días ya pasados.
+    gris=False: los días pasados se encienden como soles turquesa con rayitos; gris=True: se quedan como círculos grises vacíos."""
+    if alpha <= 0: return
+    a = int(alpha); x0 = cx - (cols - 1) * sep / 2; y0 = cy - (filas - 1) * sep / 2
+    for i in range(cols * filas):
+        x = x0 + (i % cols) * sep; y = y0 + (i // cols) * sep
+        on = max(0.0, min(1.0, n_on - i))
+        d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], outline=(70, 72, 84, int(a * 0.7)), width=int(2 * S))
+        if on <= 0: continue
+        if gris:
+            d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(40, 40, 50, int(a * on)), outline=GRIS_C + (int(a * on),), width=int(3 * S))
+        else:
+            rr = r * (0.6 + 0.4 * on) * (1 + 0.08 * math.sin(t * 3 + i))
+            d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=col + (int(a * on),))
+            for j in range(8):
+                an = j * math.pi / 4 + t * 0.4
+                d.line([((x + (rr + 3) * math.cos(an)) * S, (y + (rr + 3) * math.sin(an)) * S),
+                        ((x + (rr + 8) * math.cos(an)) * S, (y + (rr + 8) * math.sin(an)) * S)], fill=col + (int(a * on * 0.8),), width=int(2 * S))
+            g.ellipse([x - 30, y - 30, x + 30, y + 30], fill=(90, 235, 228, int(90 * on * lit * alpha / 255)))
+
+def ondas_viajan(d, g, x0, y0, x1, y1, t, k, col=CREAM, n=3, alpha=220, rebota=0.0, periodo=1.3, glow=False):
+    """Arcos de sonido que viajan de (x0, y0) a (x1, y1). rebota 0..1: se paran antes de llegar y se apagan (no llegan)."""
+    if k <= 0: return
+    ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
+    for i in range(n):
+        u = ((t / periodo) + i / n) % 1
+        lim = 1 - 0.45 * rebota
+        if u > lim: continue
+        x = lerp(x0, x1, u); y = lerp(y0, y1, u) - 60 * math.sin(math.pi * u)
+        r = 22 + 18 * u
+        fade = (1 - seg(u, lim - 0.15, lim)) if rebota > 0 else (1 - seg(u, 0.85, 1.0))
+        a = int(alpha * k * min(1, u * 6) * fade)
+        d.arc([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], ang - 50, ang + 50, fill=col + (a,), width=int(5 * S))
+        if glow: g.ellipse([x - 40, y - 40, x + 40, y + 40], fill=(90, 235, 228, int(60 * a / 255)))
+
+def almohada_cabeza(d, hx, hy, k, t, alpha=255, col=CREAM, fondo=(52, 60, 74)):
+    """Almohada apretada sobre la cabeza de alguien tumbado (cabeza en hx, hy). k 0..1 baja desde arriba."""
+    if k <= 0: return
+    a = int(alpha); y = lerp(hy - 90, hy - 6, k) + 1.5 * math.sin(t * 9) * k
+    d.rounded_rectangle([(hx - 46) * S, (y - 20) * S, (hx + 46) * S, (y + 18) * S], radius=int(16 * S), fill=fondo + (a,), outline=col + (a,), width=int(3 * S))
+    for sx in (-1, 1):                                    # la mano que la aprieta
+        d.ellipse([(hx + sx * 40 - 9) * S, (y - 30) * S, (hx + sx * 40 + 9) * S, (y - 12) * S], fill=col + (int(a * k),))
+
+def constelacion(d, g, pts, k, t, alpha=255, col=TEAL_L2, brillo=0.0):
+    """Estrellas que se encienden y se unen con líneas de luz (k 0..1 dibuja de la primera a la última)."""
+    if k <= 0 or alpha <= 0: return
+    n = len(pts) - 1; a = int(alpha)
+    for i in range(n):
+        u = max(0.0, min(1.0, k * n - i))
+        if u <= 0: break
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        d.line([(x0 * S, y0 * S), (lerp(x0, x1, u) * S, lerp(y0, y1, u) * S)], fill=col + (int(a * 0.75),), width=int(3 * S))
+    for i, (x, y) in enumerate(pts):
+        on = max(0.0, min(1.0, k * n - i + 1))
+        if on <= 0: continue
+        r = (6 + 2 * math.sin(t * 3 + i * 1.7)) * on
+        d.polygon([((x - r * 2.2) * S, y * S), (x * S, (y - r * 0.5) * S), ((x + r * 2.2) * S, y * S), (x * S, (y + r * 0.5) * S)], fill=(235, 255, 250, int(a * on)))
+        d.polygon([(x * S, (y - r * 2.2) * S), ((x + r * 0.5) * S, y * S), (x * S, (y + r * 2.2) * S), ((x - r * 0.5) * S, y * S)], fill=(235, 255, 250, int(a * on)))
+        g.ellipse([x - 26 - 20 * brillo, y - 26 - 20 * brillo, x + 26 + 20 * brillo, y + 26 + 20 * brillo], fill=(90, 235, 228, int((90 + 80 * brillo) * on * a / 255)))
+
+def tarjeta(d, x, y, w=58, h=78, alpha=255, col=GRIS_C, fondo=(36, 38, 48)):
+    """Tarjeta de vídeo (rectángulo con triángulo de play y dos líneas)."""
+    if alpha <= 0: return
+    a = int(alpha)
+    d.rounded_rectangle([(x - w / 2) * S, (y - h / 2) * S, (x + w / 2) * S, (y + h / 2) * S], radius=int(7 * S), fill=fondo + (a,), outline=col + (a,), width=int(3 * S))
+    d.polygon([((x - 8) * S, (y - 20) * S), ((x - 8) * S, (y - 2) * S), ((x + 9) * S, (y - 11) * S)], fill=col + (a,))
+    for j, ww in enumerate((0.6, 0.4)):
+        d.line([((x - w * ww / 2) * S, (y + 14 + 12 * j) * S), ((x + w * ww / 2) * S, (y + 14 + 12 * j) * S)], fill=col + (int(a * 0.8),), width=int(3 * S))
+
+def tarjetas_scroll(d, x, y0, t, k, vel=1.0, alpha=255, seed=3):
+    """Vídeos que suben de la pantalla del móvil uno tras otro y se desvanecen (scroll infinito). vel = rapidez."""
+    if k <= 0: return
+    rnd = random.Random(seed)
+    for i in range(4):
+        u = ((t * 0.7 * vel) + i / 4) % 1
+        xx = x + 26 * math.sin(i * 2.1 + rnd.random()) * u
+        tarjeta(d, xx, y0 - 30 - 230 * u, w=46 + 14 * u, h=62 + 18 * u, alpha=alpha * k * min(1, u * 5) * (1 - u))

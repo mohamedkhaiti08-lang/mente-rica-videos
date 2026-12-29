@@ -1,0 +1,77 @@
+{
+ "lines": [
+  "¿Sabes por qué un musulmán nunca insulta… al gallo que le despierta?",
+  "Cinco y cuarenta de la mañana. Canta el gallo.",
+  "Uno grita: ¡cállate!, y se tapa con la almohada.",
+  "El otro abre los ojos… y se levanta a rezar.",
+  "Día diez. Uno ya ni lo oye.",
+  "Día treinta. Treinta amaneceres.",
+  "¿Ese gallo te molesta… o te llama?",
+  "El Profeta, la paz sea con él, dijo: no insultéis al gallo… porque despierta para la oración.",
+  "No es un ruido. Es una llamada.",
+  "¿Y tú? ¿Qué te despierta para el fayr? Comenta."
+ ],
+ "starts": [
+  0.3,
+  4.09,
+  6.85,
+  9.67,
+  12.46,
+  14.43,
+  16.71,
+  19.9,
+  25.47,
+  27.64
+ ],
+ "ends": [
+  3.74,
+  6.55,
+  9.32,
+  12.01,
+  13.98,
+  16.31,
+  18.6,
+  24.86,
+  27.14,
+  29.82
+ ],
+ "duration": 31.71,
+ "sfx": [
+  {
+   "t": 10.07,
+   "f": 660,
+   "dur": 1.6,
+   "v": 0.05
+  },
+  {
+   "t": 12.56,
+   "f": 440,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 14.53,
+   "f": 440,
+   "dur": 2.0,
+   "v": 0.05
+  },
+  {
+   "t": 20.2,
+   "f": 660,
+   "dur": 2.0,
+   "v": 0.06
+  },
+  {
+   "t": 22.9,
+   "f": 990,
+   "dur": 1.8,
+   "v": 0.05
+  },
+  {
+   "t": 25.57,
+   "f": 1320,
+   "dur": 1.4,
+   "v": 0.05
+  }
+ ]
+}
