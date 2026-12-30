@@ -23,6 +23,7 @@ Del día 15 en adelante: inventar otros formatos nuevos cada día y apuntarlos e
 
 ## NIVEL AUDIOVISUAL MÍNIMO EN TODOS LOS VÍDEOS (Mohamed, 30 dic 2026: "lo mejor que puedas sacar, fluidez increíble y voz increíble")
 Obligatorio en las dos cuentas, todos los días. Si un vídeo no llega a este nivel, no se publica.
+- **Esta sección es posterior a los textos de las tareas diarias y manda sobre ellos en voz y calidad** (donde digan Kokoro o em_alex, usar Supertonic 3; Kokoro solo como último recurso si no se puede descargar).
 - **Fluidez:** 60 fps, movimiento continuo de cámara y elementos, entradas y salidas con aceleración suave. Nada de imágenes quietas ni saltos. En 3D, desenfoque de movimiento.
 - **Imagen:** luz, sombras, profundidad y textura cuidadas; nada de gráficos planos hechos deprisa. Si es 3D, Blender con Cycles (luz de atardecer o estudio, materiales con brillo, piezas redondeadas), nunca Workbench. Si es 2D (papel, acuarela, pizarra, pixel art...), textura real del material, capas con sombra, paralaje y grano.
 - **Referencia:** variedad/auto/2026-12-30-teorico-corto3d-hd.mp4 y 2026-12-30-halal-desierto-v2.mp4. Igualar o superar ese nivel, con otro estilo.
