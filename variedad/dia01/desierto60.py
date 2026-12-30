@@ -233,7 +233,7 @@ def audio():
   sr=44100;n=int(DUR*sr);T=np.arange(n)/sr;r=np.random.default_rng(2)
   from scipy.signal import butter,sosfilt,fftconvolve
   w=r.normal(size=n);lo=sosfilt(butter(2,[120,420],'band',fs=sr,output='sos'),w);hi=sosfilt(butter(2,[500,1500],'band',fs=sr,output='sos'),w)
-  e=np.interp(T,[0,5,6.4,8,8.5,10.7,11.2,13,16,23,25,27.6],[.10,.12,.5,.5,.09,.08,.02,.02,.035,.04,.10,.06])*(1+.35*np.sin(T*1.3)+.2*np.sin(T*2.9));o=lo*e+hi*e*.45*(1+.5*np.sin(T*.9))
+  e=np.interp(T,[0,5,6.4,8,8.5,10.7,11.2,13,16,23,25,27.6],[.10,.12,.22,.22,.09,.08,.02,.02,.035,.04,.10,.06])*(1+.35*np.sin(T*1.3)+.2*np.sin(T*2.9));o=lo*e+hi*e*.45*(1+.5*np.sin(T*.9))
   def add(t,x,g=1):i=int(t*sr);x=x[:n-i];o[i:i+len(x)]+=g*x
   t=.3
   while t<5.3:
@@ -243,9 +243,10 @@ def audio():
   for i,f in enumerate((523,587,659,784,880,1047,1175)):add(13.6+i*.18,cam(f,.045))
   add(17.9,cam(1319,.07,3));add(18.2,cam(659,.05,3));add(23.9,cam(392,.06,3));add(25.4,cam(784,.05,2))
   vo=np.zeros(n)
-  for s,k in zip((.25,3.1,5.75,8.6,12.35,14.1,16.9,23.15),'12345678'):
+  for s,k in zip((.25,3.1,5.75,8.6,12.35,14.0,16.02,16.95,19.75,23.15),('1','2','3','4','5','6','7a','7b','7c','8')):
     a=sf.read(f'h2/p/{k}.wav')[0];i=int(s*sr);vo[i:i+len(a)]+=a
-  ir=r.normal(size=int(1.4*sr))*np.exp(-np.arange(int(1.4*sr))/sr*4.5);ir=sosfilt(butter(2,2600,fs=sr,output='sos'),ir);ir/=np.sqrt((ir**2).sum());o+=vo*1.2+fftconvolve(vo,ir)[:n]*.13
+  du=np.convolve(np.abs(vo),np.ones(8000)/8000,'same');o*=1/(1+12*du)
+  ir=r.normal(size=int(1.4*sr))*np.exp(-np.arange(int(1.4*sr))/sr*4.5);ir=sosfilt(butter(2,2600,fs=sr,output='sos'),ir);ir/=np.sqrt((ir**2).sum());o+=vo*1.3+fftconvolve(vo,ir)[:n]*.13
   o[-7000:]*=np.linspace(1,0,7000);sf.write('h2/a.wav',np.tanh(o),sr)
 if __name__=='__main__':
   if sys.argv[1]=='muestra':

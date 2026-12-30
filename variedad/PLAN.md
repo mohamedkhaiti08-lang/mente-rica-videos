@@ -25,9 +25,10 @@ Del día 15 en adelante: inventar otros formatos nuevos cada día y apuntarlos e
 Obligatorio en las dos cuentas, todos los días. Si un vídeo no llega a este nivel, no se publica.
 - **Fluidez:** 60 fps, movimiento continuo de cámara y elementos, entradas y salidas con aceleración suave. Nada de imágenes quietas ni saltos. En 3D, desenfoque de movimiento.
 - **Imagen:** luz, sombras, profundidad y textura cuidadas; nada de gráficos planos hechos deprisa. Si es 3D, Blender con Cycles (luz de atardecer o estudio, materiales con brillo, piezas redondeadas), nunca Workbench. Si es 2D (papel, acuarela, pizarra, pixel art...), textura real del material, capas con sombra, paralaje y grano.
-- **Referencia:** variedad/auto/2026-12-30-*-hd.mp4. Igualar o superar ese nivel, con otro estilo.
+- **Referencia:** variedad/auto/2026-12-30-teorico-corto3d-hd.mp4 y 2026-12-30-halal-desierto-v2.mp4. Igualar o superar ese nivel, con otro estilo.
 - **Voz:** Supertonic 3 (gratis, 44,1 kHz) con sherpa-onnx, no Kokoro. Ver variedad/dia01/voz2.py y voz3.py: varias tomas por frase, comprobadas con Whisper, y después ecualización y compresión con ffmpeg (cadena en variedad/dia01/voz_pro.sh). Hablantes: 0-4 mujer, 5-9 hombre (6 = grave y narrativo, 8 = natural, 9 = mayor). Cambiar de voz según el personaje.
   Modelos: https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 y .../asr-models/sherpa-onnx-whisper-base.tar.bz2, descomprimidos en ~/kok. pip: sherpa-onnx librosa soundfile.
+- **Comprobar la voz en la mezcla final** (no solo frase a frase): transcribirla por tramos con Whisper y repetir cualquier frase que no se entienda, sobre todo las citas del Corán; escribir "Alá" para la voz y bajar el ambiente mientras se habla.
 - **Sonido:** ambiente, efectos sincronizados con cada acción y transiciones; voz siempre por encima; -16 LUFS aprox. Halal: sin música.
 - **Exportar:** 1080x1920, 60 fps, H.264 de buena calidad (10-20 Mbps), por debajo de 95 MB para GitHub.
 - **Tiempo:** hay casi 24 h entre la ejecución y la publicación: se puede renderizar 2-3 horas. Lanzar el render en segundo plano, reanudable por fotogramas, y esperar con comandos en primer plano de menos de 10 minutos hasta que acabe. Probar 6-8 fotogramas antes del render completo.
