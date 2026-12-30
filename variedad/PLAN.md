@@ -1,6 +1,7 @@
 # Plan "cada día algo súper diferente" (decisión de Mohamed, 30 dic 2026)
 Sustituye al estilo único "Noche" (halal) y al formato único de 3 cruces 3D (Teórico B).
-**1 vídeo al día por cuenta, a las 18:00.** Día 1 = 30/12/2026, día 2 = 31/12/2026, etc.
+**Cantidad (Mohamed, 30 dic 2026): 1 vídeo al día por cuenta, a las 18:00, y como máximo 2.** Calidad antes que cantidad. El segundo es opcional: solo si el primero ya está programado, tiene el mismo nivel profesional y es totalmente distinto del primero; se publica a las 13:00. Esto manda sobre el "máximo 1 por ejecución" de las tareas diarias. Los vídeos de las dos cuentas de un mismo día tampoco se parecen entre sí.
+ Día 1 = 30/12/2026, día 2 = 31/12/2026, etc.
 
 | Día | Fecha | Teórico B | Halal |
 |---|---|---|---|
