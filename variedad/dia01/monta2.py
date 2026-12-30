@@ -47,7 +47,7 @@ def base(f):
     B=lee(a+1);g=[cv2.cvtColor(z,cv2.COLOR_BGR2GRAY) for z in(A,B)];D=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     f1=D.calc(g[0],g[1],None);f2=D.calc(g[1],g[0],None);h,w=g[0].shape;y,x=np.mgrid[0:h,0:w].astype(np.float32)
     P=cv2.remap(A,x-f1[...,0]*.5,y-f1[...,1]*.5,1,borderMode=1);Q=cv2.remap(B,x-f2[...,0]*.5,y-f2[...,1]*.5,1,borderMode=1);A=cv2.addWeighted(P,.5,Q,.5,0)
-  A=cv2.resize(A,(W,H),interpolation=cv2.INTER_LANCZOS4);bl=cv2.GaussianBlur(A,(0,0),1.6);A=cv2.addWeighted(A,1.55,bl,-.55,0)
+  h,w=A.shape[:2];A=A[14:h-14,8:w-8];A=cv2.resize(A,(W,H),interpolation=cv2.INTER_LANCZOS4);bl=cv2.GaussianBlur(A,(0,0),1.6);A=cv2.addWeighted(A,1.55,bl,-.55,0)
   lum=cv2.resize(A,(W//8,H//8));lum=np.clip(lum.astype(np.float32)-205,0,None)*2.2;lum=cv2.resize(cv2.GaussianBlur(lum,(0,0),9),(W,H));A=np.clip(A+lum*.42,0,255).astype('uint8')
   return Image.fromarray(A[:,:,::-1])
 def cuadro(f):
