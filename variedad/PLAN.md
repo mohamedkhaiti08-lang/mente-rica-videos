@@ -6,7 +6,7 @@ Sustituye al estilo único "Noche" (halal) y al formato único de 3 cruces 3D (T
 | Día | Fecha | Teórico B | Halal |
 |---|---|---|---|
 | 1 | 30/12 | Mini película 3D: suspende en 10 segundos (HECHO) | Viaje de cine por el desierto, estrellas, Corán 6:97 (HECHO) |
-| 2 | 31/12 | Chat de WhatsApp entre alumno y profesor (sin copiar la marca WhatsApp) | Cuenta atrás: 3 cosas que borran pecados |
+| 2 | 31/12 | Chat de WhatsApp entre alumno y profesor (sin copiar la marca WhatsApp) | Cuenta atrás: 3 cosas que borran pecados (HECHO: tinta sobre papel; 5 oraciones, espina, Corán 11:114) |
 | 3 | 01/01 | Cámara de salpicadero: ¿qué va a pasar? | Papel recortado: la gente de la cueva |
 | 4 | 02/01 | Dibujo en pizarra: las rotondas en 15 segundos | Solo texto y sonido de lluvia, sin voz |
 | 5 | 03/01 | Juicio: el conductor contra el peatón | Mapa animado: la ruta de la Hégira |
@@ -49,6 +49,14 @@ Obligatorio en las dos cuentas, todos los días. Si un vídeo no llega a este ni
 - desierto.py: terreno 3D con numba, cielo estrellado, viajero, voz con eco. Son piezas técnicas: no repetir el aspecto.
 - Rutas de trabajo: están escritas para /home/claude/dia1; adaptarlas.
 
+## Cifras de los formatos nuevos (Metricool, brand 7405768)
+- Punto de partida (estilo Noche, 16-29/12, 28 vídeos): mediana TikTok 735 visitas, Instagram ~486. Objetivo: más de 1.200 en TikTok.
+- 30/12 Halal día 1 (desierto): sin datos todavía en la consulta del 30/12 a las 20:00 (se publicó a las 18:00). Mirar en la próxima ejecución.
+
+## Temas ya publicados (comprobar SIEMPRE en el banco de ideas, hojas Ideas y Publicados)
+- Ya salieron en Noche: Muslim 244 (wudú y gotas), Bujari 6405 (Subhanallahi wa bihamdihi, espuma del mar), Bujari 6406, Bujari 2472 (rama con espinas), Muslim 251, etc. No repetir la misma fuente como tema principal.
+
 ## Registro
 - 30/12 Teórico B: STOP sin detenerse = falta eliminatoria (criterios de calificación DGT, 11.4). 21 s.
 - 30/12 Halal: Corán 6:97, Osa Mayor -> Polar. 27,6 s.
+- 31/12 Halal día 2: cuenta atrás 3-2-1 en tinta china sobre papel de algodón, cartas de cartulina (cobalto, tomate, girasol), Anton + Inter Display Black, hablante Supertonic 5 seco y rápido, sin eco. Fuentes: Bujari 528, Bujari 5641-5642, Corán 11:114. 27,3 s. Scripts en variedad/dia02 (tl.py, voz.py, tinta.py, sonido.py, render.sh).
