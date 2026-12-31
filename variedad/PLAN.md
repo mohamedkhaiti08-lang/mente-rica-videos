@@ -7,7 +7,7 @@ Sustituye al estilo único "Noche" (halal) y al formato único de 3 cruces 3D (T
 |---|---|---|---|
 | 1 | 30/12 | Mini película 3D: suspende en 10 segundos (HECHO) | Viaje de cine por el desierto, estrellas, Corán 6:97 (HECHO) |
 | 2 | 31/12 | Chat alumna-profesor en una app inventada (HECHO: "¿Me estás escribiendo desde el coche?", móvil en la mano en un semáforo) | Cuenta atrás: 3 cosas que borran pecados (HECHO: tinta sobre papel; 5 oraciones, espina, Corán 11:114) |
-| 3 | 01/01 | Cámara de salpicadero: ¿qué va a pasar? | Papel recortado: la gente de la cueva |
+| 3 | 01/01 | Cámara de salpicadero: ¿qué va a pasar? | Papel recortado: la gente de la cueva (HECHO: la moneda de 309 años; sin personas, solo cueva, sol, moneda y ciudad) |
 | 4 | 02/01 | Dibujo en pizarra: las rotondas en 15 segundos | Solo texto y sonido de lluvia, sin voz |
 | 5 | 03/01 | Juicio: el conductor contra el peatón | Mapa animado: la ruta de la Hégira |
 | 6 | 04/01 | Videojuego retro: cada fallo te quita una vida | Verdadero o falso: mitos sobre el islam |
@@ -53,6 +53,7 @@ Obligatorio en las dos cuentas, todos los días. Si un vídeo no llega a este ni
 - Punto de partida (estilo Noche, 16-29/12, 28 vídeos): mediana TikTok 735 visitas, Instagram ~486. Objetivo: más de 1.200 en TikTok.
 - Teórico B (brand 7673479), consulta 30/12 22:50, últimos 14 días: 28 vídeos del formato viejo (3 cruces), mediana 766 visitas TikTok (máx. 1.021 el 19/12). El día 1 nuevo (corto 3D STOP, 30/12 18:00) todavía no sale en la analítica. Mirar en la próxima ejecución.
 - 30/12 Halal día 1 (desierto): sin datos todavía en la consulta del 30/12 a las 20:00 (se publicó a las 18:00). Mirar en la próxima ejecución.
+- Consulta 31/12 20:00 (Halal, últimos 14 días): día 1 desierto (30/12 18:00) = 716 visitas TikTok, 21 me gusta, 0 comentarios; Instagram 125 reproducciones (en IG la cifra salta mucho entre reels: varios se quedan en 120-150 y otros pasan de 1.200, sin que la hora lo explique del todo; mediana IG de los 28 de Noche: ~900). Mediana TikTok de los 28 vídeos Noche: ~735; máx. 3.112 (lluvia, 20/12). Pista: el día 1 queda en la mediana, todavía no la supera. El día 2 (cuenta atrás) se publicó a las 18:00 del 31/12: sin datos aún.
 
 ## Temas ya publicados (comprobar SIEMPRE en el banco de ideas, hojas Ideas y Publicados)
 - Ya salieron en Noche: Muslim 244 (wudú y gotas), Bujari 6405 (Subhanallahi wa bihamdihi, espuma del mar), Bujari 6406, Bujari 2472 (rama con espinas), Muslim 251, etc. No repetir la misma fuente como tema principal.
@@ -63,3 +64,5 @@ Obligatorio en las dos cuentas, todos los días. Si un vídeo no llega a este ni
   Fuente: móvil sujeto con la mano conduciendo = 6 puntos (Ley 18/2021, en vigor desde 21/03/2022) y 200 € de multa: revista.dgt.es/es/reportajes/2022/06JUNIO/0629-Distracciones-movil.shtml. El 30/12 dgt.es y boe.es estaban en mantenimiento o no respondían: no se pudo abrir el texto consolidado de la Ley de Tráfico. Que parar en un semáforo en rojo sigue contando como conducción es la postura de la DGT que recoge la prensa (Infobae, 11/02/2025), no se ha podido leer en una página oficial: revisar en la próxima ejecución. No se dice nada de los 8 puntos de los noveles porque no se pudo comprobar.
 - 30/12 Halal: Corán 6:97, Osa Mayor -> Polar. 27,6 s.
 - 31/12 Halal día 2: cuenta atrás 3-2-1 en tinta china sobre papel de algodón, cartas de cartulina (cobalto, tomate, girasol), Anton + Inter Display Black, hablante Supertonic 5 seco y rápido, sin eco. Fuentes: Bujari 528, Bujari 5641-5642, Corán 11:114. 27,3 s. Scripts en variedad/dia02 (tl.py, voz.py, tinta.py, sonido.py, render.sh).
+- 01/01 Halal día 3: teatrillo de papel recortado en capas (textura de fibra, filo de corte iluminado, sombras por profundidad, paralaje), paleta tierra (terracota, ocre, salvia, ciruela, crema), Cardo Bold + Crimson Text, narrador mayor pausado (Supertonic 9) con eco de cueva y diálogo de dos jóvenes (8 y 7) en bocadillos de papel. Empieza con una moneda de plata girando en un mostrador. Sin personas: cueva, sol, moneda y ciudad. Ambiente de mercado, viento y pájaros, gotas de cueva, moneda que gira y rueda, papel; campanitas al final. 27,9 s, 60 fps. Fuentes: Corán 18:17, 18:19, 18:21, 18:25 (comprobadas en legacy.quran.com, Sahih International). Scripts en variedad/dia03 (tl.py, voz.py, voz_post.sh, papel.py, sonido.py, render.sh, oir_mezcla.py).
+  Nota: la cueva ya salió el 26/12 en Noche (ángulo del perro, 334 visitas) y 18:23-24 («in sha Allah») el 4/11: por eso el ángulo es la moneda y el sol, otra fuente principal.
